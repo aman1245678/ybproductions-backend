@@ -95,15 +95,15 @@ function BusinessInquiryContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0FDF4] py-10 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#FFFDF9] py-10 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-5xl mx-auto">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-xs font-medium text-stone-500 mb-6">
-          <Link href="/" className="hover:text-emerald-700 transition">
+          <Link href="/" className="hover:text-[#8B1E3F] transition">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-          <Link href="/venues" className="hover:text-emerald-700 transition">
+          <Link href="/venues" className="hover:text-[#8B1E3F] transition">
             Wedding Venues &amp; Vendors
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
@@ -115,14 +115,14 @@ function BusinessInquiryContent() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div
-            className="hero-rise inline-flex items-center gap-2 bg-emerald-100 border border-emerald-200 text-emerald-800 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
+            className="hero-rise inline-flex items-center gap-2 bg-[#F7EFE5] border border-[#C59B27]/35 text-[#8B1E3F] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
             style={{ animationDelay: "0.08s" }}
           >
-            <Sparkles className="w-4 h-4 text-emerald-600" />
+            <Sparkles className="w-4 h-4 text-[#C59B27]" />
             Direct Wedding Management &amp; Inquiry Desk
           </div>
           <h1
-            className="hero-rise-block font-cinzel text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight"
+            className="hero-rise-block font-cinzel text-3xl sm:text-4xl font-extrabold text-[#2B1B17] tracking-tight"
             style={{ animationDelay: "0.18s" }}
           >
             Wedding Management &amp; Venue Inquiry
@@ -137,15 +137,15 @@ function BusinessInquiryContent() {
 
         {submittedReceipt ? (
           /* Success Receipt Card */
-          <div className="hero-card-rise bg-white border border-emerald-200 rounded-3xl p-8 sm:p-10 shadow-xl max-w-2xl mx-auto text-center">
-            <div className="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-5 shadow-xs">
+          <div className="hero-card-rise bg-white border border-[#C59B27]/35 rounded-3xl p-8 sm:p-10 shadow-xl max-w-2xl mx-auto text-center">
+            <div className="w-16 h-16 bg-[#F7EFE5] text-[#8B1E3F] rounded-full flex items-center justify-center mx-auto mb-5 shadow-xs">
               <CheckCircle2 className="w-10 h-10" />
             </div>
 
-            <span className="inline-block bg-emerald-50 text-emerald-800 font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full border border-emerald-200 mb-2">
+            <span className="inline-block bg-[#F7EFE5] text-[#8B1E3F] font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full border border-[#C59B27]/35 mb-2">
               Inquiry Registered Successfully
             </span>
-            <h2 className="text-2xl font-bold text-stone-900">
+            <h2 className="text-2xl font-bold text-[#2B1B17]">
               Thank You, {submittedReceipt.fullName}!
             </h2>
             <p className="text-sm text-stone-600 mt-1.5 mb-6">
@@ -154,46 +154,46 @@ function BusinessInquiryContent() {
             </p>
 
             {/* Receipt Summary Box */}
-            <div className="bg-[#F0FDF4] border border-emerald-200/80 rounded-2xl p-5 text-left text-xs sm:text-sm space-y-2.5 mb-6">
-              <div className="flex justify-between border-b border-emerald-100 pb-2">
+            <div className="bg-[#FFFDF9] border border-[#C59B27]/35/80 rounded-2xl p-5 text-left text-xs sm:text-sm space-y-2.5 mb-6">
+              <div className="flex justify-between border-b border-[#C59B27]/25 pb-2">
                 <span className="text-stone-500 font-medium">
                   Inquiry Reference ID:
                 </span>
-                <span className="font-mono font-bold text-emerald-800">
+                <span className="font-mono font-bold text-[#8B1E3F]">
                   {submittedReceipt.inquiryId}
                 </span>
               </div>
               {submittedReceipt.selectedVendor && (
-                <div className="flex justify-between border-b border-emerald-100 pb-2">
+                <div className="flex justify-between border-b border-[#C59B27]/25 pb-2">
                   <span className="text-stone-500 font-medium">
                     Selected Venue / Vendor:
                   </span>
-                  <span className="font-bold text-emerald-900">
+                  <span className="font-bold text-[#6E1631]">
                     {submittedReceipt.selectedVendor}
                   </span>
                 </div>
               )}
-              <div className="flex justify-between border-b border-emerald-100 pb-2">
+              <div className="flex justify-between border-b border-[#C59B27]/25 pb-2">
                 <span className="text-stone-500 font-medium">
                   Inquiry Type:
                 </span>
-                <span className="font-semibold text-stone-900">
+                <span className="font-semibold text-[#2B1B17]">
                   {submittedReceipt.inquiryType.replace(/_/g, " ")}
                 </span>
               </div>
-              <div className="flex justify-between border-b border-emerald-100 pb-2">
+              <div className="flex justify-between border-b border-[#C59B27]/25 pb-2">
                 <span className="text-stone-500 font-medium">
                   Target City / Location:
                 </span>
-                <span className="font-semibold text-stone-900">
+                <span className="font-semibold text-[#2B1B17]">
                   {submittedReceipt.city}
                 </span>
               </div>
-              <div className="flex justify-between border-b border-emerald-100 pb-2">
+              <div className="flex justify-between border-b border-[#C59B27]/25 pb-2">
                 <span className="text-stone-500 font-medium">
                   Est. Guests &amp; Budget:
                 </span>
-                <span className="font-semibold text-stone-900">
+                <span className="font-semibold text-[#2B1B17]">
                   {submittedReceipt.estimatedGuests} Guests (
                   {submittedReceipt.budgetRange})
                 </span>
@@ -217,7 +217,7 @@ function BusinessInquiryContent() {
               </button>
               <Link
                 href="/venues"
-                className="smooth-btn bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-full text-xs transition shadow-md"
+                className="smooth-btn bg-[#8B1E3F] hover:bg-[#6E1631] text-white font-bold px-6 py-2.5 rounded-full text-xs transition shadow-md"
               >
                 Browse Venues &amp; Vendors List
               </Link>
@@ -230,20 +230,20 @@ function BusinessInquiryContent() {
             <div className="lg:col-span-2">
               <form
                 onSubmit={handleSubmit}
-                className="hero-card-rise bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-lg space-y-6"
+                className="hero-card-rise bg-white border border-[#E8DACB] rounded-3xl p-6 sm:p-8 shadow-lg space-y-6"
                 style={{ animationDelay: "0.35s" }}
               >
                 {/* Pre-selected Venue / Vendor Banner when routed from Directory */}
                 {formData.selectedVendor && (
-                  <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                  <div className="bg-[#F7EFE5] border border-[#C59B27]/35 rounded-2xl p-4 flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-[#8B1E3F] text-white flex items-center justify-center shrink-0">
                       <Building2 className="w-4 h-4" />
                     </div>
                     <div className="text-xs">
-                      <div className="text-emerald-800 font-bold uppercase tracking-wider text-[10px]">
+                      <div className="text-[#8B1E3F] font-bold uppercase tracking-wider text-[10px]">
                         Inquiry Routed to Our Desk
                       </div>
-                      <div className="text-sm font-extrabold text-stone-900 mt-0.5">
+                      <div className="text-sm font-extrabold text-[#2B1B17] mt-0.5">
                         {formData.selectedVendor}
                         {locationParam && (
                           <span className="font-normal text-stone-600">
@@ -261,7 +261,7 @@ function BusinessInquiryContent() {
 
                 {/* 1. Preferred Venue / Vendor Dropdown */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#8B1E3F] mb-2">
                     1. Select Wedding Venue / Vendor (Optional)
                   </label>
                   <select
@@ -272,7 +272,7 @@ function BusinessInquiryContent() {
                         selectedVendor: e.target.value,
                       })
                     }
-                    className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                    className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F] cursor-pointer"
                   >
                     <option value="">
                       -- Choose a Venue / Vendor from List (or leave general) --
@@ -293,7 +293,7 @@ function BusinessInquiryContent() {
 
                 {/* 2. Inquiry Category */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#8B1E3F] mb-2">
                     2. Select Inquiry Type *
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -328,8 +328,8 @@ function BusinessInquiryContent() {
                         key={cat.id}
                         className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
                           formData.inquiryType === cat.id
-                            ? "bg-emerald-50/70 border-emerald-600 text-emerald-950 ring-1 ring-emerald-600/40"
-                            : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100"
+                            ? "bg-[#F7EFE5]/70 border-[#8B1E3F] text-[#2B1B17] ring-1 ring-[#8B1E3F]/40"
+                            : "bg-[#FAF5EE] border-[#E8DACB] text-stone-700 hover:bg-stone-100"
                         }`}
                       >
                         <input
@@ -343,7 +343,7 @@ function BusinessInquiryContent() {
                               inquiryType: e.target.value,
                             })
                           }
-                          className="mt-1 text-emerald-600 focus:ring-emerald-500"
+                          className="mt-1 text-[#C59B27] focus:ring-[#8B1E3F]"
                         />
                         <div>
                           <div className="text-xs font-bold">{cat.label}</div>
@@ -358,7 +358,7 @@ function BusinessInquiryContent() {
 
                 {/* 3. Contact Details */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#8B1E3F] mb-2">
                     3. Primary Contact Information *
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -374,7 +374,7 @@ function BusinessInquiryContent() {
                         onChange={(e) =>
                           setFormData({ ...formData, fullName: e.target.value })
                         }
-                        className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                       />
                     </div>
                     <div>
@@ -391,7 +391,7 @@ function BusinessInquiryContent() {
                             businessOrFamilyName: e.target.value,
                           })
                         }
-                        className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                       />
                     </div>
                     <div>
@@ -410,7 +410,7 @@ function BusinessInquiryContent() {
                             phone: e.target.value.replace(/\D/g, ""),
                           })
                         }
-                        className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                       />
                     </div>
                     <div>
@@ -424,7 +424,7 @@ function BusinessInquiryContent() {
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                       />
                     </div>
                   </div>
@@ -432,7 +432,7 @@ function BusinessInquiryContent() {
 
                 {/* 4. Event Scope & Venue Details */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#8B1E3F] mb-2">
                     4. Event Scope &amp; Logistics
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -445,7 +445,7 @@ function BusinessInquiryContent() {
                         onChange={(e) =>
                           setFormData({ ...formData, city: e.target.value })
                         }
-                        className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                        className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#8B1E3F] cursor-pointer"
                       >
                         <option value="Delhi / NCR">Delhi / NCR</option>
                         <option value="Gurgaon / Manesar">
@@ -477,7 +477,7 @@ function BusinessInquiryContent() {
                             eventDate: e.target.value,
                           })
                         }
-                        className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                       />
                     </div>
 
@@ -493,7 +493,7 @@ function BusinessInquiryContent() {
                             estimatedGuests: e.target.value,
                           })
                         }
-                        className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                        className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#8B1E3F] cursor-pointer"
                       >
                         <option value="150 - 300">150 - 300 Guests</option>
                         <option value="300 - 500">300 - 500 Guests</option>
@@ -517,7 +517,7 @@ function BusinessInquiryContent() {
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    className="w-full bg-stone-50 border border-stone-200 rounded-xl p-3 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl p-3 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                   />
                 </div>
 
@@ -525,7 +525,7 @@ function BusinessInquiryContent() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="smooth-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-50"
+                  className="smooth-btn w-full bg-[#8B1E3F] hover:bg-[#6E1631] text-white font-bold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
                   <span>
@@ -545,13 +545,13 @@ function BusinessInquiryContent() {
             <div className="space-y-6">
               {/* Direct Desk Callout */}
               <div
-                className="hero-card-rise bg-white border border-stone-200 rounded-3xl p-6 shadow-sm"
+                className="hero-card-rise bg-white border border-[#E8DACB] rounded-3xl p-6 shadow-sm"
                 style={{ animationDelay: "0.45s" }}
               >
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-xl bg-[#F7EFE5] text-[#8B1E3F] flex items-center justify-center mb-4">
                   <Phone className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-stone-900">
+                <h3 className="text-base font-bold text-[#2B1B17]">
                   Prefer Direct Discussion?
                 </h3>
                 <p className="text-xs text-stone-600 mt-1 mb-4 leading-relaxed">
@@ -560,20 +560,20 @@ function BusinessInquiryContent() {
                 <div className="space-y-2.5 text-xs text-stone-700">
                   <a
                     href="tel:+919876543210"
-                    className="flex items-center gap-2 font-bold text-emerald-800 hover:underline"
+                    className="flex items-center gap-2 font-bold text-[#8B1E3F] hover:underline"
                   >
-                    <Phone className="w-3.5 h-3.5 text-emerald-600" />
+                    <Phone className="w-3.5 h-3.5 text-[#C59B27]" />
                     +91 98765 43210
                   </a>
                   <a
                     href="mailto:business@aashirwaadweddings.com"
                     className="flex items-center gap-2 text-stone-600 hover:underline"
                   >
-                    <Mail className="w-3.5 h-3.5 text-emerald-600" />
+                    <Mail className="w-3.5 h-3.5 text-[#C59B27]" />
                     business@aashirwaadweddings.com
                   </a>
                   <div className="flex items-center gap-2 text-stone-500 text-[11px]">
-                    <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+                    <MapPin className="w-3.5 h-3.5 text-[#C59B27]" />
                     Delhi NCR | Patna | Lucknow
                   </div>
                 </div>
@@ -581,7 +581,7 @@ function BusinessInquiryContent() {
 
               {/* What We Offer */}
               <div
-                className="hero-card-rise bg-gradient-to-br from-emerald-900 to-stone-900 text-white rounded-3xl p-6 shadow-lg"
+                className="hero-card-rise bg-gradient-to-br from-[#8B1E3F] to-[#2B1B17] text-white rounded-3xl p-6 shadow-lg"
                 style={{ animationDelay: "0.55s" }}
               >
                 <div className="inline-flex items-center gap-1.5 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
@@ -593,25 +593,25 @@ function BusinessInquiryContent() {
                 </h4>
                 <ul className="space-y-2.5 text-xs text-stone-200">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                     <span>
                       Availability checks and consolidated quotes through one desk.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                     <span>
                       Shortlisting venues, resorts, photographers, and caterers.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                     <span>
                       Transparent itemized planning with zero surprise add-ons.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                     <span>
                       Dedicated coordinator throughout your wedding functions.
                     </span>
@@ -630,7 +630,7 @@ export default function BusinessInquiryPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F0FDF4] py-16 px-4 text-center text-sm text-stone-600">
+        <div className="min-h-screen bg-[#FFFDF9] py-16 px-4 text-center text-sm text-stone-600">
           Loading inquiry form...
         </div>
       }

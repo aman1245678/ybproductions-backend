@@ -91,20 +91,20 @@ export default function PackagesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0FDF4] py-12 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#FFFDF9] py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-7xl mx-auto">
         
         {/* Header - YouSpot Staggered Rise */}
         <div className="text-center mb-12">
           <div 
-            className="hero-rise inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 text-xs font-bold uppercase px-3.5 py-1.5 rounded-full border border-emerald-200 mb-3"
+            className="hero-rise inline-flex items-center gap-2 bg-[#F7EFE5] text-[#8B1E3F] text-xs font-bold uppercase px-3.5 py-1.5 rounded-full border border-[#C59B27]/35 mb-3"
             style={{ animationDelay: '0.08s' }}
           >
-            <Sparkles className="w-4 h-4 text-emerald-600" />
+            <Sparkles className="w-4 h-4 text-[#C59B27]" />
             Complete Wedding Infrastructure Bundles
           </div>
           <h1 
-            className="hero-rise-block text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight font-cinzel"
+            className="hero-rise-block text-3xl sm:text-4xl font-extrabold text-[#2B1B17] tracking-tight font-cinzel"
             style={{ animationDelay: '0.18s' }}
           >
             All-in-One Wedding Packages (Pandal + Hall + Food)
@@ -124,8 +124,8 @@ export default function PackagesPage() {
               key={pkg.id}
               className={`hero-card-rise smooth-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between ${
                 pkg.badge === "Most Popular"
-                  ? "bg-gradient-to-b from-emerald-800 via-emerald-900 to-stone-900 text-white shadow-2xl ring-4 ring-emerald-500/40 scale-105"
-                  : "bg-white text-stone-800 border border-stone-200 shadow-md"
+                  ? "bg-gradient-to-b from-[#8B1E3F] via-emerald-900 to-[#2B1B17] text-white shadow-2xl ring-4 ring-[#8B1E3F]/40 scale-105"
+                  : "bg-white text-stone-800 border border-[#E8DACB] shadow-md"
               }`}
               style={{ animationDelay: `${0.35 + idx * 0.12}s` }}
             >
@@ -134,18 +134,18 @@ export default function PackagesPage() {
                   <span
                     className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
                       pkg.badge === "Most Popular"
-                        ? "bg-emerald-500 text-white"
-                        : "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                        ? "bg-[#8B1E3F] text-white"
+                        : "bg-[#F7EFE5] text-[#8B1E3F] border border-[#C59B27]/35"
                     }`}
                   >
                     {pkg.badge}
                   </span>
-                  <span className={`text-xs font-semibold ${pkg.badge === "Most Popular" ? "text-emerald-200" : "text-stone-500"}`}>
+                  <span className={`text-xs font-semibold ${pkg.badge === "Most Popular" ? "text-[#F3E2B3]" : "text-stone-500"}`}>
                     Up to {pkg.guestCount} Guests
                   </span>
                 </div>
 
-                <h3 className={`text-2xl font-black mb-1 ${pkg.badge === "Most Popular" ? "text-white" : "text-stone-900"}`}>
+                <h3 className={`text-2xl font-black mb-1 ${pkg.badge === "Most Popular" ? "text-white" : "text-[#2B1B17]"}`}>
                   {pkg.name}
                 </h3>
                 <p className={`text-xs leading-relaxed mb-6 ${pkg.badge === "Most Popular" ? "text-stone-200" : "text-stone-500"}`}>
@@ -153,12 +153,12 @@ export default function PackagesPage() {
                 </p>
 
                 {/* Price Display */}
-                <div className={`p-4 rounded-2xl mb-6 ${pkg.badge === "Most Popular" ? "bg-stone-800/80 border border-emerald-700/50" : "bg-stone-50 border border-stone-200"}`}>
+                <div className={`p-4 rounded-2xl mb-6 ${pkg.badge === "Most Popular" ? "bg-stone-800/80 border border-emerald-700/50" : "bg-[#FAF5EE] border border-[#E8DACB]"}`}>
                   <div className="flex justify-between items-baseline">
-                    <span className="text-xs uppercase font-bold tracking-wider text-emerald-600">
+                    <span className="text-xs uppercase font-bold tracking-wider text-[#C59B27]">
                       Total Package Price
                     </span>
-                    <span className={`text-2xl font-black ${pkg.badge === "Most Popular" ? "text-emerald-300" : "text-emerald-700"}`}>
+                    <span className={`text-2xl font-black ${pkg.badge === "Most Popular" ? "text-[#D4AF37]" : "text-[#8B1E3F]"}`}>
                       ₹{pkg.customerPrice.toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -171,24 +171,24 @@ export default function PackagesPage() {
                 {/* Services list */}
                 <div className="space-y-3 mb-6 text-xs sm:text-sm">
                   <div className="flex items-start gap-2.5">
-                    <Building2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                    <span><strong className={pkg.badge === "Most Popular" ? "text-white" : "text-stone-900"}>Hall:</strong> {pkg.hallName}</span>
+                    <Building2 className="w-4 h-4 text-[#C59B27] shrink-0 mt-0.5" />
+                    <span><strong className={pkg.badge === "Most Popular" ? "text-white" : "text-[#2B1B17]"}>Hall:</strong> {pkg.hallName}</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <Tent className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                    <span><strong className={pkg.badge === "Most Popular" ? "text-white" : "text-stone-900"}>Pandal:</strong> {pkg.pandalType}</span>
+                    <Tent className="w-4 h-4 text-[#C59B27] shrink-0 mt-0.5" />
+                    <span><strong className={pkg.badge === "Most Popular" ? "text-white" : "text-[#2B1B17]"}>Pandal:</strong> {pkg.pandalType}</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <Utensils className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                    <span><strong className={pkg.badge === "Most Popular" ? "text-white" : "text-stone-900"}>Food:</strong> {pkg.cateringType}</span>
+                    <Utensils className="w-4 h-4 text-[#C59B27] shrink-0 mt-0.5" />
+                    <span><strong className={pkg.badge === "Most Popular" ? "text-white" : "text-[#2B1B17]"}>Food:</strong> {pkg.cateringType}</span>
                   </div>
                 </div>
 
                 {/* Bullet Features */}
-                <ul className="space-y-2 mb-6 text-xs border-t border-stone-200/20 pt-4">
+                <ul className="space-y-2 mb-6 text-xs border-t border-[#E8DACB]/20 pt-4">
                   {pkg.features.map((feat, i) => (
                     <li key={i} className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
                       <span className={pkg.badge === "Most Popular" ? "text-stone-200" : "text-stone-600"}>{feat}</span>
                     </li>
                   ))}
@@ -199,8 +199,8 @@ export default function PackagesPage() {
                 href="#custom-calculator"
                 className={`w-full py-3 text-center rounded-xl font-bold text-sm transition shadow-md block ${
                   pkg.badge === "Most Popular"
-                    ? "bg-white hover:bg-emerald-50 text-emerald-950 font-black"
-                    : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                    ? "bg-white hover:bg-[#F7EFE5] text-[#2B1B17] font-black"
+                    : "bg-[#8B1E3F] hover:bg-[#6E1631] text-white"
                 }`}
               >
                 Book This Package
@@ -210,15 +210,15 @@ export default function PackagesPage() {
         </div>
 
         {/* Custom Package Builder & Management Calculator */}
-        <div id="custom-calculator" className="bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden mb-16">
-          <div className="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 p-6 sm:p-8 text-white">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-200">
+        <div id="custom-calculator" className="bg-white rounded-3xl shadow-xl border border-[#E8DACB] overflow-hidden mb-16">
+          <div className="bg-gradient-to-r from-[#8B1E3F] via-emerald-700 to-teal-800 p-6 sm:p-8 text-white">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#F3E2B3]">
               Interactive Tool
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold mt-1 font-cinzel">
               Custom Wedding Package Builder &amp; Instant Quote
             </h2>
-            <p className="text-xs sm:text-sm text-emerald-100 mt-1">
+            <p className="text-xs sm:text-sm text-[#F7EFE5] mt-1">
               Select any registered Pandal, Marriage Hall, Catering, or Decoration vendor. Get instant itemized pricing with complete transparency.
             </p>
           </div>
@@ -242,11 +242,11 @@ export default function PackagesPage() {
                       className={`flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer transition ${
                         selectedHall === hall.id
                           ? "border-purple-600 bg-purple-50/70 ring-2 ring-purple-200"
-                          : "border-stone-200 hover:bg-stone-50"
+                          : "border-[#E8DACB] hover:bg-[#FAF5EE]"
                       }`}
                     >
                       <div>
-                        <span className="text-sm font-bold text-slate-900 block">{hall.businessName}</span>
+                        <span className="text-sm font-bold text-[#2B1B17] block">{hall.businessName}</span>
                         <span className="text-xs text-slate-500">{hall.city} • Capacity: {hall.capacity} guests</span>
                       </div>
                       <div className="text-right">
@@ -261,7 +261,7 @@ export default function PackagesPage() {
               {/* Pandal Picker */}
               <div>
                 <label className="block text-sm font-bold text-slate-800 mb-2 flex items-center gap-2">
-                  <Tent className="w-4 h-4 text-emerald-600" />
+                  <Tent className="w-4 h-4 text-[#C59B27]" />
                   Select Pandal / Shamyana Setup
                 </label>
                 <div className="space-y-2">
@@ -271,16 +271,16 @@ export default function PackagesPage() {
                       onClick={() => setSelectedPandal(pandal.id)}
                       className={`flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer transition ${
                         selectedPandal === pandal.id
-                          ? "border-emerald-600 bg-emerald-50/70 ring-2 ring-emerald-200"
-                          : "border-stone-200 hover:bg-stone-50"
+                          ? "border-[#8B1E3F] bg-[#F7EFE5]/70 ring-2 ring-emerald-200"
+                          : "border-[#E8DACB] hover:bg-[#FAF5EE]"
                       }`}
                     >
                       <div>
-                        <span className="text-sm font-bold text-slate-900 block">{pandal.businessName}</span>
+                        <span className="text-sm font-bold text-[#2B1B17] block">{pandal.businessName}</span>
                         <span className="text-xs text-slate-500">{pandal.city} • Waterproof Hangar</span>
                       </div>
                       <div className="text-right">
-                        <span className="font-extrabold text-sm text-emerald-900">₹{pandal.clientPrice.toLocaleString("en-IN")}</span>
+                        <span className="font-extrabold text-sm text-[#6E1631]">₹{pandal.clientPrice.toLocaleString("en-IN")}</span>
                         <span className="text-[10px] text-slate-400 block">(Base: ₹{pandal.basePrice.toLocaleString("en-IN")})</span>
                       </div>
                     </label>
@@ -302,11 +302,11 @@ export default function PackagesPage() {
                       className={`flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer transition ${
                         selectedCatering === cat.id
                           ? "border-amber-600 bg-amber-50/70 ring-2 ring-amber-200"
-                          : "border-stone-200 hover:bg-stone-50"
+                          : "border-[#E8DACB] hover:bg-[#FAF5EE]"
                       }`}
                     >
                       <div>
-                        <span className="text-sm font-bold text-slate-900 block">{cat.businessName}</span>
+                        <span className="text-sm font-bold text-[#2B1B17] block">{cat.businessName}</span>
                         <span className="text-xs text-slate-500">Pure Desi Ghee 40+ Items</span>
                       </div>
                       <div className="text-right">
@@ -321,7 +321,7 @@ export default function PackagesPage() {
               {/* Floral & Mandap Decor */}
               <div>
                 <label className="block text-sm font-bold text-slate-800 mb-2 flex items-center gap-2">
-                  <Flower2 className="w-4 h-4 text-rose-600" />
+                  <Flower2 className="w-4 h-4 text-[#8B1E3F]" />
                   Mandap, Floral Stage & Lighting
                 </label>
                 <div className="space-y-2">
@@ -332,11 +332,11 @@ export default function PackagesPage() {
                       className={`flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer transition ${
                         selectedDecor === dec.id
                           ? "border-rose-600 bg-rose-50/70 ring-2 ring-rose-200"
-                          : "border-stone-200 hover:bg-stone-50"
+                          : "border-[#E8DACB] hover:bg-[#FAF5EE]"
                       }`}
                     >
                       <div>
-                        <span className="text-sm font-bold text-slate-900 block">{dec.businessName}</span>
+                        <span className="text-sm font-bold text-[#2B1B17] block">{dec.businessName}</span>
                         <span className="text-xs text-slate-500">Varmala stage + Pyro special effects</span>
                       </div>
                       <div className="text-right">
@@ -352,7 +352,7 @@ export default function PackagesPage() {
 
             {/* Right Summary & Booking Checkout Column */}
             <div className="lg:col-span-5">
-              <div className="bg-stone-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl sticky top-28">
+              <div className="bg-[#2B1B17] text-white rounded-3xl p-6 sm:p-8 shadow-xl sticky top-28">
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
                   Cost Breakdown & Profit Margin
                 </span>
@@ -365,7 +365,7 @@ export default function PackagesPage() {
                     <span>Vendor Payout (Halls + Pandal + Food):</span>
                     <span className="font-semibold text-stone-200">₹{totalVendorBase.toLocaleString("en-IN")}</span>
                   </div>
-                  <div className="flex justify-between text-emerald-400">
+                  <div className="flex justify-between text-[#D4AF37]">
                     <span>Aashirwaad Weddings Margin (~15%):</span>
                     <span className="font-semibold">+₹{totalPlatformProfit.toLocaleString("en-IN")}</span>
                   </div>
@@ -383,8 +383,8 @@ export default function PackagesPage() {
 
                 {/* Instant Quote Form */}
                 {bookedReceipt ? (
-                  <div className="mt-6 bg-stone-800 p-5 rounded-2xl border border-emerald-500/40 text-center">
-                    <Check className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
+                  <div className="mt-6 bg-stone-800 p-5 rounded-2xl border border-[#C59B27]/40 text-center">
+                    <Check className="w-8 h-8 text-[#D4AF37] mx-auto mb-2" />
                     <h4 className="font-bold text-white text-base">Booking Inquired!</h4>
                     <p className="text-xs text-stone-300 mt-1">Ref ID: <span className="font-mono text-amber-400">{bookedReceipt.bookingNumber}</span></p>
                     <p className="text-xs text-stone-400 mt-2">Our event coordinator will call on {bookedReceipt.customerPhone} within 2 hours.</p>
@@ -426,7 +426,7 @@ export default function PackagesPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-xs sm:text-sm shadow-md transition disabled:opacity-50 mt-2"
+                      className="w-full bg-[#8B1E3F] hover:bg-[#6E1631] text-white font-bold py-3 rounded-xl text-xs sm:text-sm shadow-md transition disabled:opacity-50 mt-2"
                     >
                       {isSubmitting ? "Generating Quotation..." : "Lock Package Quotation & Dates"}
                     </button>
