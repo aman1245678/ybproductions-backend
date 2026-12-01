@@ -83,9 +83,9 @@ export default function Navbar() {
           {/* Brand Logo */}
           <Link href="/" className="flex items-center shrink-0 group">
             <img
-              src="/kanyadan/logo.png?v=3"
+              src="/kanyadan/logo.png?v=4"
               alt="AASHIRWAAD Weddings"
-              className="h-10 sm:h-11 md:h-12 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
+              className="h-11 sm:h-12 md:h-14 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
             />
           </Link>
 
