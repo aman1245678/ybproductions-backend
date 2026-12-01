@@ -19,6 +19,7 @@ import {
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileFindMatchesOpen, setMobileFindMatchesOpen] = useState(false);
+  const [mobileVenuesOpen, setMobileVenuesOpen] = useState(false);
   const [mobileWeddingMgmtOpen, setMobileWeddingMgmtOpen] = useState(false);
 
   return (
@@ -125,7 +126,77 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* 3. WEDDING MANAGEMENT (Clean, Compact Minimal Dropdown) */}
+            {/* 3. VENUES & VENDORS DIRECTORY (Clean, Compact Minimal Dropdown) */}
+            <div className="relative group">
+              <button 
+                type="button"
+                className="flex items-center gap-1 py-2 hover:text-emerald-600 transition font-semibold cursor-pointer"
+              >
+                <span>Venues &amp; Vendors</span>
+                <ChevronDown className="w-3.5 h-3.5 text-stone-400 group-hover:text-emerald-600 group-hover:rotate-180 transition-transform duration-200" />
+              </button>
+
+              {/* Simple & Compact Directory Menu */}
+              <div className="absolute top-full left-0 w-56 bg-white rounded-xl shadow-lg border border-stone-200 py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 transform group-hover:translate-y-0 translate-y-1">
+                <Link
+                  href="/venues?category=WEDDING_VENUES"
+                  className="block px-4 py-2 text-xs font-semibold text-stone-700 hover:text-emerald-700 hover:bg-emerald-50 transition"
+                >
+                  List of Wedding Venues
+                </Link>
+                <Link
+                  href="/venues?category=PHOTOGRAPHERS"
+                  className="block px-4 py-2 text-xs font-semibold text-stone-700 hover:text-emerald-700 hover:bg-emerald-50 transition"
+                >
+                  Wedding Photographers
+                </Link>
+                <Link
+                  href="/venues?category=MAKEUP_ARTISTS"
+                  className="block px-4 py-2 text-xs font-semibold text-stone-700 hover:text-emerald-700 hover:bg-emerald-50 transition"
+                >
+                  Bridal Makeup Artists
+                </Link>
+                <Link
+                  href="/venues?category=DECORATORS"
+                  className="block px-4 py-2 text-xs font-semibold text-stone-700 hover:text-emerald-700 hover:bg-emerald-50 transition"
+                >
+                  Wedding Decorators
+                </Link>
+                <Link
+                  href="/venues?category=CATERERS"
+                  className="block px-4 py-2 text-xs font-semibold text-stone-700 hover:text-emerald-700 hover:bg-emerald-50 transition"
+                >
+                  Wedding Caterers
+                </Link>
+                <Link
+                  href="/venues?category=MEHENDI_ARTISTS"
+                  className="block px-4 py-2 text-xs font-semibold text-stone-700 hover:text-emerald-700 hover:bg-emerald-50 transition"
+                >
+                  Mehendi Artists
+                </Link>
+                <Link
+                  href="/venues?category=ENTERTAINMENT"
+                  className="block px-4 py-2 text-xs font-semibold text-stone-700 hover:text-emerald-700 hover:bg-emerald-50 transition"
+                >
+                  DJ, Music &amp; Entertainment
+                </Link>
+                <Link
+                  href="/venues?category=INVITATIONS"
+                  className="block px-4 py-2 text-xs font-semibold text-stone-700 hover:text-emerald-700 hover:bg-emerald-50 transition"
+                >
+                  Invitations &amp; Favors
+                </Link>
+                <div className="my-1 border-t border-stone-100" />
+                <Link
+                  href="/venues"
+                  className="block px-4 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition"
+                >
+                  View All Venues &amp; Vendors
+                </Link>
+              </div>
+            </div>
+
+            {/* 4. WEDDING MANAGEMENT (Clean, Compact Minimal Dropdown) */}
             <div className="relative group">
               <button 
                 type="button"
@@ -250,6 +321,78 @@ export default function Navbar() {
                   className="block px-3 py-2 rounded-lg hover:bg-emerald-50 text-stone-700 font-medium"
                 >
                   Premium / VIP Matches
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* Venues & Vendors (Accordion) */}
+          <div className="border border-stone-200 rounded-xl overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setMobileVenuesOpen(!mobileVenuesOpen)}
+              className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-stone-800 bg-stone-50"
+            >
+              <span>Venues &amp; Vendors</span>
+              <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform ${mobileVenuesOpen ? "rotate-180" : ""}`} />
+            </button>
+            {mobileVenuesOpen && (
+              <div className="p-1 space-y-0.5 bg-white text-xs">
+                <Link
+                  href="/venues?category=WEDDING_VENUES"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-lg hover:bg-emerald-50 text-stone-700 font-medium"
+                >
+                  List of Wedding Venues
+                </Link>
+                <Link
+                  href="/venues?category=PHOTOGRAPHERS"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-lg hover:bg-emerald-50 text-stone-700 font-medium"
+                >
+                  Wedding Photographers
+                </Link>
+                <Link
+                  href="/venues?category=MAKEUP_ARTISTS"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-lg hover:bg-emerald-50 text-stone-700 font-medium"
+                >
+                  Bridal Makeup Artists
+                </Link>
+                <Link
+                  href="/venues?category=DECORATORS"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-lg hover:bg-emerald-50 text-stone-700 font-medium"
+                >
+                  Wedding Decorators
+                </Link>
+                <Link
+                  href="/venues?category=CATERERS"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-lg hover:bg-emerald-50 text-stone-700 font-medium"
+                >
+                  Wedding Caterers
+                </Link>
+                <Link
+                  href="/venues?category=MEHENDI_ARTISTS"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-lg hover:bg-emerald-50 text-stone-700 font-medium"
+                >
+                  Mehendi Artists
+                </Link>
+                <Link
+                  href="/venues?category=ENTERTAINMENT"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-lg hover:bg-emerald-50 text-stone-700 font-medium"
+                >
+                  DJ, Music &amp; Entertainment
+                </Link>
+                <Link
+                  href="/venues"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-lg hover:bg-emerald-50 text-emerald-700 font-bold border-t border-stone-100"
+                >
+                  View All Venues &amp; Vendors
                 </Link>
               </div>
             )}
