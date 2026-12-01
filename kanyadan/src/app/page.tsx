@@ -47,7 +47,7 @@ export default function HomePage() {
       titleLine1: "Find Your",
       titleLine2: "Life Partner",
       href: "/register",
-      iconBg: "bg-[#F7EFE5] text-[#8B1E3F]",
+      iconBg: "bg-[#140303] text-[#FF2E2E]",
       icon: (
         <svg className="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M16 4C14.5 2 12 2 10.5 3.5C9 5 9 7.5 10.5 9L16 14L21.5 9C23 7.5 23 5 21.5 3.5C20 2 17.5 2 16 4Z" fill="currentColor" fillOpacity="0.15" stroke="currentColor"/>
@@ -116,7 +116,7 @@ export default function HomePage() {
       titleLine1: "Curated",
       titleLine2: "Wedding Packages",
       href: "/packages",
-      iconBg: "bg-rose-100 text-[#8B1E3F]",
+      iconBg: "bg-rose-100 text-[#FF2E2E]",
       icon: (
         <svg className="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M5 13H27V17H5V13Z" stroke="currentColor" strokeLinejoin="round" />
@@ -171,12 +171,12 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFDF9] text-[#2B1B17] font-sans">
+    <div className="flex flex-col min-h-screen bg-[#000000] text-white font-sans">
       
       {/* =========================================================================
           HERO BANNER - HEROCONTENT WITH SUBTLE OVERLAY TEXT
       ========================================================================== */}
-      <section className="relative w-full bg-[#FFFDF9] pb-3 overflow-hidden select-none">
+      <section className="relative w-full bg-[#000000] pb-3 overflow-hidden select-none">
         
         {/* Full-width Hero Container with Background Image & Subtle Content Overlay */}
         <div className="relative w-full h-[400px] sm:h-[480px] md:h-[550px] lg:h-[620px] xl:h-[660px] overflow-hidden shadow-sm">
@@ -184,7 +184,7 @@ export default function HomePage() {
           <img 
             src="/kanyadan/herosection.jpg" 
             alt="Aashirwaad Weddings Royal Couple" 
-            className="w-full h-full object-cover object-[center_18%] select-none"
+            className="w-full h-full object-cover object-[center_22%] select-none"
           />
 
           {/* Soft Gradient Overlay: darker at bottom for clean text contrast, completely transparent at top/center so faces stay clear */}
@@ -196,10 +196,10 @@ export default function HomePage() {
               
               {/* Pill Badge - YouSpot Hero Rise */}
               <div 
-                className="hero-rise inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-[#D4AF37] text-xs font-medium mb-2 sm:mb-2.5 shadow-xs"
+                className="hero-rise inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-[#FF3333] text-xs font-medium mb-2 sm:mb-2.5 shadow-xs"
                 style={{ animationDelay: '0.08s' }}
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FF2E2E]" />
                 <span className="tracking-wide">India's Trusted Dowry-Free Matrimonial Platform</span>
               </div>
 
@@ -211,9 +211,9 @@ export default function HomePage() {
                   <span className="hero-rise" style={{ animationDelay: '0.31s' }}>with</span>
                 </span>
                 <span className="block mt-0.5 sm:mt-1">
-                  <span className="hero-rise text-amber-300" style={{ animationDelay: '0.39s' }}>Dignity,</span>{" "}
-                  <span className="hero-rise text-amber-300" style={{ animationDelay: '0.47s' }}>Equality</span>{" "}
-                  <span className="hero-rise text-amber-300" style={{ animationDelay: '0.54s' }}>&amp; Respect</span>
+                  <span className="hero-rise text-[#FF2E2E]" style={{ animationDelay: '0.39s' }}>Dignity,</span>{" "}
+                  <span className="hero-rise text-[#FF2E2E]" style={{ animationDelay: '0.47s' }}>Equality</span>{" "}
+                  <span className="hero-rise text-[#FF2E2E]" style={{ animationDelay: '0.54s' }}>&amp; Respect</span>
                 </span>
               </h1>
 
@@ -236,18 +236,18 @@ export default function HomePage() {
           className="hero-card-rise max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 md:-mt-8 relative z-20"
           style={{ animationDelay: '0.70s' }}
         >
-          <div className="p-3.5 sm:p-4 bg-white rounded-2xl sm:rounded-full shadow-2xl border border-[#E8DACB] transition-all duration-300 hover:shadow-[0_20px_50px_rgba(139,30,63,0.12)]">
+          <div className="p-3.5 sm:p-4 bg-[#0E0303] rounded-2xl sm:rounded-full shadow-2xl border border-[#830000]/45 transition-all duration-300 hover:shadow-[0_20px_50px_rgba(255,0,0,0.12)]">
             <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-left items-end">
                 
                 {/* 1. Looking For (Clean English Matrimonial Vocab) */}
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF2E2E] mb-1">
                     Looking For
                   </label>
                   <select 
                     value={lookingFor}
                     onChange={(e) => setLookingFor(e.target.value as "Bride" | "Groom")}
-                    className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-3 py-2.5 text-sm font-semibold text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F] cursor-pointer"
+                    className="w-full bg-[#180404] border border-[#830000]/45 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#FF0000] cursor-pointer"
                   >
                     <option value="Bride">Bride</option>
                     <option value="Groom">Groom</option>
@@ -256,14 +256,14 @@ export default function HomePage() {
 
                 {/* 2. Age Selection: From & To */}
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF2E2E] mb-1">
                     Age (From - To)
                   </label>
                   <div className="flex items-center gap-1.5">
                     <select 
                       value={ageFrom}
                       onChange={(e) => setAgeFrom(Number(e.target.value))}
-                      className="w-1/2 bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-2 py-2.5 text-xs sm:text-sm font-semibold text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F] cursor-pointer"
+                      className="w-1/2 bg-[#180404] border border-[#830000]/45 rounded-xl px-2 py-2.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#FF0000] cursor-pointer"
                     >
                       {[18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 35, 40].map((age) => (
                         <option key={age} value={age}>{age} Yrs</option>
@@ -273,7 +273,7 @@ export default function HomePage() {
                     <select 
                       value={ageTo}
                       onChange={(e) => setAgeTo(Number(e.target.value))}
-                      className="w-1/2 bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-2 py-2.5 text-xs sm:text-sm font-semibold text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F] cursor-pointer"
+                      className="w-1/2 bg-[#180404] border border-[#830000]/45 rounded-xl px-2 py-2.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#FF0000] cursor-pointer"
                     >
                       {[21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 35, 40, 45, 50, 60].map((age) => (
                         <option key={age} value={age}>{age} Yrs</option>
@@ -284,13 +284,13 @@ export default function HomePage() {
 
                 {/* 3. Religion */}
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF2E2E] mb-1">
                     Religion
                   </label>
                   <select 
                     value={religion}
                     onChange={(e) => setReligion(e.target.value)}
-                    className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-3 py-2.5 text-sm font-semibold text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F] cursor-pointer"
+                    className="w-full bg-[#180404] border border-[#830000]/45 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#FF0000] cursor-pointer"
                   >
                     <option value="Hindu">Hindu</option>
                     <option value="Muslim">Muslim</option>
@@ -304,13 +304,13 @@ export default function HomePage() {
 
                 {/* 4. Mother Tongue */}
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF2E2E] mb-1">
                     Mother Tongue
                   </label>
                   <select 
                     value={motherTongue}
                     onChange={(e) => setMotherTongue(e.target.value)}
-                    className="w-full bg-[#FAF5EE] border border-[#E8DACB] rounded-xl px-3 py-2.5 text-sm font-semibold text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F] cursor-pointer"
+                    className="w-full bg-[#180404] border border-[#830000]/45 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#FF0000] cursor-pointer"
                   >
                     <option value="Hindi">Hindi</option>
                     <option value="Punjabi">Punjabi</option>
@@ -330,7 +330,7 @@ export default function HomePage() {
                 <div>
                   <button
                     type="submit"
-                    className="smooth-btn w-full bg-[#8B1E3F] hover:bg-[#6E1631] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all cursor-pointer"
+                    className="smooth-btn w-full bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all cursor-pointer"
                   >
                     <span>Let's Begin</span>
                     <ChevronRight className="w-4 h-4 stroke-[2.5]" />
@@ -349,13 +349,13 @@ export default function HomePage() {
       ========================================================================== */}
       <section className="pt-8 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="text-xs uppercase tracking-widest text-[#8B1E3F] font-bold mb-2">
+          <div className="text-xs uppercase tracking-widest text-[#FF2E2E] font-bold mb-2">
             Simple, Transparent &amp; Secure
           </div>
-          <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-[#2B1B17]">
+          <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-white">
             Find Your Match in 3 Simple Steps
           </h2>
-          <p className="mt-2 text-stone-600 text-sm sm:text-base">
+          <p className="mt-2 text-stone-300 text-sm sm:text-base">
             Every step is designed to safeguard your privacy, verify genuine intention, and ensure mutual dignity.
           </p>
         </div>
@@ -363,34 +363,34 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           
           {/* Step 1 */}
-          <div className="bg-white border border-[#E8DACB] rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg hover:border-[#C59B27] transition duration-300">
-            <div className="w-12 h-12 rounded-xl bg-[#F7EFE5] text-[#8B1E3F] font-black text-xl flex items-center justify-center mb-5">
+          <div className="bg-[#0E0303] border border-[#830000]/45 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg hover:border-[#FF0000] transition duration-300">
+            <div className="w-12 h-12 rounded-xl bg-[#140303] text-[#FF2E2E] font-black text-xl flex items-center justify-center mb-5">
               1
             </div>
-            <h3 className="text-lg font-bold text-[#2B1B17] mb-2">Verify Mobile &amp; Profile</h3>
-            <p className="text-stone-600 text-sm leading-relaxed">
+            <h3 className="text-lg font-bold text-white mb-2">Verify Mobile &amp; Profile</h3>
+            <p className="text-stone-300 text-sm leading-relaxed">
               Authenticate your mobile number via OTP, provide essential education, career, and lifestyle details, and get screened by our verification desk.
             </p>
           </div>
 
           {/* Step 2 */}
-          <div className="bg-white border border-[#E8DACB] rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg hover:border-[#C59B27] transition duration-300">
-            <div className="w-12 h-12 rounded-xl bg-[#F7EFE5] text-[#8B1E3F] font-black text-xl flex items-center justify-center mb-5">
+          <div className="bg-[#0E0303] border border-[#830000]/45 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg hover:border-[#FF0000] transition duration-300">
+            <div className="w-12 h-12 rounded-xl bg-[#140303] text-[#FF2E2E] font-black text-xl flex items-center justify-center mb-5">
               2
             </div>
-            <h3 className="text-lg font-bold text-[#2B1B17] mb-2">Discover Screened Matches</h3>
-            <p className="text-stone-600 text-sm leading-relaxed">
+            <h3 className="text-lg font-bold text-white mb-2">Discover Screened Matches</h3>
+            <p className="text-stone-300 text-sm leading-relaxed">
               Explore thoroughly verified profiles filtered by your preferred community, education, profession, location, and lifestyle preferences.
             </p>
           </div>
 
           {/* Step 3 */}
-          <div className="bg-white border border-[#E8DACB] rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg hover:border-[#C59B27] transition duration-300">
-            <div className="w-12 h-12 rounded-xl bg-[#F7EFE5] text-[#8B1E3F] font-black text-xl flex items-center justify-center mb-5">
+          <div className="bg-[#0E0303] border border-[#830000]/45 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg hover:border-[#FF0000] transition duration-300">
+            <div className="w-12 h-12 rounded-xl bg-[#140303] text-[#FF2E2E] font-black text-xl flex items-center justify-center mb-5">
               3
             </div>
-            <h3 className="text-lg font-bold text-[#2B1B17] mb-2">Connect with Dignity</h3>
-            <p className="text-stone-600 text-sm leading-relaxed">
+            <h3 className="text-lg font-bold text-white mb-2">Connect with Dignity</h3>
+            <p className="text-stone-300 text-sm leading-relaxed">
               Connect family-to-family with mutual consent. Celebrate your wedding with pure respect, zero dowry, and transparent vendor coordination.
             </p>
           </div>
@@ -400,7 +400,7 @@ export default function HomePage() {
         <div className="mt-10 text-center">
           <Link
             href="/register"
-            className="inline-flex items-center gap-2 bg-[#8B1E3F] hover:bg-[#6E1631] text-white font-bold px-8 py-3.5 rounded-full text-sm shadow-md transition hover:shadow-lg"
+            className="inline-flex items-center gap-2 bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold px-8 py-3.5 rounded-full text-sm shadow-md transition hover:shadow-lg"
           >
             <span>Register Profile For Free</span>
             <ChevronRight className="w-4 h-4 stroke-[2.5]" />
@@ -411,55 +411,55 @@ export default function HomePage() {
       {/* =========================================================================
           WHY REGISTER WITH AASHIRWAAD (TRUST PILLARS)
       ========================================================================== */}
-      <section className="py-16 bg-white border-y border-[#E8DACB]">
+      <section className="py-16 bg-[#0E0303] border-y border-[#830000]/45">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="font-cinzel text-3xl font-bold text-[#2B1B17]">
+            <h2 className="font-cinzel text-3xl font-bold text-white">
               Why Register on Aashirwaad Weddings?
             </h2>
-            <p className="text-stone-600 text-sm mt-2">
+            <p className="text-stone-300 text-sm mt-2">
               India's trusted platform championing respectful matrimonial alliances and all-in-one wedding coordination.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             
-            <div className="p-6 rounded-2xl bg-[#F7EFE5] border border-[#C59B27]/30 shadow-2xs">
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#8B1E3F]/10 text-[#8B1E3F] flex items-center justify-center mb-4">
+            <div className="p-6 rounded-2xl bg-[#140303] border border-[#830000]/55 shadow-2xs">
+              <div className="w-12 h-12 mx-auto rounded-full bg-[#830000]/35 text-[#FF2E2E] flex items-center justify-center mb-4">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h4 className="text-base font-bold text-[#2B1B17] mb-1">100% ID Screening</h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h4 className="text-base font-bold text-white mb-1">100% ID Screening</h4>
+              <p className="text-xs text-stone-300 leading-relaxed">
                 Govt ID &amp; mobile OTP verified profiles to prevent fake registrations and commercial brokers.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#FFFDF9] border border-[#C59B27]/25 shadow-2xs">
-              <div className="w-12 h-12 mx-auto rounded-full bg-rose-100 text-[#8B1E3F] flex items-center justify-center mb-4">
+            <div className="p-6 rounded-2xl bg-[#000000] border border-[#830000]/45 shadow-2xs">
+              <div className="w-12 h-12 mx-auto rounded-full bg-rose-100 text-[#FF2E2E] flex items-center justify-center mb-4">
                 <Heart className="w-6 h-6" />
               </div>
-              <h4 className="text-base font-bold text-[#2B1B17] mb-1">Zero Dowry Pledge</h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h4 className="text-base font-bold text-white mb-1">Zero Dowry Pledge</h4>
+              <p className="text-xs text-stone-300 leading-relaxed">
                 Families who pledge equality, transparent arrangements, and mutual respect.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#FFFDF9] border border-[#C59B27]/25 shadow-2xs">
+            <div className="p-6 rounded-2xl bg-[#000000] border border-[#830000]/45 shadow-2xs">
               <div className="w-12 h-12 mx-auto rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
                 <Lock className="w-6 h-6" />
               </div>
-              <h4 className="text-base font-bold text-[#2B1B17] mb-1">100% Privacy Control</h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h4 className="text-base font-bold text-white mb-1">100% Privacy Control</h4>
+              <p className="text-xs text-stone-300 leading-relaxed">
                 Control who views your photos and contact information with custom permission controls.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#FFFDF9] border border-[#C59B27]/25 shadow-2xs">
+            <div className="p-6 rounded-2xl bg-[#000000] border border-[#830000]/45 shadow-2xs">
               <div className="w-12 h-12 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
                 <Building2 className="w-6 h-6" />
               </div>
-              <h4 className="text-base font-bold text-[#2B1B17] mb-1">All-In-One Weddings</h4>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <h4 className="text-base font-bold text-white mb-1">All-In-One Weddings</h4>
+              <p className="text-xs text-stone-300 leading-relaxed">
                 Banquet halls, Vedic pandals, catering packages, and photography in one trusted ecosystem.
               </p>
             </div>
@@ -473,32 +473,32 @@ export default function HomePage() {
       ========================================================================== */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="text-xs uppercase tracking-widest text-[#8B1E3F] font-bold mb-2">
+          <div className="text-xs uppercase tracking-widest text-[#FF2E2E] font-bold mb-2">
             Real Couples, Real Happiness
           </div>
-          <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-[#2B1B17]">
+          <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-white">
             Matched with Dignity &amp; Respect
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {successStories.map((story, i) => (
-            <div key={i} className="bg-white border border-[#E8DACB] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            <div key={i} className="bg-[#0E0303] border border-[#830000]/45 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
               <div className="relative h-60 w-full">
                 <img 
                   src={story.image} 
                   alt={story.names} 
                   className="w-full h-full object-cover object-top"
                 />
-                <div className="absolute top-3 right-3 bg-[#8B1E3F] text-white px-3 py-1 rounded-full text-[11px] font-bold shadow-xs">
+                <div className="absolute top-3 right-3 bg-[#BC0202] text-white px-3 py-1 rounded-full text-[11px] font-bold shadow-xs">
                   {story.tag}
                 </div>
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-lg font-bold text-[#2B1B17]">{story.names}</h3>
-                  <div className="text-xs text-[#8B1E3F] font-semibold mb-2">{story.city}</div>
-                  <p className="text-stone-600 text-xs sm:text-sm leading-relaxed italic">
+                  <h3 className="text-lg font-bold text-white">{story.names}</h3>
+                  <div className="text-xs text-[#FF2E2E] font-semibold mb-2">{story.city}</div>
+                  <p className="text-stone-300 text-xs sm:text-sm leading-relaxed italic">
                     "{story.story}"
                   </p>
                 </div>
@@ -511,13 +511,13 @@ export default function HomePage() {
       {/* =========================================================================
           FREQUENTLY ASKED QUESTIONS
       ========================================================================== */}
-      <section className="py-16 bg-white border-t border-[#E8DACB]">
+      <section className="py-16 bg-[#0E0303] border-t border-[#830000]/45">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <h2 className="font-cinzel text-3xl font-bold text-[#2B1B17]">
+            <h2 className="font-cinzel text-3xl font-bold text-white">
               Frequently Asked Questions
             </h2>
-            <p className="text-stone-600 text-sm mt-2">
+            <p className="text-stone-300 text-sm mt-2">
               Everything you need to know about finding a partner and planning your wedding.
             </p>
           </div>
@@ -526,18 +526,18 @@ export default function HomePage() {
             {faqs.map((faq, idx) => (
               <div 
                 key={idx}
-                className="border border-[#E8DACB] rounded-xl bg-[#FFFDF9] overflow-hidden"
+                className="border border-[#830000]/45 rounded-xl bg-[#000000] overflow-hidden"
               >
                 <button
                   type="button"
                   onClick={() => toggleFaq(idx)}
-                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left text-sm sm:text-base font-semibold text-[#2B1B17] hover:text-[#8B1E3F] transition"
+                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left text-sm sm:text-base font-semibold text-white hover:text-[#FF2E2E] transition"
                 >
                   <span>{faq.q}</span>
-                  <ChevronDown className={`w-4 h-4 text-[#8B1E3F] shrink-0 transition-transform duration-300 ${activeFaq === idx ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 text-[#FF2E2E] shrink-0 transition-transform duration-300 ${activeFaq === idx ? "rotate-180" : ""}`} />
                 </button>
                 {activeFaq === idx && (
-                  <div className="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-[#C59B27]/25 bg-white pt-3">
+                  <div className="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-stone-300 leading-relaxed border-t border-[#830000]/45 bg-[#0E0303] pt-3">
                     {faq.a}
                   </div>
                 )}
@@ -550,17 +550,17 @@ export default function HomePage() {
       {/* =========================================================================
           BOTTOM CTA BANNER (ROYAL CRIMSON & GOLD GRADIENT)
       ========================================================================== */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-[#FFFDF9] text-center">
-        <div className="max-w-4xl mx-auto bg-gradient-to-r from-[#8B1E3F] via-[#731734] to-[#5A1128] border border-[#C59B27]/40 rounded-3xl p-10 sm:p-14 text-white shadow-xl">
+      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-[#000000] text-center">
+        <div className="max-w-4xl mx-auto bg-gradient-to-r from-[#830000] via-[#BC0202] to-[#3D0000] border border-[#BC0202]/60 rounded-3xl p-10 sm:p-14 text-white shadow-xl">
           <h2 className="font-cinzel text-3xl sm:text-4xl font-bold mb-3">
             Begin Your Matchmaking Journey Today
           </h2>
-          <p className="text-[#F7EFE5] text-sm sm:text-base mb-8 max-w-xl mx-auto">
+          <p className="text-stone-200 text-sm sm:text-base mb-8 max-w-xl mx-auto">
             Create your profile in minutes, verify your details, and take the first step towards a lifelong partnership founded on dignity and mutual respect.
           </p>
           <Link
             href="/register"
-            className="inline-flex items-center gap-2 bg-white text-[#6E1631] hover:bg-[#F7EFE5] font-bold px-10 py-3.5 rounded-full text-sm sm:text-base shadow-lg transition"
+            className="smooth-btn inline-flex items-center gap-2 bg-[#000000] text-white border border-[#FF0000]/70 hover:bg-[#1A0202] font-bold px-10 py-3.5 rounded-full text-sm sm:text-base shadow-[0_0_24px_rgba(0,0,0,0.6)] transition"
           >
             <span>Register Profile For Free</span>
             <ChevronRight className="w-5 h-5 stroke-[2.5]" />

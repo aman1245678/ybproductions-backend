@@ -58,35 +58,35 @@ function VenuesDirectoryContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] py-10 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#000000] py-10 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-7xl mx-auto">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-medium text-stone-500 mb-6">
-          <Link href="/" className="hover:text-[#8B1E3F] transition">
+        <div className="flex items-center gap-2 text-xs font-medium text-stone-400 mb-6">
+          <Link href="/" className="hover:text-[#FF2E2E] transition">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-          <span className="text-[#8B1E3F] font-semibold">
+          <span className="text-[#FF2E2E] font-semibold">
             Wedding Management
           </span>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-          <span className="text-stone-700">List of Wedding Venues &amp; Vendors</span>
+          <span className="text-stone-200">List of Wedding Venues &amp; Vendors</span>
         </div>
 
         {/* Page Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
           <div>
-            <h1 className="hero-rise-block font-cinzel text-3xl sm:text-4xl font-extrabold text-[#2B1B17] tracking-tight">
+            <h1 className="hero-rise-block font-cinzel text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               List of Wedding Venues &amp; Vendors
             </h1>
-            <p className="hero-rise-block text-stone-600 text-sm sm:text-base mt-2 max-w-2xl">
+            <p className="hero-rise-block text-stone-300 text-sm sm:text-base mt-2 max-w-2xl">
               Browse wedding resorts, venues, photographers, makeup artists, decorators, caterers, and more. Click any listing to submit your inquiry through our wedding management desk.
             </p>
           </div>
 
           <Link
             href="/business-inquiry"
-            className="smooth-btn shrink-0 inline-flex items-center justify-center gap-2 bg-[#8B1E3F] hover:bg-[#6E1631] text-white font-bold px-5 py-3 rounded-xl text-sm shadow-sm transition"
+            className="smooth-btn shrink-0 inline-flex items-center justify-center gap-2 bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold px-5 py-3 rounded-xl text-sm shadow-sm transition"
           >
             <Building2 className="w-4 h-4" />
             <span>Submit General Inquiry</span>
@@ -94,15 +94,15 @@ function VenuesDirectoryContent() {
         </div>
 
         {/* Neutral Non-Exclusivity Notice */}
-        <div className="bg-white/90 border border-[#E8DACB] rounded-2xl px-4 py-3 mb-6 flex items-start gap-2.5 text-xs text-stone-600">
-          <Info className="w-4 h-4 text-[#8B1E3F] shrink-0 mt-0.5" />
+        <div className="bg-[#120303]/90 border border-[#830000]/45 rounded-2xl px-4 py-3 mb-6 flex items-start gap-2.5 text-xs text-stone-300">
+          <Info className="w-4 h-4 text-[#FF2E2E] shrink-0 mt-0.5" />
           <p>
-            <strong className="text-stone-800">Directory Notice:</strong> This is an informational list of wedding venues and service providers for your reference and does not imply exclusivity. Clicking any venue or vendor directs your inquiry to our wedding management desk for assistance with availability and coordination.
+            <strong className="text-stone-100">Directory Notice:</strong> This is an informational list of wedding venues and service providers for your reference and does not imply exclusivity. Clicking any venue or vendor directs your inquiry to our wedding management desk for assistance with availability and coordination.
           </p>
         </div>
 
         {/* Filter Bar: Category Tabs + Search */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-[#E8DACB] mb-8 space-y-4">
+        <div className="bg-[#0E0303] p-4 sm:p-5 rounded-2xl shadow-xs border border-[#830000]/45 mb-8 space-y-4">
           <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
             {/* Search Box */}
             <div className="relative w-full lg:w-80">
@@ -112,25 +112,25 @@ function VenuesDirectoryContent() {
                 placeholder="Search venue, vendor, or area..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-[#FAF5EE] border border-[#E8DACB] rounded-xl text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                className="w-full pl-10 pr-4 py-2.5 bg-[#180404] border border-[#830000]/45 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF0000]"
               />
             </div>
 
             {/* Count indicator */}
-            <div className="text-xs font-semibold text-stone-500">
-              Showing <span className="text-[#8B1E3F] font-bold">{filteredList.length}</span> listings
+            <div className="text-xs font-semibold text-stone-400">
+              Showing <span className="text-[#FF2E2E] font-bold">{filteredList.length}</span> listings
             </div>
           </div>
 
           {/* Category Filter Buttons */}
-          <div className="flex flex-wrap gap-2 pt-2 border-t border-[#EFE5D8]">
+          <div className="flex flex-wrap gap-2 pt-2 border-t border-[#830000]/30">
             <button
               type="button"
               onClick={() => setSelectedCategory("ALL")}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
                 selectedCategory === "ALL"
-                  ? "bg-[#8B1E3F] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                  ? "bg-[#BC0202] text-white shadow-xs"
+                  : "bg-[#1A0404] text-stone-200 hover:bg-[#220505]"
               }`}
             >
               All Categories ({WEDDING_DIRECTORY_LIST.length})
@@ -147,8 +147,8 @@ function VenuesDirectoryContent() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
                     selectedCategory === cat.id
-                      ? "bg-[#8B1E3F] text-white shadow-xs"
-                      : "bg-stone-100 text-stone-700 hover:bg-stone-200"
+                      ? "bg-[#BC0202] text-white shadow-xs"
+                      : "bg-[#1A0404] text-stone-200 hover:bg-[#220505]"
                   }`}
                 >
                   {cat.shortLabel} ({count})
@@ -160,8 +160,8 @@ function VenuesDirectoryContent() {
 
         {/* Clean Directory List Grid (No Features, No Exclusivity, Every Click -> Our Inquiry Form) */}
         {filteredList.length === 0 ? (
-          <div className="bg-white border border-[#E8DACB] rounded-2xl p-10 text-center">
-            <p className="text-stone-600 text-sm">
+          <div className="bg-[#0E0303] border border-[#830000]/45 rounded-2xl p-10 text-center">
+            <p className="text-stone-300 text-sm">
               No venues or vendors matched &ldquo;{searchQuery}&rdquo;.
             </p>
             <button
@@ -170,7 +170,7 @@ function VenuesDirectoryContent() {
                 setSearchQuery("");
                 setSelectedCategory("ALL");
               }}
-              className="mt-3 text-xs font-bold text-[#8B1E3F] hover:underline cursor-pointer"
+              className="mt-3 text-xs font-bold text-[#FF2E2E] hover:underline cursor-pointer"
             >
               Reset Filters
             </button>
@@ -188,27 +188,27 @@ function VenuesDirectoryContent() {
                 <Link
                   key={item.id}
                   href={inquiryHref}
-                  className="group bg-white rounded-2xl border border-[#E8DACB] hover:border-[#C59B27] p-5 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-4"
+                  className="group bg-[#0E0303] rounded-2xl border border-[#830000]/45 hover:border-[#FF0000] p-5 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-4"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <span className="text-[11px] font-semibold text-[#8B1E3F] bg-[#F7EFE5] border border-[#C59B27]/25 px-2.5 py-0.5 rounded-md">
+                      <span className="text-[11px] font-semibold text-[#FF2E2E] bg-[#140303] border border-[#830000]/45 px-2.5 py-0.5 rounded-md">
                         {item.subType || getCategoryLabel(item.category)}
                       </span>
-                      <ArrowUpRight className="w-4 h-4 text-stone-400 group-hover:text-[#8B1E3F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+                      <ArrowUpRight className="w-4 h-4 text-stone-400 group-hover:text-[#FF2E2E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
                     </div>
 
-                    <h2 className="mt-3 text-base font-bold text-[#2B1B17] group-hover:text-[#6E1631] transition leading-snug">
+                    <h2 className="mt-3 text-base font-bold text-white group-hover:text-[#FF0000] transition leading-snug">
                       {item.name}
                     </h2>
 
-                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-stone-500">
+                    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-stone-400">
                       <MapPin className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                       <span>{item.location}</span>
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[#EFE5D8] flex items-center justify-between text-xs font-semibold text-[#8B1E3F]">
+                  <div className="pt-3 border-t border-[#830000]/30 flex items-center justify-between text-xs font-semibold text-[#FF2E2E]">
                     <span>Inquire via Our Desk</span>
                     <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
@@ -226,7 +226,7 @@ export default function VenuesDirectoryPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FFFDF9] py-16 px-4 text-center text-sm text-stone-600">
+        <div className="min-h-screen bg-[#000000] py-16 px-4 text-center text-sm text-stone-300">
           Loading wedding venues &amp; vendors list...
         </div>
       }

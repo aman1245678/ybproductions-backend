@@ -2,13 +2,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600;1,700;1,800;1,900&family=Cinzel:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  --background: #FFFDF9;
-  --foreground: #2B1B17;
-  --secondary-bg: #F7EFE5;
-  --primary-crimson: #8B1E3F;
-  --primary-crimson-hover: #6E1631;
-  --accent-gold: #C59B27;
-  --accent-gold-light: #D4AF37;
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --surface-dark: #0D0303;
+  --surface-card: #140505;
+  --deep-maroon: #830000;
+  --crimson-red: #BC0202;
+  --scarlet-red: #FF0000;
 }
 
 @theme inline {
@@ -17,8 +17,8 @@
 }
 
 body {
-  background: #FFFDF9;
-  color: #2B1B17;
+  background: #000000;
+  color: #FFFFFF;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   letter-spacing: -0.01em;
 }
@@ -31,17 +31,24 @@ body {
   font-family: 'Cinzel', serif;
 }
 
-/* Royal Crimson & Champagne Gold Gradients */
+/* Obsidian & Crimson Luxury Gradients */
 .emerald-gradient-text,
 .royal-gradient-text {
-  background: linear-gradient(135deg, #8B1E3F 0%, #B43257 50%, #C59B27 100%);
+  background: linear-gradient(135deg, #FF0000 0%, #BC0202 50%, #FF4D4D 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .emerald-card-glow,
 .royal-card-glow {
-  box-shadow: 0 10px 30px -5px rgba(139, 30, 63, 0.14), 0 4px 6px -2px rgba(197, 155, 39, 0.08);
+  box-shadow: 0 12px 36px -6px rgba(188, 2, 2, 0.28), 0 4px 12px -2px rgba(255, 0, 0, 0.14);
+}
+
+/* Dark Select Dropdown Options Styling */
+select option,
+select optgroup {
+  background-color: #0D0303;
+  color: #FFFFFF;
 }
 
 /* =========================================================================
@@ -51,6 +58,7 @@ body {
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 @keyframes hero-rise {
@@ -130,7 +138,7 @@ html {
 
 .smooth-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px -8px rgba(139, 30, 63, 0.16), 0 4px 12px -2px rgba(197, 155, 39, 0.08);
+  box-shadow: 0 18px 36px -8px rgba(188, 2, 2, 0.32), 0 4px 14px -2px rgba(255, 0, 0, 0.16);
 }
 
 .smooth-btn {
