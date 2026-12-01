@@ -71,13 +71,13 @@ export default function JoinVendorPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#000000] py-12 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#1A0202] py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-3xl mx-auto">
         
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 bg-[#140303] text-[#FF2E2E] text-xs font-bold uppercase px-3.5 py-1.5 rounded-full border border-[#830000]/60 mb-3">
-            <Building2 className="w-4 h-4 text-[#FF0000]" />
+          <div className="inline-flex items-center gap-2 bg-[#260606] text-[#FF8917] text-xs font-bold uppercase px-3.5 py-1.5 rounded-full border border-[#FF8917]/35 mb-3">
+            <Building2 className="w-4 h-4 text-[#FF8917]" />
             Vendor Partnership Program
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-cinzel">
@@ -89,42 +89,42 @@ export default function JoinVendorPage() {
         </div>
 
         {successResponse ? (
-          <div className="bg-[#0E0303] rounded-3xl p-8 sm:p-10 shadow-xl border border-[#830000]/45 text-center animate-in zoom-in-95">
-            <div className="w-16 h-16 rounded-full bg-[#140303] text-[#FF0000] flex items-center justify-center mx-auto mb-4">
+          <div className="bg-[#250606] rounded-3xl p-8 sm:p-10 shadow-xl border border-[#FF8917]/25 text-center animate-in zoom-in-95">
+            <div className="w-16 h-16 rounded-full bg-[#260606] text-[#FF8917] flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="w-10 h-10" />
             </div>
             <h2 className="text-2xl font-bold text-white">Congratulations! Property Registered</h2>
             <p className="text-stone-300 text-sm mt-1 max-w-md mx-auto">
-              Your property <span className="font-semibold text-[#FF2E2E]">{successResponse.businessName}</span> has been successfully added to the Aashirwaad Weddings directory.
+              Your property <span className="font-semibold text-[#FF8917]">{successResponse.businessName}</span> has been successfully added to the Aashirwaad Weddings directory.
             </p>
 
-            <div className="mt-6 p-5 bg-[#180404] rounded-2xl border border-[#830000]/45 max-w-sm mx-auto text-left text-sm space-y-2">
+            <div className="mt-6 p-5 bg-[#2C0808] rounded-2xl border border-[#FF8917]/25 max-w-sm mx-auto text-left text-sm space-y-2">
               <div className="flex justify-between">
                 <span className="text-stone-400">Your Base Price:</span>
                 <span className="font-bold text-white">₹{successResponse.basePrice.toLocaleString("en-IN")}</span>
               </div>
-              <div className="flex justify-between text-[#FF2E2E]">
+              <div className="flex justify-between text-[#FF8917]">
                 <span>Platform Margin ({successResponse.markupPercentage}%):</span>
                 <span className="font-bold">+₹{Math.round((successResponse.basePrice * successResponse.markupPercentage) / 100).toLocaleString("en-IN")}</span>
               </div>
-              <div className="flex justify-between border-t border-[#830000]/45 pt-2 font-extrabold text-white">
+              <div className="flex justify-between border-t border-[#FF8917]/25 pt-2 font-extrabold text-white">
                 <span>Client Listed Price:</span>
-                <span className="text-[#FF2E2E]">₹{successResponse.clientPrice.toLocaleString("en-IN")}</span>
+                <span className="text-[#FF8917]">₹{successResponse.clientPrice.toLocaleString("en-IN")}</span>
               </div>
             </div>
 
             <div className="mt-6 flex justify-center gap-3">
               <button
                 onClick={() => setSuccessResponse(null)}
-                className="bg-[#BC0202] hover:bg-[#FF0000] text-white font-semibold px-6 py-2.5 rounded-xl transition shadow-md"
+                className="bg-[#FF8917] hover:bg-[#E07107] text-white font-semibold px-6 py-2.5 rounded-xl transition shadow-md"
               >
                 Register Another Property
               </button>
             </div>
           </div>
         ) : (
-          <div className="bg-[#0E0303] rounded-3xl shadow-xl border border-[#830000]/45 overflow-hidden">
-            <div className="bg-gradient-to-r from-[#830000] via-emerald-700 to-teal-800 p-6 text-white">
+          <div className="bg-[#250606] rounded-3xl shadow-xl border border-[#FF8917]/25 overflow-hidden">
+            <div className="bg-gradient-to-r from-[#3B0808] via-emerald-700 to-teal-800 p-6 text-white">
               <h2 className="text-xl font-bold font-cinzel">Vendor Registration Details</h2>
               <p className="text-xs text-[#F7EFE5] mt-1">
                 Zero listing fees. We connect you directly with dowry-free wedding families.
@@ -150,8 +150,8 @@ export default function JoinVendorPage() {
                       onClick={() => setFormData({ ...formData, category: cat.id })}
                       className={`p-3 rounded-xl border text-xs font-semibold text-left transition ${
                         formData.category === cat.id
-                          ? "bg-[#140303] border-[#BC0202] text-[#FF2E2E] font-bold ring-2 ring-[#FF0000]/20"
-                          : "border-[#830000]/45 text-stone-300 hover:bg-[#180404]"
+                          ? "bg-[#260606] border-[#FF8917] text-[#FF8917] font-bold ring-2 ring-[#FF8917]/20"
+                          : "border-[#FF8917]/25 text-stone-300 hover:bg-[#2C0808]"
                       }`}
                     >
                       {cat.label}
@@ -170,7 +170,7 @@ export default function JoinVendorPage() {
                     placeholder="e.g. Royal Palace Banquet & Pandal"
                     value={formData.businessName}
                     onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                    className="w-full border border-[#830000]/60 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF0000] outline-none"
+                    className="w-full border border-[#FF8917]/35 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF8917] outline-none"
                   />
                 </div>
                 <div>
@@ -181,7 +181,7 @@ export default function JoinVendorPage() {
                     placeholder="e.g. Rajesh Kumar"
                     value={formData.ownerName}
                     onChange={(e) => setFormData({ ...formData, ownerName: e.target.value })}
-                    className="w-full border border-[#830000]/60 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF0000] outline-none"
+                    className="w-full border border-[#FF8917]/35 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF8917] outline-none"
                   />
                 </div>
               </div>
@@ -196,7 +196,7 @@ export default function JoinVendorPage() {
                     placeholder="e.g. 9876543210"
                     value={formData.contactPhone}
                     onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                    className="w-full border border-[#830000]/60 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF0000] outline-none"
+                    className="w-full border border-[#FF8917]/35 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF8917] outline-none"
                   />
                 </div>
                 <div>
@@ -206,7 +206,7 @@ export default function JoinVendorPage() {
                     placeholder="contact@business.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full border border-[#830000]/60 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF0000] outline-none"
+                    className="w-full border border-[#FF8917]/35 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF8917] outline-none"
                   />
                 </div>
               </div>
@@ -221,7 +221,7 @@ export default function JoinVendorPage() {
                     placeholder="e.g. Patna, Delhi, Lucknow"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full border border-[#830000]/60 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF0000] outline-none"
+                    className="w-full border border-[#FF8917]/35 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF8917] outline-none"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -231,19 +231,19 @@ export default function JoinVendorPage() {
                     placeholder="Near Landmark, Road, Area..."
                     value={formData.address}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="w-full border border-[#830000]/60 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF0000] outline-none"
+                    className="w-full border border-[#FF8917]/35 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF8917] outline-none"
                   />
                 </div>
               </div>
 
               {/* Pricing & Profit Calculation */}
-              <div className="bg-[#140303]/50 p-4 sm:p-5 rounded-2xl border border-[#830000]/45 space-y-4">
+              <div className="bg-[#260606]/50 p-4 sm:p-5 rounded-2xl border border-[#FF8917]/25 space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-[#FF0000]" />
+                    <Sparkles className="w-4 h-4 text-[#FF8917]" />
                     Transparent Pricing &amp; Earnings
                   </h3>
-                  <span className="text-[11px] font-semibold text-[#FF2E2E] bg-[#140303] px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-semibold text-[#FF8917] bg-[#260606] px-2 py-0.5 rounded-full">
                     Auto-Calculated
                   </span>
                 </div>
@@ -259,7 +259,7 @@ export default function JoinVendorPage() {
                       placeholder="e.g. 75000"
                       value={formData.basePrice}
                       onChange={(e) => setFormData({ ...formData, basePrice: e.target.value })}
-                      className="w-full border border-[#830000]/60 rounded-xl px-4 py-2 text-sm font-bold text-white focus:ring-2 focus:ring-[#FF0000] outline-none bg-[#0E0303]"
+                      className="w-full border border-[#FF8917]/35 rounded-xl px-4 py-2 text-sm font-bold text-white focus:ring-2 focus:ring-[#FF8917] outline-none bg-[#250606]"
                     />
                   </div>
                   <div>
@@ -271,19 +271,19 @@ export default function JoinVendorPage() {
                       placeholder="e.g. 500"
                       value={formData.capacity}
                       onChange={(e) => setFormData({ ...formData, capacity: e.target.value })}
-                      className="w-full border border-[#830000]/60 rounded-xl px-4 py-2 text-sm text-white focus:ring-2 focus:ring-[#FF0000] outline-none bg-[#0E0303]"
+                      className="w-full border border-[#FF8917]/35 rounded-xl px-4 py-2 text-sm text-white focus:ring-2 focus:ring-[#FF8917] outline-none bg-[#250606]"
                     />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-3 bg-[#0E0303] rounded-xl border border-[#830000]/45 text-xs">
+                <div className="flex items-center justify-between p-3 bg-[#250606] rounded-xl border border-[#FF8917]/25 text-xs">
                   <div>
                     <span className="text-stone-400">You Receive: </span>
                     <strong className="text-white text-sm">₹{base.toLocaleString("en-IN")}</strong>
                   </div>
                   <div>
                     <span className="text-stone-400">Listed to Client: </span>
-                    <strong className="text-[#FF2E2E] text-sm">₹{clientPrice.toLocaleString("en-IN")}</strong>
+                    <strong className="text-[#FF8917] text-sm">₹{clientPrice.toLocaleString("en-IN")}</strong>
                   </div>
                 </div>
               </div>
@@ -296,7 +296,7 @@ export default function JoinVendorPage() {
                   placeholder="Waterproof Dome, AC, Generator backup, VIP Sofa, Dressing room..."
                   value={formData.amenities}
                   onChange={(e) => setFormData({ ...formData, amenities: e.target.value })}
-                  className="w-full border border-[#830000]/60 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF0000] outline-none"
+                  className="w-full border border-[#FF8917]/35 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF8917] outline-none"
                 />
               </div>
 
@@ -308,7 +308,7 @@ export default function JoinVendorPage() {
                   placeholder="Tell clients why your pandal or hall is the best choice for weddings..."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full border border-[#830000]/60 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF0000] outline-none"
+                  className="w-full border border-[#FF8917]/35 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#FF8917] outline-none"
                 />
               </div>
 
@@ -316,7 +316,7 @@ export default function JoinVendorPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold py-3.5 rounded-xl shadow-md transition text-sm sm:text-base disabled:opacity-50 cursor-pointer"
+                  className="w-full bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3.5 rounded-xl shadow-md transition text-sm sm:text-base disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? "Registering Property..." : "Submit Property & Start Getting Bookings"}
                 </button>

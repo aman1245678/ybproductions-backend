@@ -171,20 +171,20 @@ function RegisterContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white font-sans flex flex-col justify-between">
+    <div className="min-h-screen bg-[#1A0202] text-white font-sans flex flex-col justify-between">
       
       {/* =========================================================================
           TOP PROGRESS BAR / HEADER
       ========================================================================== */}
-      <div className="bg-[#0E0303] border-b border-[#830000]/45 py-3.5 px-4 sm:px-8 sticky top-0 z-30 shadow-sm">
+      <div className="bg-[#250606] border-b border-[#FF8917]/25 py-3.5 px-4 sm:px-8 sticky top-0 z-30 shadow-sm">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
             <img 
-              src="/kanyadan/logo.png" 
+              src="/kanyadan/logo.png?v=3" 
               alt="AASHIRWAAD Weddings" 
               className="h-10 sm:h-11 w-auto object-contain"
             />
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#140303] text-[#FF2E2E] border border-[#830000]/60">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#260606] text-[#FF8917] border border-[#FF8917]/35">
               Registration Desk
             </span>
           </Link>
@@ -192,9 +192,9 @@ function RegisterContent() {
           {currentStep > 0 && currentStep < 7 && (
             <div className="flex items-center gap-2 text-xs font-medium text-stone-400">
               <span>Step {currentStep} of 6</span>
-              <div className="w-24 sm:w-36 h-2 bg-[#1A0404] rounded-full overflow-hidden border border-[#830000]/45">
+              <div className="w-24 sm:w-36 h-2 bg-[#2C0808] rounded-full overflow-hidden border border-[#FF8917]/25">
                 <div 
-                  className="h-full bg-[#BC0202] transition-all duration-300" 
+                  className="h-full bg-[#FF8917] transition-all duration-300" 
                   style={{ width: `${(currentStep / 6) * 100}%` }}
                 />
               </div>
@@ -202,7 +202,7 @@ function RegisterContent() {
           )}
 
           {currentStep === 7 && (
-            <span className="text-xs font-bold text-[#FF2E2E] bg-[#140303] px-3 py-1 rounded-full border border-[#830000]/60">
+            <span className="text-xs font-bold text-[#FF8917] bg-[#260606] px-3 py-1 rounded-full border border-[#FF8917]/35">
               ✓ Registration Completed
             </span>
           )}
@@ -213,7 +213,7 @@ function RegisterContent() {
           MAIN CONTAINER (SHAADI.COM STEPPING FORM)
       ========================================================================== */}
       <main className="max-w-xl w-full mx-auto p-4 sm:p-6 my-auto">
-        <div className="hero-card-rise bg-[#0E0303] rounded-2xl shadow-xl border border-[#830000]/45 p-6 sm:p-8">
+        <div className="hero-card-rise bg-[#250606] rounded-2xl shadow-xl border border-[#FF8917]/25 p-6 sm:p-8">
 
           {/* =====================================================================
               STEP 0: MOBILE VERIFICATION VIA OTP
@@ -221,7 +221,7 @@ function RegisterContent() {
           {currentStep === 0 && (
             <div className="space-y-6">
               <div className="text-center">
-                <div className="w-14 h-14 bg-[#140303] text-[#FF0000] rounded-full flex items-center justify-center mx-auto mb-3 border border-[#830000]/60">
+                <div className="w-14 h-14 bg-[#260606] text-[#FF8917] rounded-full flex items-center justify-center mx-auto mb-3 border border-[#FF8917]/35">
                   <Smartphone className="w-7 h-7" />
                 </div>
                 <h2 className="text-2xl font-bold text-white">
@@ -238,8 +238,8 @@ function RegisterContent() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1.5">
                       Mobile Number
                     </label>
-                    <div className="flex rounded-xl border border-[#830000]/60 overflow-hidden focus-within:ring-2 focus-within:ring-[#FF0000]">
-                      <span className="bg-[#1A0404] px-3.5 py-3 text-sm font-semibold text-stone-200 border-r border-[#830000]/60 flex items-center">
+                    <div className="flex rounded-xl border border-[#FF8917]/35 overflow-hidden focus-within:ring-2 focus-within:ring-[#FF8917]">
+                      <span className="bg-[#2C0808] px-3.5 py-3 text-sm font-semibold text-stone-200 border-r border-[#FF8917]/35 flex items-center">
                         +91 (India)
                       </span>
                       <input 
@@ -252,14 +252,14 @@ function RegisterContent() {
                       />
                     </div>
                     {otpError && (
-                      <p className="text-xs text-[#FF2E2E] mt-1.5 font-medium">{otpError}</p>
+                      <p className="text-xs text-[#FF8917] mt-1.5 font-medium">{otpError}</p>
                     )}
                   </div>
 
                   <button
                     type="button"
                     onClick={handleSendOtp}
-                    className="w-full bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Send Verification Code</span>
                     <ArrowRight className="w-4 h-4" />
@@ -273,7 +273,7 @@ function RegisterContent() {
                         setOtpSent(true);
                         setOtpCode("4589");
                       }}
-                      className="text-xs text-[#FF2E2E] hover:underline font-medium"
+                      className="text-xs text-[#FF8917] hover:underline font-medium"
                     >
                       Quick Demo: Fill with +91 98765 43210
                     </button>
@@ -281,12 +281,12 @@ function RegisterContent() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div className="bg-[#140303] border border-[#830000]/60 rounded-xl p-3 text-xs text-[#FF2E2E] flex items-center justify-between">
+                  <div className="bg-[#260606] border border-[#FF8917]/35 rounded-xl p-3 text-xs text-[#FF8917] flex items-center justify-between">
                     <span>Code sent to <strong>+91 {mobileNumber}</strong></span>
                     <button 
                       type="button" 
                       onClick={() => setOtpSent(false)} 
-                      className="text-[#FF2E2E] underline font-semibold text-[11px]"
+                      className="text-[#FF8917] underline font-semibold text-[11px]"
                     >
                       Change
                     </button>
@@ -302,17 +302,17 @@ function RegisterContent() {
                       placeholder="Enter OTP (Demo: 4589)"
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl border border-[#830000]/60 text-center tracking-widest text-xl font-bold text-white focus:outline-none focus:ring-2 focus:ring-[#FF0000]"
+                      className="w-full px-4 py-3 rounded-xl border border-[#FF8917]/35 text-center tracking-widest text-xl font-bold text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
                     />
                     {otpError && (
-                      <p className="text-xs text-[#FF2E2E] mt-1.5 font-medium text-center">{otpError}</p>
+                      <p className="text-xs text-[#FF8917] mt-1.5 font-medium text-center">{otpError}</p>
                     )}
                   </div>
 
                   <button
                     type="button"
                     onClick={handleVerifyOtp}
-                    className="w-full bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Verify &amp; Continue</span>
@@ -320,9 +320,9 @@ function RegisterContent() {
                 </div>
               )}
 
-              <div className="border-t border-[#830000]/30 pt-4 flex items-center justify-center gap-3 text-[11px] text-stone-400">
+              <div className="border-t border-[#FF8917]/20 pt-4 flex items-center justify-center gap-3 text-[11px] text-stone-400">
                 <span className="flex items-center gap-1">
-                  <Lock className="w-3 h-3 text-[#FF0000]" /> End-to-end encrypted
+                  <Lock className="w-3 h-3 text-[#FF8917]" /> End-to-end encrypted
                 </span>
                 <span>•</span>
                 <span>Zero spam guarantee</span>
@@ -337,7 +337,7 @@ function RegisterContent() {
             <div className="space-y-6">
               
               <div className="text-center">
-                <div className="w-12 h-12 bg-[#140303] text-[#FF2E2E] rounded-full flex items-center justify-center mx-auto mb-2">
+                <div className="w-12 h-12 bg-[#260606] text-[#FF8917] rounded-full flex items-center justify-center mx-auto mb-2">
                   <User className="w-6 h-6" />
                 </div>
                 <h2 className="text-2xl font-bold text-white">
@@ -358,8 +358,8 @@ function RegisterContent() {
                       onClick={() => setProfileFor(opt)}
                       className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
                         profileFor === opt
-                          ? "bg-[#BC0202] text-white border-[#BC0202] shadow-sm"
-                          : "bg-[#180404] text-stone-200 border-[#830000]/45 hover:bg-[#1A0404]"
+                          ? "bg-[#FF8917] text-white border-[#FF8917] shadow-sm"
+                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:bg-[#2C0808]"
                       }`}
                     >
                       {opt}
@@ -381,8 +381,8 @@ function RegisterContent() {
                       onClick={() => setGender(g)}
                       className={`px-8 py-2.5 rounded-full text-sm font-semibold transition-all border ${
                         gender === g
-                          ? "bg-[#BC0202] text-white border-[#BC0202] shadow-sm"
-                          : "bg-[#180404] text-stone-200 border-[#830000]/45 hover:bg-[#1A0404]"
+                          ? "bg-[#FF8917] text-white border-[#FF8917] shadow-sm"
+                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:bg-[#2C0808]"
                       }`}
                     >
                       {g}
@@ -403,7 +403,7 @@ function RegisterContent() {
               <button
                 type="button"
                 onClick={() => setCurrentStep(2)}
-                className="w-full bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Continue to Step 2</span>
                 <ArrowRight className="w-4 h-4" />
@@ -438,7 +438,7 @@ function RegisterContent() {
                     placeholder="e.g. Rahul"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -451,7 +451,7 @@ function RegisterContent() {
                     placeholder="e.g. Sharma"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                   />
                 </div>
               </div>
@@ -465,7 +465,7 @@ function RegisterContent() {
                   <select
                     value={dobDay}
                     onChange={(e) => setDobDay(e.target.value)}
-                    className="px-3 py-2.5 rounded-xl border border-[#830000]/60 text-sm bg-[#0E0303] focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                    className="px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                   >
                     {Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, "0")).map((d) => (
                       <option key={d} value={d}>Day: {d}</option>
@@ -475,7 +475,7 @@ function RegisterContent() {
                   <select
                     value={dobMonth}
                     onChange={(e) => setDobMonth(e.target.value)}
-                    className="px-3 py-2.5 rounded-xl border border-[#830000]/60 text-sm bg-[#0E0303] focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                    className="px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                   >
                     {[
                       { val: "01", name: "Jan" }, { val: "02", name: "Feb" }, { val: "03", name: "Mar" },
@@ -490,7 +490,7 @@ function RegisterContent() {
                   <select
                     value={dobYear}
                     onChange={(e) => setDobYear(e.target.value)}
-                    className="px-3 py-2.5 rounded-xl border border-[#830000]/60 text-sm bg-[#0E0303] focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                    className="px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                   >
                     {Array.from({ length: 45 }, (_, i) => String(2005 - i)).map((y) => (
                       <option key={y} value={y}>{y}</option>
@@ -510,7 +510,7 @@ function RegisterContent() {
                   placeholder="name@domain.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                 />
               </div>
 
@@ -519,14 +519,14 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(1)}
-                  className="w-1/3 border border-[#830000]/60 hover:bg-[#180404] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setCurrentStep(3)}
-                  className="w-2/3 bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
+                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
                 >
                   <span>Continue to Step 3</span>
                   <ArrowRight className="w-4 h-4" />
@@ -559,7 +559,7 @@ function RegisterContent() {
                 <select
                   value={religion}
                   onChange={(e) => setReligion(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm bg-[#0E0303] focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                 >
                   <option value="Hindu">Hindu</option>
                   <option value="Muslim">Muslim</option>
@@ -581,7 +581,7 @@ function RegisterContent() {
                 <select
                   value={motherTongue}
                   onChange={(e) => setMotherTongue(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm bg-[#0E0303] focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                 >
                   <option value="Hindi">Hindi</option>
                   <option value="Punjabi">Punjabi</option>
@@ -611,7 +611,7 @@ function RegisterContent() {
                   placeholder="e.g. Brahmin, Rajput, Kayastha, etc."
                   value={caste}
                   onChange={(e) => setCaste(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                 />
               </div>
 
@@ -624,7 +624,7 @@ function RegisterContent() {
                   <select
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm bg-[#0E0303] focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                   >
                     <option value="India">India</option>
                     <option value="United States">United States</option>
@@ -645,7 +645,7 @@ function RegisterContent() {
                     placeholder="e.g. Delhi NCR, Patna, Mumbai"
                     value={stateCity}
                     onChange={(e) => setStateCity(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                   />
                 </div>
               </div>
@@ -655,14 +655,14 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(2)}
-                  className="w-1/3 border border-[#830000]/60 hover:bg-[#180404] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setCurrentStep(4)}
-                  className="w-2/3 bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
+                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
                 >
                   <span>Continue to Step 4</span>
                   <ArrowRight className="w-4 h-4" />
@@ -700,8 +700,8 @@ function RegisterContent() {
                       onClick={() => setMaritalStatus(status)}
                       className={`px-3.5 py-2 rounded-full text-xs font-semibold transition border ${
                         maritalStatus === status
-                          ? "bg-[#BC0202] text-white border-[#BC0202] shadow-sm"
-                          : "bg-[#180404] text-stone-200 border-[#830000]/45 hover:bg-[#1A0404]"
+                          ? "bg-[#FF8917] text-white border-[#FF8917] shadow-sm"
+                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:bg-[#2C0808]"
                       }`}
                     >
                       {status}
@@ -718,7 +718,7 @@ function RegisterContent() {
                 <select
                   value={height}
                   onChange={(e) => setHeight(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm bg-[#0E0303] focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                 >
                   <option value="4' 10&quot; (147 cm)">4&apos; 10&quot; (147 cm)</option>
                   <option value="5' 0&quot; (152 cm)">5&apos; 0&quot; (152 cm)</option>
@@ -746,8 +746,8 @@ function RegisterContent() {
                       onClick={() => setDiet(d)}
                       className={`px-3.5 py-2 rounded-full text-xs font-semibold transition border ${
                         diet === d
-                          ? "bg-[#BC0202] text-white border-[#BC0202] shadow-sm"
-                          : "bg-[#180404] text-stone-200 border-[#830000]/45 hover:bg-[#1A0404]"
+                          ? "bg-[#FF8917] text-white border-[#FF8917] shadow-sm"
+                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:bg-[#2C0808]"
                       }`}
                     >
                       {d}
@@ -761,14 +761,14 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(3)}
-                  className="w-1/3 border border-[#830000]/60 hover:bg-[#180404] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setCurrentStep(5)}
-                  className="w-2/3 bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
+                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
                 >
                   <span>Continue to Step 5</span>
                   <ArrowRight className="w-4 h-4" />
@@ -801,7 +801,7 @@ function RegisterContent() {
                 <select
                   value={highestEducation}
                   onChange={(e) => setHighestEducation(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm bg-[#0E0303] focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                 >
                   <option value="B.Tech / B.E.">B.Tech / B.E. / Engineering</option>
                   <option value="MBA / PGDM">MBA / PGDM / Management</option>
@@ -828,7 +828,7 @@ function RegisterContent() {
                   placeholder="e.g. Delhi University, IIT, NIT, BIT, etc."
                   value={collegeName}
                   onChange={(e) => setCollegeName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                 />
               </div>
 
@@ -837,14 +837,14 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(4)}
-                  className="w-1/3 border border-[#830000]/60 hover:bg-[#180404] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setCurrentStep(6)}
-                  className="w-2/3 bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
+                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
                 >
                   <span>Continue to Step 6</span>
                   <ArrowRight className="w-4 h-4" />
@@ -877,7 +877,7 @@ function RegisterContent() {
                 <select
                   value={workWith}
                   onChange={(e) => setWorkWith(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm bg-[#0E0303] focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                 >
                   <option value="Private Sector">Private Company / Corporate</option>
                   <option value="Government / PSU">Government / Public Sector (PSU)</option>
@@ -898,7 +898,7 @@ function RegisterContent() {
                   placeholder="e.g. Senior Software Engineer, Bank Manager, Architect"
                   value={workAs}
                   onChange={(e) => setWorkAs(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                 />
               </div>
 
@@ -912,7 +912,7 @@ function RegisterContent() {
                   placeholder="e.g. Infosys, TCS, HDFC, Govt of India, etc."
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                 />
               </div>
 
@@ -922,12 +922,12 @@ function RegisterContent() {
                   <label className="text-xs font-bold text-stone-200">
                     Annual Income Range *
                   </label>
-                  <div className="flex items-center text-[11px] bg-[#1A0404] p-0.5 rounded-lg border border-[#830000]/45">
+                  <div className="flex items-center text-[11px] bg-[#2C0808] p-0.5 rounded-lg border border-[#FF8917]/25">
                     <button
                       type="button"
                       onClick={() => setIncomeType("Yearly")}
                       className={`px-2 py-0.5 rounded-md font-semibold transition ${
-                        incomeType === "Yearly" ? "bg-[#0E0303] text-[#FF2E2E] shadow-xs" : "text-stone-400"
+                        incomeType === "Yearly" ? "bg-[#250606] text-[#FF8917] shadow-xs" : "text-stone-400"
                       }`}
                     >
                       Yearly
@@ -936,7 +936,7 @@ function RegisterContent() {
                       type="button"
                       onClick={() => setIncomeType("Monthly")}
                       className={`px-2 py-0.5 rounded-md font-semibold transition ${
-                        incomeType === "Monthly" ? "bg-[#0E0303] text-[#FF2E2E] shadow-xs" : "text-stone-400"
+                        incomeType === "Monthly" ? "bg-[#250606] text-[#FF8917] shadow-xs" : "text-stone-400"
                       }`}
                     >
                       Monthly
@@ -947,7 +947,7 @@ function RegisterContent() {
                 <select
                   value={annualIncome}
                   onChange={(e) => setAnnualIncome(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#830000]/60 text-sm bg-[#0E0303] focus:ring-2 focus:ring-[#FF0000] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
                 >
                   {incomeSlabsYearly.map((slab) => (
                     <option key={slab} value={slab}>{slab}</option>
@@ -956,14 +956,14 @@ function RegisterContent() {
               </div>
 
               {/* Mutual Zero-Dowry Pledge Checkbox */}
-              <div className="bg-[#830000]/30 border border-[#830000]/60 rounded-xl p-3.5">
+              <div className="bg-[#FF8917]/15 border border-[#FF8917]/35 rounded-xl p-3.5">
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={zeroDowryConsent}
                     onChange={(e) => setZeroDowryConsent(e.target.checked)}
                     required
-                    className="mt-1 h-4 w-4 text-[#FF0000] rounded border-[#830000]/60 focus:ring-[#FF0000]"
+                    className="mt-1 h-4 w-4 text-[#FF8917] rounded border-[#FF8917]/35 focus:ring-[#FF8917]"
                   />
                   <span className="text-xs text-stone-200 leading-relaxed">
                     <strong>Zero-Dowry &amp; Dignity Pledge:</strong> I commit to honoring mutual dignity, equality, and zero dowry demands. I certify that all details provided are accurate.
@@ -976,14 +976,14 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(5)}
-                  className="w-1/3 border border-[#830000]/60 hover:bg-[#180404] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
                   disabled={!zeroDowryConsent}
-                  className="w-2/3 bg-[#BC0202] hover:bg-[#FF0000] disabled:opacity-50 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] disabled:opacity-50 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Complete Registration</span>
@@ -1016,34 +1016,34 @@ function RegisterContent() {
               </div>
 
               {/* Summary Card */}
-              <div className="bg-[#180404] border border-[#830000]/45 rounded-xl p-4 text-left space-y-2 text-xs">
-                <div className="flex justify-between border-b border-[#830000]/45 pb-2">
+              <div className="bg-[#2C0808] border border-[#FF8917]/25 rounded-xl p-4 text-left space-y-2 text-xs">
+                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
                   <span className="text-stone-400 font-medium">Profile ID</span>
                   <span className="font-bold text-white">AW-{Math.floor(100000 + Math.random() * 900000)}</span>
                 </div>
-                <div className="flex justify-between border-b border-[#830000]/45 pb-2">
+                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
                   <span className="text-stone-400 font-medium">Candidate Name</span>
                   <span className="font-bold text-white">{firstName || "Aman"} {lastName || "Kumar"} ({gender})</span>
                 </div>
-                <div className="flex justify-between border-b border-[#830000]/45 pb-2">
+                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
                   <span className="text-stone-400 font-medium">Profile Created For</span>
                   <span className="font-semibold text-stone-100">{profileFor}</span>
                 </div>
-                <div className="flex justify-between border-b border-[#830000]/45 pb-2">
+                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
                   <span className="text-stone-400 font-medium">Religion &amp; Community</span>
                   <span className="font-semibold text-stone-100">{religion} ({motherTongue})</span>
                 </div>
-                <div className="flex justify-between border-b border-[#830000]/45 pb-2">
+                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
                   <span className="text-stone-400 font-medium">Location</span>
                   <span className="font-semibold text-stone-100">{stateCity}, {country}</span>
                 </div>
-                <div className="flex justify-between border-b border-[#830000]/45 pb-2">
+                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
                   <span className="text-stone-400 font-medium">Education &amp; Profession</span>
                   <span className="font-semibold text-stone-100">{highestEducation} • {workAs}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-stone-400 font-medium">Zero-Dowry Status</span>
-                  <span className="font-bold text-[#FF2E2E] flex items-center gap-1">
+                  <span className="font-bold text-[#FF8917] flex items-center gap-1">
                     <Check className="w-3.5 h-3.5" /> Pledged &amp; Verified
                   </span>
                 </div>
@@ -1053,7 +1053,7 @@ function RegisterContent() {
               <div className="space-y-3 pt-2">
                 <Link
                   href="/plans"
-                  className="w-full bg-[#BC0202] hover:bg-[#FF0000] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2"
+                  className="w-full bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2"
                 >
                   <span>Explore Matrimonial Assistance Plans</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1061,7 +1061,7 @@ function RegisterContent() {
 
                 <Link
                   href="/"
-                  className="w-full block border border-[#830000]/60 hover:bg-[#180404] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-full block border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
                 >
                   Return to Home Page
                 </Link>
@@ -1076,7 +1076,7 @@ function RegisterContent() {
       {/* =========================================================================
           FOOTER TRUST BADGES (MATCHES SHAADI.COM FOOTER IN SCREENSHOT)
       ========================================================================== */}
-      <footer className="py-6 border-t border-[#830000]/45 bg-[#0E0303]">
+      <footer className="py-6 border-t border-[#FF8917]/25 bg-[#250606]">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <p className="text-xs font-bold text-stone-200 mb-3 uppercase tracking-wider">
             Why register on Aashirwaad Weddings?
@@ -1084,7 +1084,7 @@ function RegisterContent() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             
             <div className="flex flex-col items-center">
-              <div className="w-8 h-8 rounded-full bg-[#140303] text-[#FF2E2E] flex items-center justify-center mb-1">
+              <div className="w-8 h-8 rounded-full bg-[#260606] text-[#FF8917] flex items-center justify-center mb-1">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <span className="text-[11px] font-bold text-stone-100">100% ID Verified</span>
@@ -1126,7 +1126,7 @@ function RegisterContent() {
 export default function RegisterPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#000000] flex items-center justify-center text-stone-300 text-sm">
+      <div className="min-h-screen bg-[#1A0202] flex items-center justify-center text-stone-300 text-sm">
         Loading Registration Desk...
       </div>
     }>

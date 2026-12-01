@@ -14,16 +14,16 @@ import { SUBSCRIPTION_PLANS, PARTNER_CATEGORIES } from "@/lib/plans-config";
 
 export default function PlansPage() {
   return (
-    <div className="min-h-screen bg-[#000000] py-12 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#1A0202] py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-7xl mx-auto">
         
         {/* Header - YouSpot Staggered Rise */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div 
-            className="hero-rise inline-flex items-center gap-2 bg-[#140303] border border-[#830000]/60 text-[#FF2E2E] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
+            className="hero-rise inline-flex items-center gap-2 bg-[#260606] border border-[#FF8917]/35 text-[#FF8917] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
             style={{ animationDelay: '0.08s' }}
           >
-            <ShieldCheck className="w-4 h-4 text-[#FF0000]" />
+            <ShieldCheck className="w-4 h-4 text-[#FF8917]" />
             Dignified &amp; Trusted Matchmaking
           </div>
           <h1 
@@ -47,8 +47,8 @@ export default function PlansPage() {
               key={plan.id}
               className={`hero-card-rise smooth-hover rounded-3xl p-6 flex flex-col justify-between relative ${
                 plan.popular
-                  ? "bg-gradient-to-b from-[#830000] via-emerald-900 to-[#090101] text-white shadow-xl ring-2 ring-[#FF0000]/50"
-                  : "bg-[#0E0303] text-white border border-[#830000]/45 shadow-sm"
+                  ? "bg-gradient-to-b from-[#3B0808] via-emerald-900 to-[#1A0202] text-white shadow-xl ring-2 ring-[#FF8917]/50"
+                  : "bg-[#250606] text-white border border-[#FF8917]/25 shadow-sm"
               }`}
               style={{ animationDelay: `${0.35 + idx * 0.1}s` }}
             >
@@ -56,8 +56,8 @@ export default function PlansPage() {
                 <span
                   className={`absolute -top-3 left-6 text-[11px] font-extrabold uppercase px-3 py-1 rounded-full shadow-xs ${
                     plan.popular
-                      ? "bg-[#BC0202] text-white"
-                      : "bg-[#140303] text-[#FF2E2E] border border-[#830000]/60"
+                      ? "bg-[#FF8917] text-white"
+                      : "bg-[#260606] text-[#FF8917] border border-[#FF8917]/35"
                   }`}
                 >
                   {plan.badge}
@@ -69,25 +69,25 @@ export default function PlansPage() {
                   <h3 className={`font-cinzel font-bold text-lg ${plan.popular ? "text-white" : "text-white"}`}>
                     {plan.name}
                   </h3>
-                  <span className={`text-xs font-semibold ${plan.popular ? "text-[#FF4D4D]" : "text-stone-400"}`}>
+                  <span className={`text-xs font-semibold ${plan.popular ? "text-[#FF8917]" : "text-stone-400"}`}>
                     {plan.duration}
                   </span>
                 </div>
 
-                <div className="my-4 pb-4 border-b border-[#830000]/45/30">
+                <div className="my-4 pb-4 border-b border-[#FF8917]/25/30">
                   <div className="flex items-baseline gap-1">
-                    <span className={`font-cinzel text-3xl font-black ${plan.popular ? "text-white" : "text-[#FF2E2E]"}`}>
+                    <span className={`font-cinzel text-3xl font-black ${plan.popular ? "text-white" : "text-[#FF8917]"}`}>
                       {plan.price === 0 ? "FREE" : `₹${plan.price.toLocaleString("en-IN")}`}
                     </span>
                     {plan.price > 0 && <span className="text-xs text-stone-400">/-</span>}
                   </div>
-                  <span className={`text-xs block mt-1 font-semibold ${plan.popular ? "text-[#FF3333]" : "text-[#FF2E2E]"}`}>
+                  <span className={`text-xs block mt-1 font-semibold ${plan.popular ? "text-[#FF8917]" : "text-[#FF8917]"}`}>
                     {plan.matches}
                   </span>
                 </div>
 
                 {plan.vendorDiscount && (
-                  <div className="mb-4 p-2.5 rounded-xl bg-[#BC0202]/20 border border-[#D4AF37]/40 text-[#FF3333] text-xs font-bold">
+                  <div className="mb-4 p-2.5 rounded-xl bg-[#FF8917]/20 border border-[#D4AF37]/40 text-[#FF8917] text-xs font-bold">
                     ✨ {plan.vendorDiscount}
                   </div>
                 )}
@@ -95,7 +95,7 @@ export default function PlansPage() {
                 <ul className="space-y-2.5 text-xs">
                   {plan.features.map((feat, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#FF0000] shrink-0 mt-0.5" />
+                      <Check className="w-3.5 h-3.5 text-[#FF8917] shrink-0 mt-0.5" />
                       <span className={plan.popular ? "text-stone-200" : "text-stone-300"}>
                         {feat}
                       </span>
@@ -104,13 +104,13 @@ export default function PlansPage() {
                 </ul>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-[#830000]/45/30">
+              <div className="pt-6 mt-6 border-t border-[#FF8917]/25/30">
                 <Link
                   href={`/register?plan=${plan.id}`}
                   className={`w-full py-3 rounded-full font-bold text-xs text-center block transition shadow-md ${
                     plan.popular
-                      ? "bg-[#0E0303] hover:bg-[#140303] text-white font-black"
-                      : "bg-[#BC0202] hover:bg-[#FF0000] text-white"
+                      ? "bg-[#250606] hover:bg-[#260606] text-white font-black"
+                      : "bg-[#FF8917] hover:bg-[#E07107] text-white"
                   }`}
                 >
                   Choose {plan.name}
@@ -121,9 +121,9 @@ export default function PlansPage() {
         </div>
 
         {/* 13 PARTNERS SECTION */}
-        <div id="partners" className="pt-10 border-t border-[#830000]/45">
+        <div id="partners" className="pt-10 border-t border-[#FF8917]/25">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#FF2E2E] bg-[#140303] px-3 py-1 rounded-full border border-[#830000]/60">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#FF8917] bg-[#260606] px-3 py-1 rounded-full border border-[#FF8917]/35">
               Wedding Resources &amp; Vendor Ecosystem
             </span>
             <h2 className="font-cinzel text-2xl sm:text-4xl font-bold text-white mt-2">
@@ -138,16 +138,16 @@ export default function PlansPage() {
             {PARTNER_CATEGORIES.map((partner) => (
               <div
                 key={partner.id}
-                className="bg-[#0E0303] p-5 rounded-2xl border border-[#830000]/45 shadow-2xs hover:shadow-md hover:border-[#FF0000]/50 transition flex items-center gap-3.5 group"
+                className="bg-[#250606] p-5 rounded-2xl border border-[#FF8917]/25 shadow-2xs hover:shadow-md hover:border-[#FF8917]/50 transition flex items-center gap-3.5 group"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#140303] text-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-12 h-12 rounded-xl bg-[#260606] text-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                   {partner.icon}
                 </div>
                 <div>
-                  <h4 className="font-semibold text-white text-xs sm:text-sm group-hover:text-[#FF2E2E] transition">
+                  <h4 className="font-semibold text-white text-xs sm:text-sm group-hover:text-[#FF8917] transition">
                     {partner.name}
                   </h4>
-                  <Link href={`/vendors?cat=${partner.id}`} className="text-[11px] text-stone-400 group-hover:text-[#FF2E2E] flex items-center gap-1 mt-0.5">
+                  <Link href={`/vendors?cat=${partner.id}`} className="text-[11px] text-stone-400 group-hover:text-[#FF8917] flex items-center gap-1 mt-0.5">
                     <span>Explore listings</span>
                     <ArrowRight className="w-3 h-3" />
                   </Link>
@@ -156,7 +156,7 @@ export default function PlansPage() {
             ))}
           </div>
 
-          <div className="mt-10 p-8 bg-gradient-to-r from-[#830000] via-emerald-700 to-teal-800 text-white rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+          <div className="mt-10 p-8 bg-gradient-to-r from-[#3B0808] via-emerald-700 to-teal-800 text-white rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
             <div>
               <h3 className="font-cinzel text-xl font-bold">Are you a wedding service provider?</h3>
               <p className="text-xs text-[#F7EFE5] mt-1">
@@ -165,7 +165,7 @@ export default function PlansPage() {
             </div>
             <Link
               href="/vendors/join"
-              className="bg-[#0E0303] hover:bg-[#140303] text-[#FF3333] font-extrabold text-xs px-6 py-3 rounded-full transition shadow-md whitespace-nowrap"
+              className="bg-[#250606] hover:bg-[#260606] text-[#FF8917] font-extrabold text-xs px-6 py-3 rounded-full transition shadow-md whitespace-nowrap"
             >
               Register as Partner
             </Link>

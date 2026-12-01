@@ -16,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="antialiased bg-[#000000] text-white flex flex-col min-h-screen selection:bg-[#BC0202] selection:text-white">
+      <body className="antialiased bg-[#1A0202] text-white flex flex-col min-h-screen selection:bg-[#FF8917] selection:text-[#1A0202]">
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />
