@@ -37,6 +37,7 @@ export default function Navbar() {
   const [mobileVenuesOpen, setMobileVenuesOpen] = useState(false);
   const [mobileWeddingMgmtOpen, setMobileWeddingMgmtOpen] = useState(false);
   const [mobileLoginOpen, setMobileLoginOpen] = useState(false);
+  const [desktopLoginOpen, setDesktopLoginOpen] = useState(false);
   const [activeBrowseCat, setActiveBrowseCat] = useState<BrowseKey>("Caste");
 
   return (
@@ -99,12 +100,15 @@ export default function Navbar() {
       {/* 2. MAIN NAVIGATION ROW */}
       <div className="bg-[#1A0202]/95 backdrop-blur-md border-b border-[#FF8917]/25 py-2 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-2 xl:gap-4">
-          {/* Brand Logo (Bolder & Brighter) */}
-          <Link href="/" className="flex items-center shrink-0 group">
+          {/* Brand Logo (Clean White Design Pill Background for 100% Visibility) */}
+          <Link
+            href="/"
+            className="flex items-center shrink-0 group bg-white px-3 py-1 rounded-xl border border-[#FF8917]/60 shadow-[0_2px_14px_rgba(255,137,23,0.28)] transition duration-200 hover:shadow-[0_4px_20px_rgba(255,137,23,0.45)]"
+          >
             <img
               src="/kanyadan/logo.png?v=4"
               alt="AASHIRWAAD Weddings"
-              className="h-12 sm:h-14 md:h-16 w-auto object-contain brightness-125 contrast-115 drop-shadow-[0_0_12px_rgba(255,137,23,0.45)] transition duration-200 group-hover:scale-[1.03]"
+              className="h-9 sm:h-10 md:h-11 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
             />
           </Link>
 
@@ -328,29 +332,44 @@ export default function Navbar() {
 
           {/* Right Action Buttons */}
           <div className="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap">
-            {/* Login Dropdown (Matrimonial Match vs Vendor Login) */}
-            <div className="relative group">
+            {/* Login Dropdown (Click + Hover: Matrimonial Match / Vendor) */}
+            <div
+              className="relative group"
+              onMouseLeave={() => setDesktopLoginOpen(false)}
+            >
               <button
                 type="button"
-                className="smooth-btn border border-[#FF8917]/60 hover:border-[#FF8917] bg-[#240505] hover:bg-[#FF8917]/15 text-stone-100 hover:text-white rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                onClick={() => setDesktopLoginOpen((prev) => !prev)}
+                className="smooth-btn border border-[#FF8917]/70 hover:border-[#FF8917] bg-[#240505] hover:bg-[#FF8917]/15 text-stone-100 hover:text-white rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
               >
                 <User className="w-3.5 h-3.5 text-[#FF8917]" />
                 <span>Login</span>
-                <ChevronDown className="w-3 h-3 text-stone-400 group-hover:text-[#FF8917]" />
+                <ChevronDown className={`w-3 h-3 text-stone-400 group-hover:text-[#FF8917] transition-transform ${desktopLoginOpen ? "rotate-180" : ""}`} />
               </button>
 
-              <div className="absolute top-full right-0 w-52 bg-[#240505] rounded-xl shadow-[0_14px_36px_rgba(0,0,0,0.85)] border border-[#FF8917]/35 py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 transform group-hover:translate-y-0 translate-y-1">
+              <div
+                className={`absolute top-full right-0 mt-1 w-56 bg-[#240505] rounded-xl shadow-[0_14px_36px_rgba(0,0,0,0.9)] border border-[#FF8917]/45 py-1.5 z-50 transition-all duration-150 ${
+                  desktopLoginOpen
+                    ? "opacity-100 visible translate-y-0"
+                    : "opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0"
+                }`}
+              >
                 <Link
                   href="/register"
-                  className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
+                  onClick={() => setDesktopLoginOpen(false)}
+                  className="block px-4 py-2.5 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
                 >
-                  Matrimonial Match Login
+                  <div>Matrimonial Match</div>
+                  <div className="text-[10px] text-stone-400 font-normal">Bride / Groom profile login</div>
                 </Link>
+                <div className="my-1 border-t border-[#FF8917]/20" />
                 <Link
                   href="/vendor-login"
-                  className="block px-4 py-2 text-xs font-semibold text-[#FF8917] hover:bg-[#FF8917]/20 transition"
+                  onClick={() => setDesktopLoginOpen(false)}
+                  className="block px-4 py-2.5 text-xs font-bold text-[#FF8917] hover:bg-[#FF8917]/20 transition"
                 >
-                  Vendor Partner Login
+                  <div>Vendor Login</div>
+                  <div className="text-[10px] text-stone-300 font-normal">Self-service partner listing portal</div>
                 </Link>
               </div>
             </div>
