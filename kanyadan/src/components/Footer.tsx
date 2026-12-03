@@ -142,6 +142,14 @@ export default function Footer() {
                 <MapPin className="w-4 h-4 text-[#FF8917] shrink-0 mt-0.5" />
                 <span>India Operations: New Delhi &amp; Patna Support Hubs</span>
               </p>
+              <p className="pt-1">
+                <Link
+                  href="/terms"
+                  className="text-[#FF8917] hover:underline font-semibold"
+                >
+                  Terms &amp; Conditions →
+                </Link>
+              </p>
             </div>
             <div className="pt-2">
               <Link

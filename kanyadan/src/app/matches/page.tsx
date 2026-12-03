@@ -37,6 +37,7 @@ function MatchesContent() {
   const [minAge, setMinAge] = useState<number>(21);
   const [maxAge, setMaxAge] = useState<number>(36);
   const [budgetFilter, setBudgetFilter] = useState<string>("All");
+  const [budgetSort, setBudgetSort] = useState<"featured" | "low-high" | "high-low">("featured");
 
   // Sync URL filters (from Navbar Browse Profiles By, Find Matches Zones, or Hero Search Bar)
   useEffect(() => {
@@ -99,8 +100,14 @@ function MatchesContent() {
       return true;
     });
 
-    // Prioritize Weekly Featured Zero-Dowry profiles at the top
+    // Sort by Wedding Budget or Weekly Featured Spotlight
     const sorted = [...exact].sort((a, b) => {
+      if (budgetSort === "low-high") {
+        return a.weddingBudgetMinLakhs - b.weddingBudgetMinLakhs;
+      }
+      if (budgetSort === "high-low") {
+        return b.weddingBudgetMaxLakhs - a.weddingBudgetMaxLakhs;
+      }
       if (a.weeklyFeatured && !b.weeklyFeatured) return -1;
       if (!a.weeklyFeatured && b.weeklyFeatured) return 1;
       return 0;
@@ -139,6 +146,7 @@ function MatchesContent() {
     minAge,
     maxAge,
     budgetFilter,
+    budgetSort,
   ]);
 
   const zoneHeading =
@@ -386,18 +394,34 @@ function MatchesContent() {
           </div>
         </div>
 
-        {/* Results Info Banner */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        {/* Results Info & Wedding Budget Sort Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-2 text-sm font-semibold text-stone-200">
             <Search className="w-4 h-4 text-[#FF8917]" />
             <span>
               Showing <strong className="text-[#FF8917]">{matchedProfiles.length}</strong> matching preview profiles
             </span>
           </div>
-          <span className="text-xs text-stone-400 flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#FF8917]" />
-            Profile photos &amp; personal details remain blurred until subscription
-          </span>
+          <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex items-center gap-1.5 text-xs">
+              <span className="text-stone-400 font-semibold">Sort by:</span>
+              <select
+                value={budgetSort}
+                onChange={(e) =>
+                  setBudgetSort(e.target.value as "featured" | "low-high" | "high-low")
+                }
+                className="bg-[#250606] border border-[#FF8917]/35 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#FF8917]"
+              >
+                <option value="featured">Weekly Featured First</option>
+                <option value="low-high">Wedding Budget: Low to High</option>
+                <option value="high-low">Wedding Budget: High to Low</option>
+              </select>
+            </div>
+            <span className="text-xs text-stone-400 flex items-center gap-1.5">
+              <Lock className="w-3.5 h-3.5 text-[#FF8917]" />
+              Details blurred until subscription
+            </span>
+          </div>
         </div>
 
         {/* 5-6 Blurred / Hazy Profile Preview Cards */}
