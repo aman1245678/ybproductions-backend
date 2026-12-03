@@ -135,12 +135,12 @@ export default function RoyalEntrance3D() {
             <div className="royal-orbit-ring-1 absolute inset-0 rounded-full border-2 border-[#FF8917]/55 shadow-[0_0_24px_rgba(255,137,23,0.35)]" />
             <div className="royal-orbit-ring-2 absolute inset-4 rounded-full border border-dashed border-[#FF8917]/40" />
 
-            {/* Inner Glowing White Medallion so Copper-Gold Logo is 100% Crisp */}
-            <div className="relative z-10 w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-white border-2 border-[#FF8917] shadow-[0_0_50px_rgba(255,137,23,0.45)] flex items-center justify-center p-5">
+            {/* Inner Glowing Glass Medallion */}
+            <div className="relative z-10 w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-[#1A0202]/90 border border-[#FF8917]/45 shadow-[0_0_50px_rgba(255,137,23,0.3)] flex items-center justify-center p-5 backdrop-blur-md">
               <img
                 src="/kanyadan/logo.png?v=4"
                 alt="AASHIRWAAD Weddings"
-                className="w-full h-auto max-h-32 sm:max-h-40 object-contain"
+                className="w-full h-auto max-h-32 sm:max-h-40 object-contain drop-shadow-[0_6px_18px_rgba(255,137,23,0.35)]"
               />
             </div>
           </div>
