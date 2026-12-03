@@ -223,7 +223,7 @@ function RegisterContent() {
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
             <img 
-              src="/kanyadan/logo.png?v=5" 
+              src="/kanyadan/logo.png?v=6" 
               alt="AASHIRWAAD Weddings" 
               className="h-10 sm:h-11 w-auto object-contain"
             />
