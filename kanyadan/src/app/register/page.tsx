@@ -66,13 +66,16 @@ function RegisterContent() {
   const [highestEducation, setHighestEducation] = useState("B.Tech / B.E.");
   const [collegeName, setCollegeName] = useState("");
 
-  // Step 6: Career & Income
+  // Step 6: Career, Income & Wedding Budget
   const [workWith, setWorkWith] = useState("Private Sector");
   const [workAs, setWorkAs] = useState("Software Professional");
   const [companyName, setCompanyName] = useState("");
   const [incomeType, setIncomeType] = useState<"Yearly" | "Monthly">("Yearly");
-  const [annualIncome, setAnnualIncome] = useState("₹10 Lakh to ₹15 Lakh");
-  const [zeroDowryConsent, setZeroDowryConsent] = useState(true);
+  const [incomeMin, setIncomeMin] = useState("₹10 Lakh");
+  const [incomeMax, setIncomeMax] = useState("₹20 Lakh");
+  const [weddingBudgetMin, setWeddingBudgetMin] = useState("₹10 Lakhs");
+  const [weddingBudgetMax, setWeddingBudgetMax] = useState("₹25 Lakhs");
+  const [zeroDowryConsent, setZeroDowryConsent] = useState(false);
 
   // Auto-fill from URL params if coming from HomePage search bar
   useEffect(() => {
@@ -155,19 +158,59 @@ function RegisterContent() {
     "Vegan"
   ];
 
-  const incomeSlabsYearly = [
+  const incomeMinOptions = [
     "No Income",
-    "₹0 to ₹3 Lakh",
-    "₹3 Lakh to ₹5 Lakh",
-    "₹5 Lakh to ₹7.5 Lakh",
-    "₹7.5 Lakh to ₹10 Lakh",
-    "₹10 Lakh to ₹15 Lakh",
-    "₹15 Lakh to ₹20 Lakh",
-    "₹20 Lakh to ₹30 Lakh",
-    "₹30 Lakh to ₹50 Lakh",
-    "₹50 Lakh to ₹75 Lakh",
-    "₹75 Lakh to ₹1 Crore",
-    "₹1 Crore and above"
+    "₹2 Lakh",
+    "₹3 Lakh",
+    "₹5 Lakh",
+    "₹7.5 Lakh",
+    "₹10 Lakh",
+    "₹15 Lakh",
+    "₹20 Lakh",
+    "₹30 Lakh",
+    "₹50 Lakh",
+    "₹75 Lakh",
+    "₹1 Crore",
+  ];
+
+  const incomeMaxOptions = [
+    "₹3 Lakh",
+    "₹5 Lakh",
+    "₹7.5 Lakh",
+    "₹10 Lakh",
+    "₹15 Lakh",
+    "₹20 Lakh",
+    "₹30 Lakh",
+    "₹50 Lakh",
+    "₹75 Lakh",
+    "₹1 Crore",
+    "₹2 Crore+",
+  ];
+
+  const weddingBudgetMinOptions = [
+    "₹2 Lakhs",
+    "₹5 Lakhs",
+    "₹8 Lakhs",
+    "₹10 Lakhs",
+    "₹15 Lakhs",
+    "₹20 Lakhs",
+    "₹30 Lakhs",
+    "₹50 Lakhs",
+    "₹75 Lakhs",
+    "₹1 Crore",
+  ];
+
+  const weddingBudgetMaxOptions = [
+    "₹5 Lakhs",
+    "₹10 Lakhs",
+    "₹15 Lakhs",
+    "₹20 Lakhs",
+    "₹25 Lakhs",
+    "₹35 Lakhs",
+    "₹50 Lakhs",
+    "₹75 Lakhs",
+    "₹1 Crore",
+    "₹2 Crore+",
   ];
 
   return (
@@ -180,9 +223,9 @@ function RegisterContent() {
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
             <img 
-              src="/kanyadan/logo.png?v=3" 
+              src="/kanyadan/logo.png?v=4" 
               alt="AASHIRWAAD Weddings" 
-              className="h-10 sm:h-11 w-auto object-contain"
+              className="h-10 sm:h-11 w-auto object-contain brightness-125"
             />
             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#260606] text-[#FF8917] border border-[#FF8917]/35">
               Registration Desk
@@ -916,11 +959,11 @@ function RegisterContent() {
                 />
               </div>
 
-              {/* Income Range Slabs */}
+              {/* Annual Income Range (Min & Max Boxes) */}
               <div>
-                <div className="flex items-center justify-between mb-1">
+                <div className="flex items-center justify-between mb-1.5">
                   <label className="text-xs font-bold text-stone-200">
-                    Annual Income Range *
+                    Annual Income Range (Min – Max) *
                   </label>
                   <div className="flex items-center text-[11px] bg-[#2C0808] p-0.5 rounded-lg border border-[#FF8917]/25">
                     <button
@@ -944,31 +987,91 @@ function RegisterContent() {
                   </div>
                 </div>
 
-                <select
-                  value={annualIncome}
-                  onChange={(e) => setAnnualIncome(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
-                >
-                  {incomeSlabsYearly.map((slab) => (
-                    <option key={slab} value={slab}>{slab}</option>
-                  ))}
-                </select>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-stone-400 mb-1">
+                      Minimum Range
+                    </span>
+                    <select
+                      value={incomeMin}
+                      onChange={(e) => setIncomeMin(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    >
+                      {incomeMinOptions.map((opt) => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-stone-400 mb-1">
+                      Maximum Range
+                    </span>
+                    <select
+                      value={incomeMax}
+                      onChange={(e) => setIncomeMax(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    >
+                      {incomeMaxOptions.map((opt) => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
               </div>
 
-              {/* Mutual Zero-Dowry Pledge Checkbox */}
-              <div className="bg-[#FF8917]/15 border border-[#FF8917]/35 rounded-xl p-3.5">
+              {/* What is your Wedding Budget? (Min Lakhs – Max Lakhs) */}
+              <div>
+                <label className="block text-xs font-bold text-stone-200 mb-1.5">
+                  What is your Wedding Budget? (Min – Max Lakhs) *
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-stone-400 mb-1">
+                      Minimum Budget
+                    </span>
+                    <select
+                      value={weddingBudgetMin}
+                      onChange={(e) => setWeddingBudgetMin(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    >
+                      {weddingBudgetMinOptions.map((opt) => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-stone-400 mb-1">
+                      Maximum Budget
+                    </span>
+                    <select
+                      value={weddingBudgetMax}
+                      onChange={(e) => setWeddingBudgetMax(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    >
+                      {weddingBudgetMaxOptions.map((opt) => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              {/* OPTIONAL Zero-Dowry & Dignity Pledge Checkbox */}
+              <div className="bg-[#FF8917]/15 border border-[#FF8917]/40 rounded-xl p-3.5 space-y-2">
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={zeroDowryConsent}
                     onChange={(e) => setZeroDowryConsent(e.target.checked)}
-                    required
-                    className="mt-1 h-4 w-4 text-[#FF8917] rounded border-[#FF8917]/35 focus:ring-[#FF8917]"
+                    className="mt-1 h-4 w-4 accent-[#FF8917] rounded border-[#FF8917]/40 focus:ring-[#FF8917]"
                   />
                   <span className="text-xs text-stone-200 leading-relaxed">
-                    <strong>Zero-Dowry &amp; Dignity Pledge:</strong> I commit to honoring mutual dignity, equality, and zero dowry demands. I certify that all details provided are accurate.
+                    <strong>Zero-Dowry &amp; Dignity Pledge (Optional):</strong> I commit to honoring mutual dignity, equality, and zero dowry demands.
                   </span>
                 </label>
+                <p className="text-[11px] text-[#FF8917] pl-6 leading-snug">
+                  ✨ Spotlight Benefit: Profiles opting for the Zero-Dowry Pledge are featured at the top of our platform every week!
+                </p>
               </div>
 
               {/* Navigation Buttons */}
@@ -976,14 +1079,13 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(5)}
-                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition cursor-pointer"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
-                  disabled={!zeroDowryConsent}
-                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] disabled:opacity-50 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Complete Registration</span>
@@ -1041,11 +1143,23 @@ function RegisterContent() {
                   <span className="text-stone-400 font-medium">Education &amp; Profession</span>
                   <span className="font-semibold text-stone-100">{highestEducation} • {workAs}</span>
                 </div>
+                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
+                  <span className="text-stone-400 font-medium">Annual Income Range</span>
+                  <span className="font-semibold text-stone-100">{incomeMin} – {incomeMax}</span>
+                </div>
+                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
+                  <span className="text-stone-400 font-medium">Wedding Budget</span>
+                  <span className="font-semibold text-stone-100">{weddingBudgetMin} – {weddingBudgetMax}</span>
+                </div>
                 <div className="flex justify-between">
                   <span className="text-stone-400 font-medium">Zero-Dowry Status</span>
-                  <span className="font-bold text-[#FF8917] flex items-center gap-1">
-                    <Check className="w-3.5 h-3.5" /> Pledged &amp; Verified
-                  </span>
+                  {zeroDowryConsent ? (
+                    <span className="font-bold text-[#FF8917] flex items-center gap-1">
+                      <Check className="w-3.5 h-3.5" /> Pledged &amp; Verified (Weekly Featured Eligible)
+                    </span>
+                  ) : (
+                    <span className="text-stone-500">—</span>
+                  )}
                 </div>
               </div>
 

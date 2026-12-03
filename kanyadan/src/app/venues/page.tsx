@@ -27,6 +27,21 @@ function VenuesDirectoryContent() {
       : "ALL"
   );
   const [searchQuery, setSearchQuery] = useState("");
+  const [selfVendors, setSelfVendors] = useState<typeof WEDDING_DIRECTORY_LIST>([]);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem("aashirwaad_self_vendors") || "[]"
+      );
+      if (Array.isArray(saved)) setSelfVendors(saved);
+    } catch {}
+  }, []);
+
+  const allEntries = useMemo(
+    () => [...selfVendors, ...WEDDING_DIRECTORY_LIST],
+    [selfVendors]
+  );
 
   useEffect(() => {
     if (
@@ -40,7 +55,7 @@ function VenuesDirectoryContent() {
   }, [initialCatParam]);
 
   const filteredList = useMemo(() => {
-    return WEDDING_DIRECTORY_LIST.filter((item) => {
+    return allEntries.filter((item) => {
       const matchesCategory =
         selectedCategory === "ALL" || item.category === selectedCategory;
       const q = searchQuery.trim().toLowerCase();

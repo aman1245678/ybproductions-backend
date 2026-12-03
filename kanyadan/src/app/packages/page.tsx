@@ -1,11 +1,35 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { PRE_BUILT_PACKAGES, INITIAL_VENDORS } from "@/lib/mock-data";
-import { Sparkles, Check, Tent, Building2, Utensils, Flower2, Phone, Calendar, ArrowRight, ShieldCheck } from "lucide-react";
+import { Sparkles, Check, Tent, Building2, Utensils, Flower2, Phone, Calendar, ArrowRight, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import confetti from "canvas-confetti";
 
+const WEDDING_SERVICES = [
+  "Pandit / Vedic Priest",
+  "Pandal & Shamyana",
+  "Wedding Venue / Resort",
+  "Pure Veg Catering",
+  "Floral & Mandap Decor",
+  "Photography & Films",
+  "Bridal Makeup",
+  "DJ, Band & Baraat",
+];
+
 export default function PackagesPage() {
+  // Wedding Management Filter (Services + Budget)
+  const [selectedServices, setSelectedServices] = useState<string[]>([
+    "Pandit / Vedic Priest",
+    "Pandal & Shamyana",
+  ]);
+  const [filterBudget, setFilterBudget] = useState("₹5 Lakhs – ₹15 Lakhs");
+
+  const toggleService = (srv: string) => {
+    setSelectedServices((prev) =>
+      prev.includes(srv) ? prev.filter((s) => s !== srv) : [...prev, srv]
+    );
+  };
   // Custom package builder state
   const [selectedHall, setSelectedHall] = useState(INITIAL_VENDORS.find((v) => v.category === "MARRIAGE_HALL")?.id);
   const [selectedPandal, setSelectedPandal] = useState(INITIAL_VENDORS.find((v) => v.category === "PANDAL")?.id);
@@ -113,8 +137,85 @@ export default function PackagesPage() {
             className="hero-rise-block text-stone-300 text-sm sm:text-base mt-2 max-w-2xl mx-auto"
             style={{ animationDelay: '0.28s' }}
           >
-            Seamlessly book your complete wedding setup — pandal, marriage hall, pure catering, lighting, and sound — in one transparent package. Zero hidden costs, complete peace of mind.
+            Filter wedding services by what you need — Pandit, Pandal, Venue, Catering, Decor, Photography, or Makeup — set your budget, and let our wedding management desk handle everything.
           </p>
+        </div>
+
+        {/* Interactive Wedding Management Filter (Services + Budget) */}
+        <div
+          id="wedding-filter"
+          className="bg-[#250606] border border-[#FF8917]/40 rounded-3xl p-6 sm:p-7 shadow-xl mb-14"
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF8917] mb-1">
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Wedding Management Filter</span>
+              </div>
+              <h2 className="text-xl font-bold text-white">
+                Select What You Need &amp; Your Budget
+              </h2>
+            </div>
+
+            <div className="w-full md:w-64">
+              <label className="block text-[10px] uppercase tracking-wider font-bold text-[#FF8917] mb-1">
+                Your Wedding Budget
+              </label>
+              <select
+                value={filterBudget}
+                onChange={(e) => setFilterBudget(e.target.value)}
+                className="w-full bg-[#2C0808] border border-[#FF8917]/40 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+              >
+                <option value="Under ₹5 Lakhs">Under ₹5 Lakhs</option>
+                <option value="₹5 Lakhs – ₹15 Lakhs">₹5 Lakhs – ₹15 Lakhs</option>
+                <option value="₹15 Lakhs – ₹35 Lakhs">₹15 Lakhs – ₹35 Lakhs</option>
+                <option value="₹35 Lakhs – ₹75 Lakhs">₹35 Lakhs – ₹75 Lakhs</option>
+                <option value="₹75 Lakhs+">₹75 Lakhs &amp; Above</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2.5 mb-5">
+            {WEDDING_SERVICES.map((srv) => {
+              const active = selectedServices.includes(srv);
+              return (
+                <button
+                  key={srv}
+                  type="button"
+                  onClick={() => toggleService(srv)}
+                  className={`px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer border ${
+                    active
+                      ? "bg-[#FF8917] text-[#1A0202] border-[#FF8917] shadow-sm"
+                      : "bg-[#1A0202] text-stone-200 border-[#FF8917]/30 hover:border-[#FF8917]"
+                  }`}
+                >
+                  {active ? "✓ " : "+ "}
+                  {srv}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[#FF8917]/20">
+            <p className="text-xs text-stone-300">
+              Selected:{" "}
+              <strong className="text-[#FF8917]">
+                {selectedServices.length > 0
+                  ? selectedServices.join(", ")
+                  : "All Wedding Management Services"}
+              </strong>{" "}
+              ({filterBudget})
+            </p>
+            <Link
+              href={`/business-inquiry?venue=${encodeURIComponent(
+                `Custom Wedding Management (${selectedServices.join(", ") || "Full Wedding"} | ${filterBudget})`
+              )}`}
+              className="smooth-btn shrink-0 inline-flex items-center justify-center gap-2 bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold px-5 py-2.5 rounded-xl text-xs shadow-md transition"
+            >
+              <span>Get Custom Quote via Our Desk</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
         {/* 3 Pre-built Packages */}

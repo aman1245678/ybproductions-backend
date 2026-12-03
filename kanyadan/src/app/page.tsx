@@ -35,7 +35,7 @@ export default function HomePage() {
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push(`/register?lookingFor=${encodeURIComponent(lookingFor)}&ageFrom=${ageFrom}&ageTo=${ageTo}&religion=${encodeURIComponent(religion)}&motherTongue=${encodeURIComponent(motherTongue)}`);
+    router.push(`/matches?lookingFor=${encodeURIComponent(lookingFor)}&ageFrom=${ageFrom}&ageTo=${ageTo}&religion=${encodeURIComponent(religion)}&motherTongue=${encodeURIComponent(motherTongue)}`);
   };
 
   const toggleFaq = (index: number) => {
@@ -200,7 +200,7 @@ export default function HomePage() {
                 style={{ animationDelay: '0.08s' }}
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#FF8917]" />
-                <span className="tracking-wide">India's Trusted Dowry-Free Matrimonial Platform</span>
+                <span className="tracking-wide">India&apos;s First Matrimonial Platform with a Dowry-Free Zone</span>
               </div>
 
               {/* Subtle Elegant Headline - Staggered Word Rise (YouSpot Style) */}

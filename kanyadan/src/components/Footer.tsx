@@ -152,21 +152,21 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright */}
+          {/* Bottom Copyright */}
         <div className="border-t border-[#FF8917]/25 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-3">
           <p>© {new Date().getFullYear()} Aashirwaad Weddings. All rights reserved.</p>
           <div className="flex gap-4">
-            <span className="hover:text-[#FF8917] cursor-pointer transition">
+            <Link href="/terms" className="hover:text-[#FF8917] transition">
+              Terms &amp; Conditions
+            </Link>
+            <span>•</span>
+            <Link href="/terms" className="hover:text-[#FF8917] transition">
               Privacy Policy
-            </span>
+            </Link>
             <span>•</span>
-            <span className="hover:text-[#FF8917] cursor-pointer transition">
-              Terms of Service
-            </span>
-            <span>•</span>
-            <span className="hover:text-[#FF8917] cursor-pointer transition">
+            <Link href="/terms" className="hover:text-[#FF8917] transition">
               Zero Dowry Guidelines
-            </span>
+            </Link>
           </div>
         </div>
       </div>
