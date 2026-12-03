@@ -138,7 +138,7 @@ export default function RoyalEntrance3D() {
             {/* Inner Glowing Glass Medallion */}
             <div className="relative z-10 w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-[#1A0202]/90 border border-[#FF8917]/45 shadow-[0_0_50px_rgba(255,137,23,0.3)] flex items-center justify-center p-5 backdrop-blur-md">
               <img
-                src="/kanyadan/logo.png?v=4"
+                src="/kanyadan/logo.png?v=5"
                 alt="AASHIRWAAD Weddings"
                 className="w-full h-auto max-h-32 sm:max-h-40 object-contain drop-shadow-[0_6px_18px_rgba(255,137,23,0.35)]"
               />

@@ -100,15 +100,12 @@ export default function Navbar() {
       {/* 2. MAIN NAVIGATION ROW */}
       <div className="bg-[#1A0202]/95 backdrop-blur-md border-b border-[#FF8917]/25 py-2 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-2 xl:gap-4">
-          {/* Brand Logo (Clean White Design Pill Background for 100% Visibility) */}
-          <Link
-            href="/"
-            className="flex items-center shrink-0 group bg-white px-3 py-1 rounded-xl border border-[#FF8917]/60 shadow-[0_2px_14px_rgba(255,137,23,0.28)] transition duration-200 hover:shadow-[0_4px_20px_rgba(255,137,23,0.45)]"
-          >
+          {/* Brand Logo (Transparent Silver-White Directly on Dark #1A0202 Header) */}
+          <Link href="/" className="flex items-center shrink-0 group">
             <img
-              src="/kanyadan/logo.png?v=4"
+              src="/kanyadan/logo.png?v=5"
               alt="AASHIRWAAD Weddings"
-              className="h-9 sm:h-10 md:h-11 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
+              className="h-11 sm:h-12 md:h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.18)] transition duration-200 group-hover:scale-[1.03]"
             />
           </Link>
 

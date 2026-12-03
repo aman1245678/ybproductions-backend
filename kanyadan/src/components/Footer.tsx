@@ -8,14 +8,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           {/* Brand Column */}
           <div className="space-y-4 md:col-span-1">
-            <Link
-              href="/"
-              className="inline-flex items-center bg-white px-3.5 py-1.5 rounded-xl border border-[#FF8917]/60 shadow-[0_2px_14px_rgba(255,137,23,0.25)]"
-            >
+            <Link href="/" className="inline-block">
               <img
-                src="/kanyadan/logo.png?v=4"
+                src="/kanyadan/logo.png?v=5"
                 alt="AASHIRWAAD Weddings"
-                className="h-11 w-auto object-contain"
+                className="h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.15)]"
               />
             </Link>
             <p className="text-xs text-[#FF8917] font-bold tracking-wide">

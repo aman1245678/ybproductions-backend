@@ -222,13 +222,11 @@ function RegisterContent() {
       <div className="bg-[#250606] border-b border-[#FF8917]/25 py-3.5 px-4 sm:px-8 sticky top-0 z-30 shadow-sm">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="inline-flex items-center bg-white px-2.5 py-1 rounded-xl border border-[#FF8917]/60 shadow-sm">
-              <img 
-                src="/kanyadan/logo.png?v=4" 
-                alt="AASHIRWAAD Weddings" 
-                className="h-8 sm:h-9 w-auto object-contain"
-              />
-            </span>
+            <img 
+              src="/kanyadan/logo.png?v=5" 
+              alt="AASHIRWAAD Weddings" 
+              className="h-10 sm:h-11 w-auto object-contain"
+            />
             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#260606] text-[#FF8917] border border-[#FF8917]/35">
               Registration Desk
             </span>
