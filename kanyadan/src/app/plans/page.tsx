@@ -47,7 +47,7 @@ export default function PlansPage() {
               key={plan.id}
               className={`hero-card-rise smooth-hover rounded-3xl p-6 flex flex-col justify-between relative ${
                 plan.popular
-                  ? "bg-gradient-to-b from-[#3B0808] via-emerald-900 to-[#1A0202] text-white shadow-xl ring-2 ring-[#FF8917]/50"
+                  ? "bg-gradient-to-b from-[#3B0808] via-[#280606] to-[#1A0202] text-white shadow-xl ring-2 ring-[#FF8917]/60"
                   : "bg-[#250606] text-white border border-[#FF8917]/25 shadow-sm"
               }`}
               style={{ animationDelay: `${0.35 + idx * 0.1}s` }}
@@ -74,14 +74,18 @@ export default function PlansPage() {
                   </span>
                 </div>
 
-                <div className="my-4 pb-4 border-b border-[#FF8917]/25/30">
-                  <div className="flex items-baseline gap-1">
+                <div className="my-4 pb-4 border-b border-[#FF8917]/25">
+                  <div className="flex items-baseline gap-1 flex-wrap">
                     <span className={`font-cinzel text-3xl font-black ${plan.popular ? "text-white" : "text-[#FF8917]"}`}>
                       {plan.price === 0 ? "FREE" : `₹${plan.price.toLocaleString("en-IN")}`}
                     </span>
-                    {plan.price > 0 && <span className="text-xs text-stone-400">/-</span>}
+                    {plan.price > 0 && (
+                      <span className="text-xs text-stone-400">
+                        {plan.priceUnit || "/-"}
+                      </span>
+                    )}
                   </div>
-                  <span className={`text-xs block mt-1 font-semibold ${plan.popular ? "text-[#FF8917]" : "text-[#FF8917]"}`}>
+                  <span className="text-xs block mt-1 font-semibold text-[#FF8917]">
                     {plan.matches}
                   </span>
                 </div>
@@ -104,16 +108,16 @@ export default function PlansPage() {
                 </ul>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-[#FF8917]/25/30">
+              <div className="pt-6 mt-6 border-t border-[#FF8917]/25">
                 <Link
-                  href={`/register?plan=${plan.id}`}
+                  href={plan.ctaHref || `/register?plan=${plan.id}`}
                   className={`w-full py-3 rounded-full font-bold text-xs text-center block transition shadow-md ${
                     plan.popular
-                      ? "bg-[#250606] hover:bg-[#260606] text-white font-black"
-                      : "bg-[#FF8917] hover:bg-[#E07107] text-white"
+                      ? "bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-black"
+                      : "bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold"
                   }`}
                 >
-                  Choose {plan.name}
+                  {plan.ctaLabel || `Choose ${plan.name}`}
                 </Link>
               </div>
             </div>
@@ -156,18 +160,18 @@ export default function PlansPage() {
             ))}
           </div>
 
-          <div className="mt-10 p-8 bg-gradient-to-r from-[#3B0808] via-emerald-700 to-teal-800 text-white rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+          <div className="mt-10 p-8 bg-gradient-to-r from-[#3B0808] via-[#2B0606] to-[#1A0202] border border-[#FF8917]/40 text-white rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
             <div>
               <h3 className="font-cinzel text-xl font-bold">Are you a wedding service provider?</h3>
-              <p className="text-xs text-[#F7EFE5] mt-1">
+              <p className="text-xs text-stone-300 mt-1">
                 List your catering, pandal, banquet hall, photography, or floral decor with Aashirwaad Weddings.
               </p>
             </div>
             <Link
-              href="/vendors/join"
-              className="bg-[#250606] hover:bg-[#260606] text-[#FF8917] font-extrabold text-xs px-6 py-3 rounded-full transition shadow-md whitespace-nowrap"
+              href="/vendor-login"
+              className="bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold text-xs px-6 py-3 rounded-full transition shadow-md whitespace-nowrap"
             >
-              Register as Partner
+              Vendor Partner Portal
             </Link>
           </div>
         </div>

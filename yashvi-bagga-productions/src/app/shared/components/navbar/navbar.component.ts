@@ -86,7 +86,8 @@ import { ABOUT_SECTIONS } from '../../models/about-sections.model';
             href="/kanyadan/"
             class="nav-link relative group shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-brand-gold/40 bg-brand-gold/10 text-brand-gold hover:bg-brand-gold hover:text-brand-black transition-all font-medium text-xs shadow-[0_2px_12px_rgba(212,175,55,0.15)]"
           >
-            <span>💍 Kanyadan</span>
+            <img src="/kanyadan/logo.png?v=6" alt="Aashirwaad Weddings" class="h-4 w-auto object-contain" />
+            <span>Aashirwaad Weddings</span>
           </a>
         </nav>
 
@@ -174,7 +175,10 @@ import { ABOUT_SECTIONS } from '../../models/about-sections.model';
               class="flex items-center justify-between text-lg md:text-xl font-playfair text-brand-gold hover:text-brand-white transition-colors py-2.5 md:py-3 border-y border-brand-gold/20 my-1 font-semibold"
               (click)="closeMenu()"
             >
-              <span>💍 Kanyadan Weddings</span>
+              <span class="inline-flex items-center gap-2">
+                <img src="/kanyadan/logo.png?v=6" alt="Aashirwaad Weddings" class="h-6 w-auto object-contain" />
+                <span>Aashirwaad Weddings</span>
+              </span>
               <span class="text-xs uppercase font-poppins px-2 py-0.5 rounded-full bg-brand-gold/20 text-brand-gold">Visit</span>
             </a>
           </nav>

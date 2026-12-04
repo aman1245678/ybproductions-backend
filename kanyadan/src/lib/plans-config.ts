@@ -2,12 +2,15 @@ export interface SubscriptionPlan {
   id: string;
   name: string;
   price: number;
+  priceUnit?: string;
   badge?: string;
   duration: string;
   matches: string;
   features: string[];
   vendorDiscount?: string;
   popular?: boolean;
+  ctaLabel?: string;
+  ctaHref?: string;
 }
 
 export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
@@ -20,8 +23,8 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     features: [
       "Profile creation & onboarding",
       "Official verification call from our team",
-      "Document upload & review",
-      "No-Dowry Commitment Validated badge"
+      "Document upload & screening review",
+      "Access to curated match previews",
     ],
   },
   {
@@ -29,14 +32,15 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     name: "INTRODUCTORY",
     price: 1100,
     badge: "Special Starter",
-    duration: "30 Days",
+    duration: "1 Month",
     matches: "5 Matches",
     popular: true,
     features: [
       "Profile creation & onboarding",
       "Complete human verification",
       "Up to 5 curated verified matches",
-      "Direct family connection"
+      "1 month active matchmaking support",
+      "Direct family connection",
     ],
   },
   {
@@ -49,7 +53,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
       "Profile creation & verification",
       "Up to 10 verified matches",
       "1 month active matchmaking support",
-      "Priority customer assistance"
+      "Priority customer assistance",
     ],
   },
   {
@@ -64,7 +68,26 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
       "Profile creation & priority verification",
       "Up to 15 curated matches",
       "3 months dedicated matchmaking",
-      "Guided conversations & family coordination"
+      "Guided conversations & family coordination",
+    ],
+  },
+  {
+    id: "plan-event-pass",
+    name: "DIRECT EVENT PASS",
+    price: 10000,
+    priceUnit: "/ person / event",
+    badge: "Event-Only Access",
+    duration: "Per Event",
+    matches: "Direct Offline Event Entry",
+    ctaLabel: "Book Event Pass",
+    ctaHref:
+      "/business-inquiry?venue=Direct%20Event%20Pass%20(%E2%82%B910%2C000%20per%20person%20per%20event)",
+    features: [
+      "Skip full online registration & attend events directly",
+      "VIP entry for 1 person to a curated matchmaking event",
+      "Meet verified prospective families & candidates in person",
+      "On-site relationship host & guided introductions",
+      "Curated venue hospitality & refreshments included",
     ],
   },
   {
@@ -72,13 +95,13 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     name: "DIAMOND",
     price: 11000,
     badge: "Elite Matchmaking",
-    duration: "1 Year",
+    duration: "12 Months",
     matches: "Unlimited Matches",
     features: [
       "Profile creation & VIP verification",
       "Google Meet private virtual introductions",
-      "1 Year unlimited matchmaking support",
-      "Dedicated relationship manager"
+      "12 months unlimited matchmaking support",
+      "Dedicated relationship manager",
     ],
   },
   {
@@ -86,14 +109,14 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     name: "PLATINUM",
     price: 20000,
     badge: "VIP Luxury",
-    duration: "1 Year",
+    duration: "12 Months",
     matches: "Unlimited Matches",
     vendorDiscount: "10% Discount on all Vendor Services",
     features: [
       "Profile creation, Google Meet & exclusive events",
-      "1 Year unlimited matchmaking",
+      "12 months unlimited matchmaking",
       "10% discount on all registered vendor services",
-      "Relationship & family introduction coordinator"
+      "Relationship & family introduction coordinator",
     ],
   },
   {
@@ -101,14 +124,14 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     name: "SUPER PLATINUM",
     price: 35000,
     badge: "All-Inclusive Royal",
-    duration: "1 Year",
+    duration: "12 Months",
     matches: "Unlimited Matches",
     vendorDiscount: "15% Discount on all Vendor Services",
     features: [
       "All services in Platinum tier",
       "Certified Pre-Marital Marriage Counselor sessions",
       "15% discount on all partner vendor services",
-      "End-to-end wedding festivities planning assistance"
+      "End-to-end wedding festivities planning assistance",
     ],
   },
 ];
