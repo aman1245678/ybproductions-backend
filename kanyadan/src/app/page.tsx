@@ -193,16 +193,6 @@ export default function HomePage() {
           {/* Subtle Overlay Content - Positioned comfortably at the bottom so the couple's faces are 100% visible and unobstructed */}
           <div className="absolute inset-0 flex flex-col justify-end items-center text-center px-4 sm:px-6 lg:px-8 pb-14 sm:pb-16 md:pb-20 lg:pb-22 z-10">
             <div className="max-w-xl">
-              
-              {/* Pill Badge - YouSpot Hero Rise */}
-              <div 
-                className="hero-rise inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-[#FF8917] text-xs font-medium mb-2 sm:mb-2.5 shadow-xs"
-                style={{ animationDelay: '0.08s' }}
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#FF8917]" />
-                <span className="tracking-wide">India&apos;s First Matrimonial Platform with a Dowry-Free Zone</span>
-              </div>
-
               {/* Subtle Elegant Headline - Staggered Word Rise (YouSpot Style) */}
               <h1 className="font-cinzel text-xl sm:text-2xl md:text-3xl lg:text-[34px] font-bold text-white tracking-wide leading-tight drop-shadow-md">
                 <span className="block">
