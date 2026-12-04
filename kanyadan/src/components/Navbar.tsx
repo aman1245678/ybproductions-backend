@@ -133,7 +133,7 @@ export default function Navbar() {
               {/* Mega Filter Panel (Zones + Browse Profiles By) */}
               <div className="absolute top-full left-0 w-[620px] bg-[#240505] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] border border-[#FF8917]/40 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 transform group-hover:translate-y-0 translate-y-1 overflow-hidden">
                 {/* Top Zone Row */}
-                <div className="bg-[#1A0202] px-4 py-2.5 border-b border-[#FF8917]/25 flex items-center gap-2">
+                <div className="bg-[#1A0202] px-4 py-2.5 border-b border-[#FF8917]/25 flex items-center flex-wrap gap-2">
                   <span className="text-[10px] uppercase tracking-wider font-bold text-stone-400 mr-1">
                     Select Zone:
                   </span>
@@ -154,6 +154,12 @@ export default function Navbar() {
                     className="px-3 py-1 rounded-full bg-[#2C0808] border border-[#FF8917]/30 text-stone-200 hover:border-[#FF8917] hover:text-[#FF8917] text-[11px] font-semibold transition"
                   >
                     Premium / VIP Zone
+                  </Link>
+                  <Link
+                    href="/matches?zone=community-wedding"
+                    className="px-3 py-1 rounded-full bg-[#2C0808] border border-[#FF8917]/30 text-stone-200 hover:border-[#FF8917] hover:text-[#FF8917] text-[11px] font-semibold transition"
+                  >
+                    Community Wedding Zone
                   </Link>
                 </div>
 
@@ -302,6 +308,12 @@ export default function Navbar() {
                   Find Services (Pandit, Pandal, Decor)
                 </Link>
                 <Link
+                  href="/community-wedding"
+                  className="block px-4 py-2 text-xs font-bold text-[#FF8917] hover:bg-[#FF8917]/20 transition"
+                >
+                  Register for Community Wedding
+                </Link>
+                <Link
                   href="/vendor-login"
                   className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
                 >
@@ -446,6 +458,20 @@ export default function Navbar() {
                   className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
                 >
                   Premium / VIP Zone
+                </Link>
+                <Link
+                  href="/matches?zone=community-wedding"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
+                >
+                  Community Wedding Zone
+                </Link>
+                <Link
+                  href="/community-wedding"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-[#FF8917] font-bold"
+                >
+                  Register for Community Wedding
                 </Link>
                 <Link
                   href="/matches"

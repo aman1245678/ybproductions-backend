@@ -38,6 +38,17 @@ function MatchesContent() {
   const [maxAge, setMaxAge] = useState<number>(36);
   const [budgetFilter, setBudgetFilter] = useState<string>("All");
   const [budgetSort, setBudgetSort] = useState<"featured" | "low-high" | "high-low">("featured");
+  // Complete freemarriage.com filter parameters
+  const [maritalStatus, setMaritalStatus] = useState<string>("All");
+  const [minHeight, setMinHeight] = useState<string>("All");
+  const [maxHeight, setMaxHeight] = useState<string>("All");
+  const [country, setCountry] = useState<string>("All");
+  const [stateFilter, setStateFilter] = useState<string>("All");
+  const [educationFilter, setEducationFilter] = useState<string>("All");
+  const [diet, setDiet] = useState<string>("All");
+  const [manglik, setManglik] = useState<string>("All");
+  const [withPhotoOnly, setWithPhotoOnly] = useState<boolean>(false);
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
 
   // Sync URL filters (from Navbar Browse Profiles By, Find Matches Zones, or Hero Search Bar)
   useEffect(() => {
@@ -76,6 +87,15 @@ function MatchesContent() {
     setMinAge(21);
     setMaxAge(36);
     setBudgetFilter("All");
+    setMaritalStatus("All");
+    setMinHeight("All");
+    setMaxHeight("All");
+    setCountry("All");
+    setStateFilter("All");
+    setEducationFilter("All");
+    setDiet("All");
+    setManglik("All");
+    setWithPhotoOnly(false);
   };
 
   // Filter profiles — always ensure top 5-6 relevant profiles show cleanly
@@ -89,6 +109,13 @@ function MatchesContent() {
       if (city !== "All" && p.city !== city) return false;
       if (occupation !== "All" && p.occupation !== occupation) return false;
       if (college !== "All" && p.college !== college) return false;
+      if (maritalStatus !== "All" && (p.maritalStatus || "Never Married") !== maritalStatus) return false;
+      if (country !== "All" && (country === "NRI" ? !p.nri : (p.country || "India") !== country)) return false;
+      if (stateFilter !== "All" && p.state !== stateFilter) return false;
+      if (educationFilter !== "All" && !p.education.toLowerCase().includes(educationFilter.toLowerCase())) return false;
+      if (diet !== "All" && (p.diet || "Veg") !== diet) return false;
+      if (manglik !== "All" && (p.manglik || "Non-Manglik") !== manglik) return false;
+      if (withPhotoOnly && p.hasPhoto === false) return false;
       if (p.age < minAge || p.age > maxAge) return false;
       if (budgetFilter === "under15" && p.weddingBudgetMinLakhs > 15) return false;
       if (
@@ -147,6 +174,15 @@ function MatchesContent() {
     maxAge,
     budgetFilter,
     budgetSort,
+    maritalStatus,
+    minHeight,
+    maxHeight,
+    country,
+    stateFilter,
+    educationFilter,
+    diet,
+    manglik,
+    withPhotoOnly,
   ]);
 
   const zoneHeading =
@@ -156,11 +192,14 @@ function MatchesContent() {
       ? "Regular Zone Matches"
       : zone === "vip"
       ? "Premium / VIP Zone Matches"
+      : zone === "community-wedding"
+      ? "Community Wedding Zone (Samuhik Vivah)"
       : "Find Your Verified Life Partner";
 
   const zoneBadgeLabel = (z: MatchZone) => {
     if (z === "dowry-free") return "Dowry-Free Zone";
     if (z === "vip") return "Premium / VIP Zone";
+    if (z === "community-wedding") return "Community Wedding Zone";
     return "Regular Zone";
   };
 
@@ -192,12 +231,13 @@ function MatchesContent() {
         </div>
 
         {/* Zone Quick Switcher Tabs */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        <div className="flex flex-wrap items-center gap-2 mb-6">
           {[
             { id: "all", label: "All Zones" },
             { id: "dowry-free", label: "Dowry-Free Zone" },
             { id: "regular", label: "Regular Zone" },
             { id: "vip", label: "Premium / VIP Zone" },
+            { id: "community-wedding", label: "Community Wedding Zone" },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -212,6 +252,12 @@ function MatchesContent() {
               {tab.label}
             </button>
           ))}
+          <Link
+            href="/community-wedding"
+            className="ml-auto text-xs font-bold text-[#FF8917] hover:underline"
+          >
+            Register for Community Wedding →
+          </Link>
         </div>
 
         {/* Jeevansathi-Style Multi-Filter Window */}
@@ -391,6 +437,185 @@ function MatchesContent() {
                 </select>
               </div>
             </div>
+          </div>
+
+          {/* Toggle for Complete Advanced Filters (Height, Marital Status, Country/NRI, State, Education, Diet, Manglik, Photo) */}
+          <div className="mt-4 pt-3 border-t border-[#FF8917]/20">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setShowAdvancedFilters((prev) => !prev)}
+                className="text-xs font-bold text-[#FF8917] hover:underline cursor-pointer"
+              >
+                {showAdvancedFilters
+                  ? "− Hide Advanced Filters"
+                  : "+ More Filters (Marital Status, Height, Country/NRI, State, Education, Diet, Manglik)"}
+              </button>
+
+              <label className="inline-flex items-center gap-2 text-xs text-stone-200 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={withPhotoOnly}
+                  onChange={(e) => setWithPhotoOnly(e.target.checked)}
+                  className="accent-[#FF8917] rounded"
+                />
+                <span>Profiles with Photo Only</span>
+              </label>
+            </div>
+
+            {showAdvancedFilters && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5 mt-4">
+                <div>
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                    Marital Status
+                  </label>
+                  <select
+                    value={maritalStatus}
+                    onChange={(e) => setMaritalStatus(e.target.value)}
+                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                  >
+                    <option value="All">Any Marital Status</option>
+                    <option value="Never Married">Never Married</option>
+                    <option value="Divorced">Divorced</option>
+                    <option value="Widowed">Widowed</option>
+                    <option value="Awaiting Divorce">Awaiting Divorce</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                    Height Range
+                  </label>
+                  <div className="flex items-center gap-1.5">
+                    <select
+                      value={minHeight}
+                      onChange={(e) => setMinHeight(e.target.value)}
+                      className="w-1/2 bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-2 py-2 text-xs text-white"
+                    >
+                      <option value="All">Min</option>
+                      {["4' 8\"", "5' 0\"", "5' 2\"", "5' 4\"", "5' 6\"", "5' 8\"", "5' 10\"", "6' 0\""].map((h) => (
+                        <option key={h} value={h}>{h}</option>
+                      ))}
+                    </select>
+                    <span className="text-xs text-stone-400">to</span>
+                    <select
+                      value={maxHeight}
+                      onChange={(e) => setMaxHeight(e.target.value)}
+                      className="w-1/2 bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-2 py-2 text-xs text-white"
+                    >
+                      <option value="All">Max</option>
+                      {["5' 4\"", "5' 6\"", "5' 8\"", "5' 10\"", "6' 0\"", "6' 2\"", "6' 4\""].map((h) => (
+                        <option key={h} value={h}>{h}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                    Country / NRI
+                  </label>
+                  <select
+                    value={country}
+                    onChange={(e) => setCountry(e.target.value)}
+                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                  >
+                    <option value="All">Any Country</option>
+                    <option value="India">India</option>
+                    <option value="NRI">NRI (All Overseas)</option>
+                    <option value="USA">USA</option>
+                    <option value="UK">UK</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="UAE">UAE</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                    State
+                  </label>
+                  <select
+                    value={stateFilter}
+                    onChange={(e) => setStateFilter(e.target.value)}
+                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                  >
+                    <option value="All">All States</option>
+                    {BROWSE_FILTER_MENU.State.map((st) => (
+                      <option key={st} value={st}>{st}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                    Education
+                  </label>
+                  <select
+                    value={educationFilter}
+                    onChange={(e) => setEducationFilter(e.target.value)}
+                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                  >
+                    <option value="All">Any Education</option>
+                    <option value="B.Tech">B.Tech / Engineering</option>
+                    <option value="MBA">MBA / Management</option>
+                    <option value="MD">MBBS / MD / Medical</option>
+                    <option value="CA">CA / Finance</option>
+                    <option value="LL.M">Law / LL.B / LL.M</option>
+                    <option value="Ph.D">Doctorate / Ph.D</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                    Diet / Food Habits
+                  </label>
+                  <select
+                    value={diet}
+                    onChange={(e) => setDiet(e.target.value)}
+                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                  >
+                    <option value="All">Any Diet</option>
+                    <option value="Veg">Vegetarian</option>
+                    <option value="Non-Veg">Non-Vegetarian</option>
+                    <option value="Eggetarian">Eggetarian</option>
+                    <option value="Jain">Jain</option>
+                    <option value="Vegan">Vegan</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                    Manglik / Horoscope
+                  </label>
+                  <select
+                    value={manglik}
+                    onChange={(e) => setManglik(e.target.value)}
+                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                  >
+                    <option value="All">Doesn&apos;t Matter</option>
+                    <option value="Non-Manglik">Non-Manglik</option>
+                    <option value="Manglik">Manglik</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                    College / Institution
+                  </label>
+                  <select
+                    value={college}
+                    onChange={(e) => setCollege(e.target.value)}
+                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                  >
+                    <option value="All">Any College</option>
+                    {BROWSE_FILTER_MENU.College.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

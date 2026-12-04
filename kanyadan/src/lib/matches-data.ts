@@ -1,4 +1,4 @@
-export type MatchZone = "dowry-free" | "regular" | "vip";
+export type MatchZone = "dowry-free" | "regular" | "vip" | "community-wedding";
 
 export interface MatchProfile {
   id: string;
@@ -6,14 +6,20 @@ export interface MatchProfile {
   gender: "Bride" | "Groom";
   age: number;
   height: string;
+  heightInches?: number;
+  maritalStatus?: "Never Married" | "Divorced" | "Widowed" | "Awaiting Divorce";
   religion: string;
   caste: string;
   motherTongue: string;
+  country?: string;
   city: string;
   state: string;
   occupation: string;
   education: string;
   college: string;
+  diet?: "Veg" | "Non-Veg" | "Eggetarian" | "Jain" | "Vegan";
+  manglik?: "Non-Manglik" | "Manglik" | "Doesn't Matter";
+  hasPhoto?: boolean;
   nri: boolean;
   zone: MatchZone;
   zeroDowryPledged: boolean;
@@ -418,5 +424,66 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     company: "Engineering Manager, Tier-1 Cloud Company",
     familySummary: "Warm, progressive family from Chandigarh & Bengaluru",
     avatarTint: "from-[#FF8917]/30 via-[#3F0B08] to-[#1A0202]",
+  },
+  {
+    id: "m-113",
+    code: "AW-CW-2041",
+    gender: "Bride",
+    age: 26,
+    height: "5' 3\"",
+    maritalStatus: "Never Married",
+    religion: "Hindu",
+    caste: "Brahmin",
+    motherTongue: "Hindi",
+    country: "India",
+    city: "Delhi NCR",
+    state: "Delhi",
+    occupation: "Professor / Academic",
+    education: "M.A., Delhi University",
+    college: "Delhi University",
+    diet: "Veg",
+    manglik: "Non-Manglik",
+    hasPhoto: true,
+    nri: false,
+    zone: "community-wedding",
+    zeroDowryPledged: true,
+    weeklyFeatured: true,
+    weddingBudgetMinLakhs: 1,
+    weddingBudgetMaxLakhs: 3,
+    fullName: "Ritu Mishra",
+    annualIncome: "₹6 – ₹9 Lakh / yr",
+    company: "School Educator, East Delhi",
+    familySummary: "Simple, cultured family preferring a dignified Community Wedding",
+    avatarTint: "from-[#FF8917]/35 via-[#4A0F0A] to-[#1A0202]",
+  },
+  {
+    id: "m-114",
+    code: "AW-CW-3089",
+    gender: "Groom",
+    age: 28,
+    height: "5' 8\"",
+    maritalStatus: "Never Married",
+    religion: "Hindu",
+    caste: "Kayastha",
+    motherTongue: "Hindi",
+    country: "India",
+    city: "Lucknow",
+    state: "Uttar Pradesh",
+    occupation: "Software Engineer",
+    education: "B.Tech, NIT",
+    college: "NIT",
+    diet: "Veg",
+    manglik: "Non-Manglik",
+    hasPhoto: true,
+    nri: false,
+    zone: "community-wedding",
+    zeroDowryPledged: true,
+    weddingBudgetMinLakhs: 1,
+    weddingBudgetMaxLakhs: 4,
+    fullName: "Nikhil Verma",
+    annualIncome: "₹8 – ₹12 Lakh / yr",
+    company: "Software Analyst, IT Services",
+    familySummary: "Modest, progressive family open to Community Wedding with close relatives",
+    avatarTint: "from-[#FF8917]/30 via-[#420C08] to-[#1A0202]",
   },
 ];

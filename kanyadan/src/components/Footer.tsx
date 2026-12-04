@@ -52,6 +52,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/community-wedding"
+                  className="hover:text-[#FF8917] font-semibold text-stone-200 transition"
+                >
+                  Register for Community Wedding
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/register?zone=dowry-free"
                   className="hover:text-[#FF8917] transition"
                 >

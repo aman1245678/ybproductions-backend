@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -11,56 +11,92 @@ import {
   Sparkles,
   ChevronRight,
   Send,
+  Calendar,
+  Clock,
+  Users,
   Building2,
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import {
-  DIRECTORY_CATEGORIES,
-  WEDDING_DIRECTORY_LIST,
-  DirectoryCategoryId,
-} from "@/lib/wedding-directory";
+import UpiQrCard from "@/components/UpiQrCard";
+
+interface ScheduledEvent {
+  id: string;
+  title: string;
+  date: string;
+  time: string;
+  venue: string;
+  city: string;
+  fee: number;
+  spotsLeft: number;
+  audience: string;
+}
+
+const SCHEDULED_MEETUP_EVENTS: ScheduledEvent[] = [
+  {
+    id: "evt-delhi-jan",
+    title: "Royal Family & Matchmaking Meetup — Delhi NCR",
+    date: "Sunday, 18 January 2027",
+    time: "11:00 AM – 4:00 PM",
+    venue: "Luxury 5-Star Banquet Hall, Aerocity / South Delhi",
+    city: "Delhi NCR",
+    fee: 10000,
+    spotsLeft: 14,
+    audience: "Verified Brides, Grooms & Parents (All Zones)",
+  },
+  {
+    id: "evt-gurgaon-feb",
+    title: "Elite & VIP Family Introduction High-Tea — Gurgaon",
+    date: "Saturday, 7 February 2027",
+    time: "3:00 PM – 7:00 PM",
+    venue: "Premier Golf & Club Business Lounge, DLF Gurgaon",
+    city: "Gurgaon",
+    fee: 10000,
+    spotsLeft: 9,
+    audience: "Professionals, Business Families & NRI Parents",
+  },
+  {
+    id: "evt-chandigarh-feb",
+    title: "North India Dignified Matchmaking Conclave — Chandigarh",
+    date: "Sunday, 22 February 2027",
+    time: "11:30 AM – 4:30 PM",
+    venue: "Grand Heritage Hotel Hall, Sector 17, Chandigarh",
+    city: "Chandigarh",
+    fee: 10000,
+    spotsLeft: 18,
+    audience: "Families from Punjab, Haryana, Himachal & Delhi NCR",
+  },
+];
 
 function BusinessInquiryContent() {
   const searchParams = useSearchParams();
   const venueParam = searchParams.get("venue") || "";
-  const categoryParam = (searchParams.get("category") || "") as DirectoryCategoryId | "";
   const locationParam = searchParams.get("location") || "";
 
-  const resolveInquiryType = (cat: string) => {
-    const matched = DIRECTORY_CATEGORIES.find((c) => c.id === cat);
-    return matched ? matched.inquiryType : "FULL_WEDDING_MANAGEMENT";
-  };
+  const [mode, setMode] = useState<"EVENT_MEETUP" | "BUSINESS_INQUIRY">(
+    venueParam ? "BUSINESS_INQUIRY" : "EVENT_MEETUP"
+  );
+  const [selectedEvent, setSelectedEvent] = useState<ScheduledEvent>(
+    SCHEDULED_MEETUP_EVENTS[0]
+  );
+  const [attendeeCount, setAttendeeCount] = useState<number>(1);
+  const [utr, setUtr] = useState("");
 
   const [formData, setFormData] = useState({
-    inquiryType: categoryParam
-      ? resolveInquiryType(categoryParam)
-      : "FULL_WEDDING_MANAGEMENT",
-    selectedVendor: venueParam,
     fullName: "",
-    businessOrFamilyName: "",
+    familyOrBusinessName: "",
     phone: "",
     email: "",
-    city: "Delhi / NCR",
-    eventDate: "",
-    estimatedGuests: "500",
-    budgetRange: "₹5,00,000 - ₹10,00,000",
+    city: "Delhi NCR",
+    inquiryPurpose: venueParam
+      ? `Directory Inquiry: ${venueParam}`
+      : "Vendor / Business Partnership",
     message: "",
   });
 
-  useEffect(() => {
-    if (venueParam || categoryParam) {
-      setFormData((prev) => ({
-        ...prev,
-        selectedVendor: venueParam || prev.selectedVendor,
-        inquiryType: categoryParam
-          ? resolveInquiryType(categoryParam)
-          : prev.inquiryType,
-      }));
-    }
-  }, [venueParam, categoryParam]);
-
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedReceipt, setSubmittedReceipt] = useState<any>(null);
+
+  const totalEventFee = selectedEvent.fee * attendeeCount;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,7 +104,16 @@ function BusinessInquiryContent() {
 
     setTimeout(() => {
       const receipt = {
-        inquiryId: `ASH-BIZ-${Math.floor(100000 + Math.random() * 900000)}`,
+        inquiryId:
+          mode === "EVENT_MEETUP"
+            ? `AW-EVT-${Math.floor(100000 + Math.random() * 900000)}`
+            : `AW-BIZ-${Math.floor(100000 + Math.random() * 900000)}`,
+        mode,
+        eventTitle: mode === "EVENT_MEETUP" ? selectedEvent.title : undefined,
+        eventDate: mode === "EVENT_MEETUP" ? selectedEvent.date : undefined,
+        attendeeCount: mode === "EVENT_MEETUP" ? attendeeCount : undefined,
+        amountPaid: mode === "EVENT_MEETUP" ? totalEventFee : undefined,
+        utr: mode === "EVENT_MEETUP" ? utr : undefined,
         ...formData,
         timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
       };
@@ -82,321 +127,400 @@ function BusinessInquiryContent() {
           "aashirwaad_business_inquiries",
           JSON.stringify(stored)
         );
-      } catch (err) {}
+      } catch {}
 
       setSubmittedReceipt(receipt);
       setIsSubmitting(false);
-      confetti({
-        particleCount: 120,
-        spread: 70,
-        origin: { y: 0.6 },
-      });
-    }, 600);
+      confetti({ particleCount: 110, spread: 70, origin: { y: 0.6 } });
+    }, 500);
   };
 
   return (
-    <div className="min-h-screen bg-[#1A0202] py-10 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-5xl mx-auto">
+    <div className="min-h-screen bg-[#1A0202] text-white py-10 px-4 sm:px-6 lg:px-8 font-sans">
+      <div className="max-w-6xl mx-auto">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-xs font-medium text-stone-400 mb-6">
           <Link href="/" className="hover:text-[#FF8917] transition">
             Home
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-          <Link href="/venues" className="hover:text-[#FF8917] transition">
-            Wedding Venues &amp; Vendors
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-          <span className="text-stone-200 font-semibold">
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-[#FF8917] font-semibold">
             Business &amp; Event Inquiry
           </span>
         </div>
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div
-            className="hero-rise inline-flex items-center gap-2 bg-[#260606] border border-[#FF8917]/35 text-[#FF8917] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
-            style={{ animationDelay: "0.08s" }}
-          >
-            <Sparkles className="w-4 h-4 text-[#FF8917]" />
-            Direct Wedding Management &amp; Inquiry Desk
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <div className="hero-rise inline-flex items-center gap-2 bg-[#250606] border border-[#FF8917]/40 text-[#FF8917] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+            <Sparkles className="w-4 h-4" />
+            <span>Matchmaking Events &amp; Business Desk</span>
           </div>
-          <h1
-            className="hero-rise-block font-cinzel text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
-            style={{ animationDelay: "0.18s" }}
-          >
-            Wedding Management &amp; Venue Inquiry
+          <h1 className="hero-rise-block font-cinzel text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Scheduled Events &amp; Business Inquiry
           </h1>
-          <p
-            className="hero-rise-block text-stone-300 text-sm sm:text-base mt-2.5 max-w-2xl mx-auto"
-            style={{ animationDelay: "0.28s" }}
-          >
-            Submit your requirements for wedding venues, resorts, photographers, makeup artists, decorators, caterers, pandal setups, or turnkey wedding management. All inquiries come directly to our team first.
+          <p className="hero-rise-block text-stone-300 text-sm sm:text-base mt-2 max-w-2xl mx-auto">
+            Register to attend our scheduled face-to-face family matchmaking meetups (₹10,000 / person / event) or submit a business &amp; vendor partnership inquiry.
           </p>
         </div>
 
+        {/* Mode Switcher Tabs */}
+        <div className="flex justify-center gap-3 mb-8 flex-wrap">
+          <button
+            type="button"
+            onClick={() => setMode("EVENT_MEETUP")}
+            className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer border ${
+              mode === "EVENT_MEETUP"
+                ? "bg-[#FF8917] text-[#1A0202] border-[#FF8917] shadow-md"
+                : "bg-[#250606] text-stone-200 border-[#FF8917]/35 hover:border-[#FF8917]"
+            }`}
+          >
+            Scheduled Matchmaking Events (Attend &amp; Pay)
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("BUSINESS_INQUIRY")}
+            className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer border ${
+              mode === "BUSINESS_INQUIRY"
+                ? "bg-[#FF8917] text-[#1A0202] border-[#FF8917] shadow-md"
+                : "bg-[#250606] text-stone-200 border-[#FF8917]/35 hover:border-[#FF8917]"
+            }`}
+          >
+            Business &amp; Vendor Partnership Inquiry
+          </button>
+        </div>
+
         {submittedReceipt ? (
-          /* Success Receipt Card */
-          <div className="hero-card-rise bg-[#250606] border border-[#FF8917]/35 rounded-3xl p-8 sm:p-10 shadow-xl max-w-2xl mx-auto text-center">
-            <div className="w-16 h-16 bg-[#260606] text-[#FF8917] rounded-full flex items-center justify-center mx-auto mb-5 shadow-xs">
+          /* Confirmation Receipt */
+          <div className="hero-card-rise bg-[#250606] border border-[#FF8917]/45 rounded-3xl p-8 sm:p-10 shadow-xl max-w-2xl mx-auto text-center">
+            <div className="w-16 h-16 bg-[#FF8917]/20 text-[#FF8917] rounded-full flex items-center justify-center mx-auto mb-5">
               <CheckCircle2 className="w-10 h-10" />
             </div>
-
-            <span className="inline-block bg-[#260606] text-[#FF8917] font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full border border-[#FF8917]/35 mb-2">
-              Inquiry Registered Successfully
+            <span className="inline-block bg-[#1A0202] text-[#FF8917] font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full border border-[#FF8917]/40 mb-2">
+              {submittedReceipt.mode === "EVENT_MEETUP"
+                ? "Event Pass Registration Received"
+                : "Business Inquiry Registered"}
             </span>
             <h2 className="text-2xl font-bold text-white">
               Thank You, {submittedReceipt.fullName}!
             </h2>
             <p className="text-sm text-stone-300 mt-1.5 mb-6">
-              Our Wedding Management Desk has received your inquiry and will contact you at{" "}
-              <strong>{submittedReceipt.phone}</strong> shortly with availability and coordination details.
+              Our desk has recorded your submission and will confirm on{" "}
+              <strong>{submittedReceipt.phone}</strong> shortly.
             </p>
 
-            {/* Receipt Summary Box */}
-            <div className="bg-[#1A0202] border border-[#FF8917]/35/80 rounded-2xl p-5 text-left text-xs sm:text-sm space-y-2.5 mb-6">
-              <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                <span className="text-stone-400 font-medium">
-                  Inquiry Reference ID:
-                </span>
+            <div className="bg-[#1A0202] border border-[#FF8917]/30 rounded-2xl p-5 text-left text-xs sm:text-sm space-y-2.5 mb-6">
+              <div className="flex justify-between border-b border-[#FF8917]/20 pb-2">
+                <span className="text-stone-400">Reference ID:</span>
                 <span className="font-mono font-bold text-[#FF8917]">
                   {submittedReceipt.inquiryId}
                 </span>
               </div>
-              {submittedReceipt.selectedVendor && (
-                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                  <span className="text-stone-400 font-medium">
-                    Selected Venue / Vendor:
-                  </span>
-                  <span className="font-bold text-[#FF8917]">
-                    {submittedReceipt.selectedVendor}
-                  </span>
-                </div>
+              {submittedReceipt.eventTitle && (
+                <>
+                  <div className="flex justify-between border-b border-[#FF8917]/20 pb-2">
+                    <span className="text-stone-400">Selected Event:</span>
+                    <span className="font-semibold text-white text-right">
+                      {submittedReceipt.eventTitle}
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-b border-[#FF8917]/20 pb-2">
+                    <span className="text-stone-400">Event Date:</span>
+                    <span className="font-semibold text-white">
+                      {submittedReceipt.eventDate}
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-b border-[#FF8917]/20 pb-2">
+                    <span className="text-stone-400">
+                      Amount Paid ({submittedReceipt.attendeeCount} Person):
+                    </span>
+                    <span className="font-bold text-[#FF8917]">
+                      ₹{submittedReceipt.amountPaid.toLocaleString("en-IN")}
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-b border-[#FF8917]/20 pb-2">
+                    <span className="text-stone-400">UPI UTR / Ref:</span>
+                    <span className="font-mono text-white">
+                      {submittedReceipt.utr}
+                    </span>
+                  </div>
+                </>
               )}
-              <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                <span className="text-stone-400 font-medium">
-                  Inquiry Type:
-                </span>
-                <span className="font-semibold text-white">
-                  {submittedReceipt.inquiryType.replace(/_/g, " ")}
-                </span>
-              </div>
-              <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                <span className="text-stone-400 font-medium">
-                  Target City / Location:
-                </span>
-                <span className="font-semibold text-white">
-                  {submittedReceipt.city}
-                </span>
-              </div>
-              <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                <span className="text-stone-400 font-medium">
-                  Est. Guests &amp; Budget:
-                </span>
-                <span className="font-semibold text-white">
-                  {submittedReceipt.estimatedGuests} Guests (
-                  {submittedReceipt.budgetRange})
-                </span>
-              </div>
               <div className="flex justify-between">
-                <span className="text-stone-400 font-medium">
-                  Registered At:
-                </span>
-                <span className="text-stone-200">
+                <span className="text-stone-400">Submitted At:</span>
+                <span className="text-stone-300">
                   {submittedReceipt.timestamp}
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <button
-                onClick={() => setSubmittedReceipt(null)}
-                className="smooth-btn bg-[#2C0808] hover:bg-[#330A0A] text-stone-200 font-semibold px-6 py-2.5 rounded-full text-xs transition cursor-pointer"
-              >
-                Submit Another Inquiry
-              </button>
-              <Link
-                href="/venues"
-                className="smooth-btn bg-[#FF8917] hover:bg-[#E07107] text-white font-bold px-6 py-2.5 rounded-full text-xs transition shadow-md"
-              >
-                Browse Venues &amp; Vendors List
-              </Link>
-            </div>
+            <button
+              onClick={() => setSubmittedReceipt(null)}
+              className="smooth-btn bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold px-6 py-2.5 rounded-full text-xs cursor-pointer transition"
+            >
+              Submit Another Registration / Inquiry
+            </button>
           </div>
         ) : (
-          /* Business Inquiry Form */
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Left 2 Cols: The Interactive Form */}
-            <div className="lg:col-span-2">
-              <form
-                onSubmit={handleSubmit}
-                className="hero-card-rise bg-[#250606] border border-[#FF8917]/25 rounded-3xl p-6 sm:p-8 shadow-lg space-y-6"
-                style={{ animationDelay: "0.35s" }}
-              >
-                {/* Pre-selected Venue / Vendor Banner when routed from Directory */}
-                {formData.selectedVendor && (
-                  <div className="bg-[#260606] border border-[#FF8917]/35 rounded-2xl p-4 flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#FF8917] text-white flex items-center justify-center shrink-0">
-                      <Building2 className="w-4 h-4" />
-                    </div>
-                    <div className="text-xs">
-                      <div className="text-[#FF8917] font-bold uppercase tracking-wider text-[10px]">
-                        Inquiry Routed to Our Desk
-                      </div>
-                      <div className="text-sm font-extrabold text-white mt-0.5">
-                        {formData.selectedVendor}
-                        {locationParam && (
-                          <span className="font-normal text-stone-300">
-                            {" "}
-                            — {locationParam}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-stone-300 mt-0.5">
-                        Share your date and contact details below. Our team will check availability and coordinate on your behalf.
-                      </p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            {/* Left 2 Cols */}
+            <div className="lg:col-span-2 space-y-6">
+              {mode === "EVENT_MEETUP" ? (
+                <>
+                  {/* Scheduled Events Selector Cards */}
+                  <div className="space-y-3">
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-[#FF8917]">
+                      1. Select a Scheduled Matchmaking Event (Click to Register &amp; Pay)
+                    </h2>
+                    <div className="grid grid-cols-1 gap-3.5">
+                      {SCHEDULED_MEETUP_EVENTS.map((evt) => {
+                        const isSelected = selectedEvent.id === evt.id;
+                        return (
+                          <button
+                            key={evt.id}
+                            type="button"
+                            onClick={() => setSelectedEvent(evt)}
+                            className={`text-left rounded-2xl p-5 border transition cursor-pointer ${
+                              isSelected
+                                ? "bg-[#2C0808] border-[#FF8917] ring-2 ring-[#FF8917]/40 shadow-lg"
+                                : "bg-[#250606] border-[#FF8917]/25 hover:border-[#FF8917]/70"
+                            }`}
+                          >
+                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                              <div>
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF8917]/20 text-[#FF8917] border border-[#FF8917]/40">
+                                    {evt.city}
+                                  </span>
+                                  <span className="text-[11px] text-stone-400">
+                                    {evt.spotsLeft} spots left
+                                  </span>
+                                </div>
+                                <h3 className="text-base font-bold text-white mt-2">
+                                  {evt.title}
+                                </h3>
+                              </div>
+                              <div className="text-left sm:text-right shrink-0">
+                                <div className="font-cinzel text-xl font-black text-[#FF8917]">
+                                  ₹{evt.fee.toLocaleString("en-IN")}
+                                </div>
+                                <div className="text-[10px] text-stone-400">
+                                  per person / event
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-stone-300">
+                              <div className="flex items-center gap-1.5">
+                                <Calendar className="w-3.5 h-3.5 text-[#FF8917] shrink-0" />
+                                <span>{evt.date}</span>
+                              </div>
+                              <div className="flex items-center gap-1.5">
+                                <Clock className="w-3.5 h-3.5 text-[#FF8917] shrink-0" />
+                                <span>{evt.time}</span>
+                              </div>
+                              <div className="flex items-center gap-1.5 sm:col-span-2">
+                                <MapPin className="w-3.5 h-3.5 text-[#FF8917] shrink-0" />
+                                <span>{evt.venue}</span>
+                              </div>
+                              <div className="flex items-center gap-1.5 sm:col-span-2 text-stone-400">
+                                <Users className="w-3.5 h-3.5 text-[#FF8917] shrink-0" />
+                                <span>{evt.audience}</span>
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
-                )}
 
-                {/* 1. Preferred Venue / Vendor Dropdown */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#FF8917] mb-2">
-                    1. Select Wedding Venue / Vendor (Optional)
-                  </label>
-                  <select
-                    value={formData.selectedVendor}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        selectedVendor: e.target.value,
-                      })
-                    }
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-3.5 py-2.5 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917] cursor-pointer"
+                  {/* Event Registration + UPI QR Payment Form */}
+                  <form
+                    onSubmit={handleSubmit}
+                    className="bg-[#250606] border border-[#FF8917]/35 rounded-3xl p-6 sm:p-7 shadow-lg space-y-5"
                   >
-                    <option value="">
-                      -- Choose a Venue / Vendor from List (or leave general) --
-                    </option>
-                    {DIRECTORY_CATEGORIES.map((cat) => (
-                      <optgroup key={cat.id} label={cat.label}>
-                        {WEDDING_DIRECTORY_LIST.filter(
-                          (item) => item.category === cat.id
-                        ).map((item) => (
-                          <option key={item.id} value={item.name}>
-                            {item.name} ({item.location})
-                          </option>
-                        ))}
-                      </optgroup>
-                    ))}
-                  </select>
-                </div>
+                    <div className="flex items-center justify-between border-b border-[#FF8917]/20 pb-3">
+                      <h3 className="text-sm font-bold uppercase tracking-wider text-[#FF8917]">
+                        2. Attendee Details &amp; Event Fee Payment
+                      </h3>
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="text-stone-300">Attendees:</span>
+                        <select
+                          value={attendeeCount}
+                          onChange={(e) => setAttendeeCount(Number(e.target.value))}
+                          className="bg-[#2C0808] border border-[#FF8917]/40 rounded-lg px-2.5 py-1 text-white font-bold"
+                        >
+                          {[1, 2, 3, 4].map((n) => (
+                            <option key={n} value={n}>
+                              {n} {n === 1 ? "Person" : "Persons"}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
 
-                {/* 2. Inquiry Category */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#FF8917] mb-2">
-                    2. Select Inquiry Type *
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {[
-                      {
-                        id: "FULL_WEDDING_MANAGEMENT",
-                        label: "Turnkey Wedding Management",
-                        desc: "Complete A-to-Z execution & vendor coordination",
-                      },
-                      {
-                        id: "HALL_BANQUET",
-                        label: "Wedding Venue / Resort / Hall",
-                        desc: "Resorts, farmhouses & banquet inquiries",
-                      },
-                      {
-                        id: "PANDAL_BOOKING",
-                        label: "Pandal, Decor & Shamyana",
-                        desc: "Mandap design, floral decor & dome setup",
-                      },
-                      {
-                        id: "CATERING_SERVICES",
-                        label: "Wedding Catering Services",
-                        desc: "Veg, Vedic & multi-cuisine catering",
-                      },
-                      {
-                        id: "VENDOR_TIEUP",
-                        label: "Vendor Partner / B2B Alliance",
-                        desc: "Corporate & vendor collaboration",
-                      },
-                    ].map((cat) => (
-                      <label
-                        key={cat.id}
-                        className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
-                          formData.inquiryType === cat.id
-                            ? "bg-[#FF8917]/15 border-[#FF8917] text-white ring-1 ring-[#FF8917]/40"
-                            : "bg-[#2C0808] border-[#FF8917]/25 text-stone-200 hover:bg-[#2C0808]"
-                        }`}
-                      >
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <span className="block text-[11px] font-semibold text-stone-300 mb-1">
+                          Full Name *
+                        </span>
                         <input
-                          type="radio"
-                          name="inquiryType"
-                          value={cat.id}
-                          checked={formData.inquiryType === cat.id}
+                          type="text"
+                          required
+                          placeholder="Candidate / Parent Name"
+                          value={formData.fullName}
+                          onChange={(e) =>
+                            setFormData({ ...formData, fullName: e.target.value })
+                          }
+                          className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                        />
+                      </div>
+                      <div>
+                        <span className="block text-[11px] font-semibold text-stone-300 mb-1">
+                          Mobile Number (WhatsApp) *
+                        </span>
+                        <input
+                          type="tel"
+                          required
+                          maxLength={10}
+                          placeholder="10-digit mobile number"
+                          value={formData.phone}
                           onChange={(e) =>
                             setFormData({
                               ...formData,
-                              inquiryType: e.target.value,
+                              phone: e.target.value.replace(/\D/g, ""),
                             })
                           }
-                          className="mt-1 text-[#FF8917] focus:ring-[#FF8917]"
+                          className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
                         />
-                        <div>
-                          <div className="text-xs font-bold">{cat.label}</div>
-                          <div className="text-[11px] text-stone-400">
-                            {cat.desc}
-                          </div>
-                        </div>
-                      </label>
-                    ))}
-                  </div>
-                </div>
+                      </div>
+                      <div>
+                        <span className="block text-[11px] font-semibold text-stone-300 mb-1">
+                          Email Address
+                        </span>
+                        <input
+                          type="email"
+                          placeholder="e.g. family@gmail.com"
+                          value={formData.email}
+                          onChange={(e) =>
+                            setFormData({ ...formData, email: e.target.value })
+                          }
+                          className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                        />
+                      </div>
+                      <div>
+                        <span className="block text-[11px] font-semibold text-stone-300 mb-1">
+                          City
+                        </span>
+                        <input
+                          type="text"
+                          placeholder="e.g. Delhi NCR"
+                          value={formData.city}
+                          onChange={(e) =>
+                            setFormData({ ...formData, city: e.target.value })
+                          }
+                          className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                        />
+                      </div>
+                    </div>
 
-                {/* 3. Contact Details */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#FF8917] mb-2">
-                    3. Primary Contact Information *
-                  </label>
+                    {/* Yashvi Bagga Productions Bank UPI QR */}
+                    <UpiQrCard
+                      amount={totalEventFee}
+                      purpose={`${selectedEvent.title} (${attendeeCount} Person)`}
+                      utr={utr}
+                      onUtrChange={setUtr}
+                    />
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="smooth-btn w-full bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer transition disabled:opacity-50"
+                    >
+                      <Send className="w-4 h-4" />
+                      <span>
+                        {isSubmitting
+                          ? "Confirming Event Pass..."
+                          : `Confirm Event Registration (₹${totalEventFee.toLocaleString("en-IN")})`}
+                      </span>
+                    </button>
+                  </form>
+                </>
+              ) : (
+                /* Business / Vendor Partnership Inquiry Form (No Venue Dropdown!) */
+                <form
+                  onSubmit={handleSubmit}
+                  className="bg-[#250606] border border-[#FF8917]/35 rounded-3xl p-6 sm:p-8 shadow-lg space-y-5"
+                >
+                  {venueParam && (
+                    <div className="bg-[#1A0202] border border-[#FF8917]/40 rounded-2xl p-4 flex items-start gap-3">
+                      <Building2 className="w-5 h-5 text-[#FF8917] shrink-0 mt-0.5" />
+                      <div className="text-xs">
+                        <div className="text-[#FF8917] font-bold uppercase text-[10px]">
+                          Inquiry Routed to Our Desk
+                        </div>
+                        <div className="text-sm font-bold text-white mt-0.5">
+                          {venueParam}
+                          {locationParam ? ` — ${locationParam}` : ""}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#FF8917] mb-2">
+                      Inquiry Subject *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.inquiryPurpose}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          inquiryPurpose: e.target.value,
+                        })
+                      }
+                      placeholder="e.g. Vendor Partnership / Corporate Alliance / Event Inquiry"
+                      className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                    />
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <span className="block text-[11px] font-semibold text-stone-300 mb-1">
-                        Full Name
+                        Full Name *
                       </span>
                       <input
                         type="text"
                         required
-                        placeholder="e.g. Rajesh Kumar Sharma"
+                        placeholder="Your full name"
                         value={formData.fullName}
                         onChange={(e) =>
                           setFormData({ ...formData, fullName: e.target.value })
                         }
-                        className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                        className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
                       />
                     </div>
                     <div>
                       <span className="block text-[11px] font-semibold text-stone-300 mb-1">
-                        Family / Organization Name
+                        Business / Organization Name
                       </span>
                       <input
                         type="text"
-                        placeholder="e.g. Sharma Family"
-                        value={formData.businessOrFamilyName}
+                        placeholder="e.g. Royal Banquets / Studio"
+                        value={formData.familyOrBusinessName}
                         onChange={(e) =>
                           setFormData({
                             ...formData,
-                            businessOrFamilyName: e.target.value,
+                            familyOrBusinessName: e.target.value,
                           })
                         }
-                        className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                        className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
                       />
                     </div>
                     <div>
                       <span className="block text-[11px] font-semibold text-stone-300 mb-1">
-                        Mobile Number (WhatsApp Enabled)
+                        Mobile Number (WhatsApp) *
                       </span>
                       <input
                         type="tel"
@@ -410,7 +534,7 @@ function BusinessInquiryContent() {
                             phone: e.target.value.replace(/\D/g, ""),
                           })
                         }
-                        className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                        className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
                       />
                     </div>
                     <div>
@@ -419,143 +543,58 @@ function BusinessInquiryContent() {
                       </span>
                       <input
                         type="email"
-                        placeholder="e.g. rajesh@gmail.com"
+                        placeholder="e.g. business@domain.com"
                         value={formData.email}
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                        className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
                       />
                     </div>
                   </div>
-                </div>
 
-                {/* 4. Event Scope & Venue Details */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#FF8917] mb-2">
-                    4. Event Scope &amp; Logistics
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                      <span className="block text-[11px] font-semibold text-stone-300 mb-1">
-                        City / Region
-                      </span>
-                      <select
-                        value={formData.city}
-                        onChange={(e) =>
-                          setFormData({ ...formData, city: e.target.value })
-                        }
-                        className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#FF8917] cursor-pointer"
-                      >
-                        <option value="Delhi / NCR">Delhi / NCR</option>
-                        <option value="Gurgaon / Manesar">
-                          Gurgaon / Manesar
-                        </option>
-                        <option value="Noida / Greater Noida">
-                          Noida / Greater Noida
-                        </option>
-                        <option value="Patna / Bihar">Patna / Bihar</option>
-                        <option value="Lucknow / Kanpur">
-                          Lucknow / Kanpur
-                        </option>
-                        <option value="Other North India">
-                          Other North India
-                        </option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <span className="block text-[11px] font-semibold text-stone-300 mb-1">
-                        Tentative Event Date
-                      </span>
-                      <input
-                        type="date"
-                        value={formData.eventDate}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            eventDate: e.target.value,
-                          })
-                        }
-                        className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
-                      />
-                    </div>
-
-                    <div>
-                      <span className="block text-[11px] font-semibold text-stone-300 mb-1">
-                        Estimated Guests
-                      </span>
-                      <select
-                        value={formData.estimatedGuests}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            estimatedGuests: e.target.value,
-                          })
-                        }
-                        className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#FF8917] cursor-pointer"
-                      >
-                        <option value="150 - 300">150 - 300 Guests</option>
-                        <option value="300 - 500">300 - 500 Guests</option>
-                        <option value="500 - 800">500 - 800 Guests</option>
-                        <option value="800 - 1500">800 - 1500 Guests</option>
-                        <option value="1500+">1500+ Mega Gathering</option>
-                      </select>
-                    </div>
+                  <div>
+                    <span className="block text-[11px] font-semibold text-stone-300 mb-1">
+                      Message / Partnership Details
+                    </span>
+                    <textarea
+                      rows={4}
+                      placeholder="Tell us about your services, partnership request, or event requirement..."
+                      value={formData.message}
+                      onChange={(e) =>
+                        setFormData({ ...formData, message: e.target.value })
+                      }
+                      className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl p-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                    />
                   </div>
-                </div>
 
-                {/* 5. Requirements & Notes */}
-                <div>
-                  <span className="block text-[11px] font-semibold text-stone-300 mb-1">
-                    Specific Requirements or Message
-                  </span>
-                  <textarea
-                    rows={3}
-                    placeholder="Share preferred dates, room count, functions (Mehendi, Sangeet, Wedding), or any specific requirements..."
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl p-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
-                  />
-                </div>
-
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="smooth-btn w-full bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-50"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>
-                    {isSubmitting
-                      ? "Submitting Inquiry..."
-                      : "Submit Inquiry to Our Desk"}
-                  </span>
-                </button>
-
-                <p className="text-[11px] text-center text-stone-400">
-                  All client and inquiry data is strictly confidential. Our wedding desk coordinates directly with you first.
-                </p>
-              </form>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="smooth-btn w-full bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer transition"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>
+                      {isSubmitting
+                        ? "Submitting Inquiry..."
+                        : "Submit Business Inquiry"}
+                    </span>
+                  </button>
+                </form>
+              )}
             </div>
 
-            {/* Right 1 Col: Trust, Support & Direct Desk */}
+            {/* Right 1 Col: ONLY Prefer Direct Discussion (clean & focused) */}
             <div className="space-y-6">
-              {/* Direct Desk Callout */}
-              <div
-                className="hero-card-rise bg-[#250606] border border-[#FF8917]/25 rounded-3xl p-6 shadow-sm"
-                style={{ animationDelay: "0.45s" }}
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#260606] text-[#FF8917] flex items-center justify-center mb-4">
+              <div className="bg-[#250606] border border-[#FF8917]/30 rounded-3xl p-6 shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-[#FF8917]/15 text-[#FF8917] flex items-center justify-center mb-4">
                   <Phone className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold text-white">
                   Prefer Direct Discussion?
                 </h3>
                 <p className="text-xs text-stone-300 mt-1 mb-4 leading-relaxed">
-                  Call our wedding management desk to check venue dates, vendor availability, and customized wedding planning.
+                  Call our direct desk for upcoming matchmaking event schedules, group passes, or vendor partner onboarding.
                 </p>
                 <div className="space-y-2.5 text-xs text-stone-200">
                   <a
@@ -578,46 +617,6 @@ function BusinessInquiryContent() {
                   </div>
                 </div>
               </div>
-
-              {/* What We Offer */}
-              <div
-                className="hero-card-rise bg-gradient-to-br from-[#3B0808] to-[#1A0202] text-white rounded-3xl p-6 shadow-lg"
-                style={{ animationDelay: "0.55s" }}
-              >
-                <div className="inline-flex items-center gap-1.5 text-[#FF8917] text-xs font-bold uppercase tracking-wider mb-2">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  How Our Desk Helps
-                </div>
-                <h4 className="text-lg font-bold font-cinzel mb-3">
-                  Single-Point Coordination
-                </h4>
-                <ul className="space-y-2.5 text-xs text-stone-200">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF8917] shrink-0 mt-0.5" />
-                    <span>
-                      Availability checks and consolidated quotes through one desk.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF8917] shrink-0 mt-0.5" />
-                    <span>
-                      Shortlisting venues, resorts, photographers, and caterers.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF8917] shrink-0 mt-0.5" />
-                    <span>
-                      Transparent itemized planning with zero surprise add-ons.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF8917] shrink-0 mt-0.5" />
-                    <span>
-                      Dedicated coordinator throughout your wedding functions.
-                    </span>
-                  </li>
-                </ul>
-              </div>
             </div>
           </div>
         )}
@@ -631,7 +630,7 @@ export default function BusinessInquiryPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#1A0202] py-16 px-4 text-center text-sm text-stone-300">
-          Loading inquiry form...
+          Loading events &amp; inquiry desk...
         </div>
       }
     >
