@@ -86,7 +86,7 @@ import { ABOUT_SECTIONS } from '../../models/about-sections.model';
             href="/aashirwaad-matrimony/"
             class="nav-link relative group shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-brand-gold/40 bg-brand-gold/10 text-brand-gold hover:bg-brand-gold hover:text-brand-black transition-all font-medium text-xs shadow-[0_2px_12px_rgba(212,175,55,0.15)]"
           >
-            <img src="/aashirwaad-matrimony/logo.png?v=6" alt="Aashirwaad Matrimony" class="h-4 w-auto object-contain" />
+            <img src="/aashirwaad-matrimony/logo.png?v=7" alt="Aashirwaad Matrimony" class="h-4 w-auto object-contain" />
             <span>Aashirwaad Matrimony</span>
           </a>
         </nav>
@@ -176,7 +176,7 @@ import { ABOUT_SECTIONS } from '../../models/about-sections.model';
               (click)="closeMenu()"
             >
               <span class="inline-flex items-center gap-2">
-                <img src="/aashirwaad-matrimony/logo.png?v=6" alt="Aashirwaad Matrimony" class="h-6 w-auto object-contain" />
+                <img src="/aashirwaad-matrimony/logo.png?v=7" alt="Aashirwaad Matrimony" class="h-6 w-auto object-contain" />
                 <span>Aashirwaad Matrimony</span>
               </span>
               <span class="text-xs uppercase font-poppins px-2 py-0.5 rounded-full bg-brand-gold/20 text-brand-gold">Visit</span>

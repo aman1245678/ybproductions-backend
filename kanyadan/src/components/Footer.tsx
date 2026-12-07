@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="space-y-4 md:col-span-1">
             <Link href="/" className="inline-block">
               <img
-                src="/aashirwaad-matrimony/logo.png?v=6"
+                src="/aashirwaad-matrimony/logo.png?v=7"
                 alt="AASHIRWAAD Weddings"
                 className="h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.15)]"
               />

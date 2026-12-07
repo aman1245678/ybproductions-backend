@@ -67,7 +67,7 @@ import { SeoService } from '../../core/services/seo.service';
             />
             <div class="absolute inset-0 bg-gradient-to-t from-[#1A0202]/90 via-[#1A0202]/20 to-transparent"></div>
             <img
-              src="/aashirwaad-matrimony/logo.png?v=6"
+              src="/aashirwaad-matrimony/logo.png?v=7"
               alt="Aashirwaad Weddings Logo"
               class="absolute bottom-2.5 left-3 h-10 sm:h-11 w-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]"
             />
