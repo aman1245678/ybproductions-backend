@@ -30,7 +30,7 @@ import { SeoService } from './core/services/seo.service';
 
     <!-- Main App -->
     <div [class.opacity-0]="isLoading()" class="transition-opacity duration-500">
-      @if (!isAdminArea()) {
+      @if (!isAdminArea() && !isGatewayPage()) {
         <app-navbar />
       }
 
@@ -38,14 +38,14 @@ import { SeoService } from './core/services/seo.service';
         <router-outlet />
       </main>
 
-      @if (!isAdminArea()) {
+      @if (!isAdminArea() && !isGatewayPage()) {
         <app-footer />
         <app-whatsapp-button />
       }
       <app-toast-container />
 
       <!-- Back to top button -->
-      @if (scrollService.isScrolled() && !isAdminArea()) {
+      @if (scrollService.isScrolled() && !isAdminArea() && !isGatewayPage()) {
         <button
           class="fixed bottom-6 left-6 z-50 w-12 h-12 bg-brand-gold/10 border border-brand-gold/30 rounded-full flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-black transition-all duration-300 backdrop-blur-sm"
           (click)="scrollService.scrollToTop()"
@@ -72,16 +72,24 @@ export class AppComponent implements OnInit, AfterViewInit {
   isLoading = signal(true);
   /** The admin CRM renders full-screen, without the public site chrome. */
   isAdminArea = signal(false);
+  /** The 2-card Gateway landing page at '/' renders full-screen without YB Productions navbar/footer. */
+  isGatewayPage = signal(false);
+
+  private checkRouteFlags(url: string): void {
+    const clean = url.split('?')[0].split('#')[0];
+    this.isAdminArea.set(clean.startsWith('/admin'));
+    this.isGatewayPage.set(clean === '/' || clean === '');
+  }
 
   ngOnInit(): void {
     this.scrollService.init();
     this.seoService.init();
-    this.isAdminArea.set(this.router.url.startsWith('/admin'));
+    this.checkRouteFlags(this.router.url);
 
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event) => {
-      this.isAdminArea.set((event as NavigationEnd).urlAfterRedirects.startsWith('/admin'));
+      this.checkRouteFlags((event as NavigationEnd).urlAfterRedirects);
       if (isPlatformBrowser(this.platformId)) {
         window.scrollTo(0, 0);
       }

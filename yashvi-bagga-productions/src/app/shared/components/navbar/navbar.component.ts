@@ -287,7 +287,7 @@ export class NavbarComponent {
   private lastScrollY = 0;
 
   readonly primaryNavLinks = [
-    { path: '/', label: 'Home' },
+    { path: '/home', label: 'Home' },
     { path: '/about', label: 'About' },
     { path: '/services', label: 'Services' },
     { path: '/portfolio', label: 'Portfolio' },

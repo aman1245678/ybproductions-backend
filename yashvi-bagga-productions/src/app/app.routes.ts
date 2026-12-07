@@ -3,6 +3,11 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
+    loadComponent: () => import('./pages/gateway/gateway.component').then(m => m.GatewayComponent),
+    data: { animation: 'gateway' },
+  },
+  {
+    path: 'home',
     loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent),
     data: { animation: 'home' },
   },
