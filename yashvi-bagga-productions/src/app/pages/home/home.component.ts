@@ -63,7 +63,7 @@ import { HomeCtaComponent } from './sections/home-cta.component';
           >
             Creating Stories.
             <span class="block bg-gradient-to-r from-brand-gold via-[#F7E7A9] to-brand-gold bg-clip-text text-transparent italic sm:mt-1">
-              Well Influence.
+              Build Influence.
             </span>
             <span class="block text-brand-white/95 sm:mt-1">
               Producing Impact.
