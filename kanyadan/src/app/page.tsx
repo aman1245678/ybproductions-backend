@@ -182,7 +182,7 @@ export default function HomePage() {
         <div className="relative w-full h-[400px] sm:h-[480px] md:h-[550px] lg:h-[620px] xl:h-[660px] overflow-hidden shadow-sm">
           {/* Background Real Wedding Photograph */}
           <img 
-            src="/kanyadan/herosection.jpg?v=3" 
+            src="/aashirwaad-matrimony/herosection.jpg?v=3" 
             alt="Aashirwaad Weddings Royal Couple" 
             className="w-full h-full object-cover object-[center_22%] select-none"
           />

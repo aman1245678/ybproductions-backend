@@ -98,26 +98,15 @@ function RegisterContent() {
     }
   }, [searchParams]);
 
-  // Handle Send OTP
-  const handleSendOtp = () => {
+  // Handle Mobile Number Continue (Direct to Step 1 without OTP; manual verification disclaimer shown)
+  const handleContinueFromMobile = () => {
     if (!mobileNumber || mobileNumber.length < 10) {
       setOtpError("Please enter a valid 10-digit mobile number.");
       return;
     }
     setOtpError("");
-    setOtpSent(true);
-    setOtpCode("4589"); // Pre-fill sample demo OTP for smooth instant test
-  };
-
-  // Handle Verify OTP
-  const handleVerifyOtp = () => {
-    if (otpCode === "4589" || otpCode.length >= 4) {
-      setIsMobileVerified(true);
-      setOtpError("");
-      setCurrentStep(1); // Advance to Step 1
-    } else {
-      setOtpError("Invalid OTP. Try 4589 (Demo OTP).");
-    }
+    setIsMobileVerified(true);
+    setCurrentStep(1);
   };
 
   // Handle Final Submit
@@ -223,8 +212,8 @@ function RegisterContent() {
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
             <img 
-              src="/kanyadan/logo.png?v=6" 
-              alt="AASHIRWAAD Weddings" 
+              src="/aashirwaad-matrimony/logo.png?v=6" 
+              alt="AASHIRWAAD Matrimony" 
               className="h-10 sm:h-11 w-auto object-contain"
             />
             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#260606] text-[#FF8917] border border-[#FF8917]/35">
@@ -259,7 +248,7 @@ function RegisterContent() {
         <div className="hero-card-rise bg-[#250606] rounded-2xl shadow-xl border border-[#FF8917]/25 p-6 sm:p-8">
 
           {/* =====================================================================
-              STEP 0: MOBILE VERIFICATION VIA OTP
+              STEP 0: MOBILE NUMBER & VERIFICATION DISCLAIMER (DIRECT TO STEP 1)
           ====================================================================== */}
           {currentStep === 0 && (
             <div className="space-y-6">
@@ -268,100 +257,53 @@ function RegisterContent() {
                   <Smartphone className="w-7 h-7" />
                 </div>
                 <h2 className="text-2xl font-bold text-white">
-                  Verify Mobile Number
+                  Enter Mobile Number
                 </h2>
                 <p className="text-xs sm:text-sm text-stone-400 mt-1">
-                  We send an instant verification code to ensure verified, genuine matrimony profiles only.
+                  Enter your active mobile number to begin creating your verified matrimonial profile.
                 </p>
               </div>
 
-              {!otpSent ? (
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1.5">
-                      Mobile Number
-                    </label>
-                    <div className="flex rounded-xl border border-[#FF8917]/35 overflow-hidden focus-within:ring-2 focus-within:ring-[#FF8917]">
-                      <span className="bg-[#2C0808] px-3.5 py-3 text-sm font-semibold text-stone-200 border-r border-[#FF8917]/35 flex items-center">
-                        +91 (India)
-                      </span>
-                      <input 
-                        type="tel"
-                        maxLength={10}
-                        placeholder="Enter 10-digit mobile number"
-                        value={mobileNumber}
-                        onChange={(e) => setMobileNumber(e.target.value.replace(/\D/g, ""))}
-                        className="w-full px-4 py-3 text-base text-white focus:outline-none"
-                      />
-                    </div>
-                    {otpError && (
-                      <p className="text-xs text-[#FF8917] mt-1.5 font-medium">{otpError}</p>
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleSendOtp}
-                    className="w-full bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <span>Send Verification Code</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-
-                  <div className="text-center">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileNumber("9876543210");
-                        setOtpSent(true);
-                        setOtpCode("4589");
-                      }}
-                      className="text-xs text-[#FF8917] hover:underline font-medium"
-                    >
-                      Quick Demo: Fill with +91 98765 43210
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  <div className="bg-[#260606] border border-[#FF8917]/35 rounded-xl p-3 text-xs text-[#FF8917] flex items-center justify-between">
-                    <span>Code sent to <strong>+91 {mobileNumber}</strong></span>
-                    <button 
-                      type="button" 
-                      onClick={() => setOtpSent(false)} 
-                      className="text-[#FF8917] underline font-semibold text-[11px]"
-                    >
-                      Change
-                    </button>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1.5">
-                      Enter 4-Digit OTP
-                    </label>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1.5">
+                    Mobile Number *
+                  </label>
+                  <div className="flex rounded-xl border border-[#FF8917]/35 overflow-hidden focus-within:ring-2 focus-within:ring-[#FF8917]">
+                    <span className="bg-[#2C0808] px-3.5 py-3 text-sm font-semibold text-stone-200 border-r border-[#FF8917]/35 flex items-center">
+                      +91 (India)
+                    </span>
                     <input 
-                      type="text"
-                      maxLength={6}
-                      placeholder="Enter OTP (Demo: 4589)"
-                      value={otpCode}
-                      onChange={(e) => setOtpCode(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl border border-[#FF8917]/35 text-center tracking-widest text-xl font-bold text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                      type="tel"
+                      maxLength={10}
+                      placeholder="Enter 10-digit mobile number"
+                      value={mobileNumber}
+                      onChange={(e) => setMobileNumber(e.target.value.replace(/\D/g, ""))}
+                      className="w-full px-4 py-3 text-base text-white bg-transparent focus:outline-none"
                     />
-                    {otpError && (
-                      <p className="text-xs text-[#FF8917] mt-1.5 font-medium text-center">{otpError}</p>
-                    )}
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={handleVerifyOtp}
-                    className="w-full bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>Verify &amp; Continue</span>
-                  </button>
+                  {otpError && (
+                    <p className="text-xs text-[#FF8917] mt-1.5 font-medium">{otpError}</p>
+                  )}
                 </div>
-              )}
+
+                {/* Clear Profile Verification Disclaimer */}
+                <div className="bg-[#1A0202] border border-[#FF8917]/40 rounded-xl p-3.5 text-xs text-stone-200 flex items-start gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-[#FF8917] shrink-0 mt-0.5" />
+                  <p className="leading-relaxed text-[11px] sm:text-xs">
+                    <strong className="text-[#FF8917]">Verification Disclaimer:</strong> Your mobile number and submitted details will be personally verified by our Aashirwaad Matrimony screening desk. <strong>Your profile will be made public and visible to matches only after verification is completed.</strong>
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleContinueFromMobile}
+                  className="w-full bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Continue to Next Step</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
 
               <div className="border-t border-[#FF8917]/20 pt-4 flex items-center justify-center gap-3 text-[11px] text-stone-400">
                 <span className="flex items-center gap-1">

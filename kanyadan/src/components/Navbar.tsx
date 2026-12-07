@@ -103,7 +103,7 @@ export default function Navbar() {
           {/* Brand Logo (Transparent Silver-White Directly on Dark #1A0202 Header) */}
           <Link href="/" className="flex items-center shrink-0 group">
             <img
-              src="/kanyadan/logo.png?v=6"
+              src="/aashirwaad-matrimony/logo.png?v=6"
               alt="AASHIRWAAD Weddings"
               className="h-11 sm:h-12 md:h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.18)] transition duration-200 group-hover:scale-[1.03]"
             />

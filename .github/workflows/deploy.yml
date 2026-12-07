@@ -29,16 +29,19 @@ jobs:
       - name: Build website (Angular)
         run: npm run build
 
-      - name: Install dependencies (Kanyadan)
+      - name: Install dependencies (Aashirwaad Matrimony)
         working-directory: ./kanyadan
         run: npm install --legacy-peer-deps
 
-      - name: Build Kanyadan (Next.js Static Export)
+      - name: Build Aashirwaad Matrimony (Next.js Static Export)
         working-directory: ./kanyadan
         run: npm run build
 
-      - name: Copy Kanyadan build into Angular dist
-        run: cp -r ./kanyadan/out ./yashvi-bagga-productions/dist/yashvi-bagga-productions/browser/kanyadan
+      - name: Copy Aashirwaad Matrimony build into Angular dist & redirect legacy /kanyadan/
+        run: |
+          cp -r ./kanyadan/out ./yashvi-bagga-productions/dist/yashvi-bagga-productions/browser/aashirwaad-matrimony
+          mkdir -p ./yashvi-bagga-productions/dist/yashvi-bagga-productions/browser/kanyadan
+          printf '<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/aashirwaad-matrimony/"><link rel="canonical" href="/aashirwaad-matrimony/"></head><body>Redirecting to <a href="/aashirwaad-matrimony/">Aashirwaad Matrimony</a>...</body></html>' > ./yashvi-bagga-productions/dist/yashvi-bagga-productions/browser/kanyadan/index.html
 
       - name: Deploy to public_html via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
