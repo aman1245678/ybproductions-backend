@@ -141,7 +141,7 @@ export default function Footer() {
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#FF8917] shrink-0" />
-                <span>support@aashirwaadweddings.com</span>
+                <span>aashirwadmatrimonial76@gmail.com</span>
               </p>
               <p className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#FF8917] shrink-0 mt-0.5" />

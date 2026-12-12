@@ -605,11 +605,11 @@ function BusinessInquiryContent() {
                     +91 98765 43210
                   </a>
                   <a
-                    href="mailto:business@aashirwaadweddings.com"
+                    href="mailto:aashirwadmatrimonial76@gmail.com"
                     className="flex items-center gap-2 text-stone-300 hover:underline"
                   >
                     <Mail className="w-3.5 h-3.5 text-[#FF8917]" />
-                    business@aashirwaadweddings.com
+                    aashirwadmatrimonial76@gmail.com
                   </a>
                   <div className="flex items-center gap-2 text-stone-400 text-[11px]">
                     <MapPin className="w-3.5 h-3.5 text-[#FF8917]" />

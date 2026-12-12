@@ -56,11 +56,11 @@ export default function Navbar() {
             </a>
             <span className="text-[#FF8917]/50 hidden sm:inline">|</span>
             <a
-              href="mailto:support@aashirwaadweddings.com"
+              href="mailto:aashirwadmatrimonial76@gmail.com"
               className="hidden sm:inline-flex items-center gap-1 text-stone-200 hover:text-[#FF8917] font-medium transition"
             >
               <Mail className="w-3 h-3 text-[#FF8917]" />
-              <span>support@aashirwaadweddings.com</span>
+              <span>aashirwadmatrimonial76@gmail.com</span>
             </a>
             <span className="text-[#FF8917]/50 hidden lg:inline">|</span>
             <span className="hidden lg:inline-flex items-center gap-1 text-[#FF8917] font-semibold">

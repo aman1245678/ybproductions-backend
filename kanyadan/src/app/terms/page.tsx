@@ -79,7 +79,7 @@ export default function TermsPage() {
           <div className="pt-4 border-t border-[#FF8917]/25 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-xs text-stone-400">
               <ShieldCheck className="w-4 h-4 text-[#FF8917]" />
-              <span>Questions? Email support@aashirwaadweddings.com</span>
+              <span>Questions? Email aashirwadmatrimonial76@gmail.com</span>
             </div>
             <Link
               href="/"
