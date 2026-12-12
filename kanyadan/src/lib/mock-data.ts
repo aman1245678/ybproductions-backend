@@ -31,7 +31,7 @@ export const INITIAL_VENDORS: VendorItem[] = [
     city: "Lucknow / Kanpur",
     address: "Gomti Nagar Extension, Lucknow",
     category: "PANDAL",
-    description: "Traditional bamboo and marigold floral dome pandal crafted specifically for graceful, dignified, Vedic dowry-free wedding ceremonies.",
+    description: "Traditional bamboo and marigold floral dome pandal crafted specifically for graceful, dignified Vedic wedding ceremonies.",
     capacity: 450,
     basePrice: 65000,
     markupPercentage: 15,
@@ -146,7 +146,7 @@ export const PRE_BUILT_PACKAGES: PreBuiltPackage[] = [
   {
     id: "pkg-silver",
     name: "Aashirwaad Saral Vivah Package",
-    subtitle: "Dignified, beautiful and dowry-free celebration with zero wastage",
+    subtitle: "Dignified, beautiful and graceful celebration with zero wastage",
     badge: "Budget Friendly & Dignified",
     hallName: "Shubham Utsav Bhawan (AC Dining + Hall)",
     pandalType: "Mangalam Eco-Friendly Vedic Floral Pandal",

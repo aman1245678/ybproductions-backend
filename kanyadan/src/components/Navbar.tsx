@@ -66,7 +66,7 @@ export default function Navbar() {
             <span className="hidden lg:inline-flex items-center gap-1 text-[#FF8917] font-semibold">
               <MapPin className="w-3 h-3 text-[#FF8917]" />
               <span>
-                India&apos;s First Matrimonial Platform with a Dowry-Free Zone
+                India&apos;s Trusted Verified Matrimonial Platform
               </span>
             </span>
           </div>
@@ -138,14 +138,8 @@ export default function Navbar() {
                     Select Zone:
                   </span>
                   <Link
-                    href="/matches?zone=dowry-free"
-                    className="px-3 py-1 rounded-full bg-[#FF8917]/15 border border-[#FF8917]/50 text-[#FF8917] hover:bg-[#FF8917] hover:text-[#1A0202] text-[11px] font-bold transition"
-                  >
-                    Dowry-Free Zone
-                  </Link>
-                  <Link
                     href="/matches?zone=regular"
-                    className="px-3 py-1 rounded-full bg-[#2C0808] border border-[#FF8917]/30 text-stone-200 hover:border-[#FF8917] hover:text-[#FF8917] text-[11px] font-semibold transition"
+                    className="px-3 py-1 rounded-full bg-[#FF8917]/15 border border-[#FF8917]/50 text-[#FF8917] hover:bg-[#FF8917] hover:text-[#1A0202] text-[11px] font-bold transition"
                   >
                     Regular Zone
                   </Link>
@@ -439,16 +433,9 @@ export default function Navbar() {
             {mobileFindMatchesOpen && (
               <div className="p-1 space-y-0.5 bg-[#1A0202] text-xs">
                 <Link
-                  href="/matches?zone=dowry-free"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-[#FF8917] font-bold"
-                >
-                  Dowry-Free Zone
-                </Link>
-                <Link
                   href="/matches?zone=regular"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
+                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-[#FF8917] font-bold"
                 >
                   Regular Zone
                 </Link>

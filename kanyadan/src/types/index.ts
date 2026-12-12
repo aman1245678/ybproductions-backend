@@ -43,8 +43,8 @@ export interface MatrimonialFormData {
   quality3?: string;
   topicsToDiscuss?: string;
 
-  // SECTION 4 — OUR NO-DOWRY COMMITMENT
-  pledgeNoDowryDemand: boolean;
+  // SECTION 4 — DIGNITY & EQUALITY COMMITMENT
+  pledgeDignity: boolean;
   pledgeNoIntermediary: boolean;
   pledgeEqualityRespect: boolean;
   pledgeVoluntaryGifts: boolean;

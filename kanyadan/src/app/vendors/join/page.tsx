@@ -127,7 +127,7 @@ export default function JoinVendorPage() {
             <div className="bg-gradient-to-r from-[#3B0808] via-emerald-700 to-teal-800 p-6 text-white">
               <h2 className="text-xl font-bold font-cinzel">Vendor Registration Details</h2>
               <p className="text-xs text-[#F7EFE5] mt-1">
-                Zero listing fees. We connect you directly with dowry-free wedding families.
+                Zero listing fees. We connect you directly with verified wedding families.
               </p>
             </div>
 

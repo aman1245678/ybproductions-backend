@@ -186,9 +186,7 @@ function MatchesContent() {
   ]);
 
   const zoneHeading =
-    zone === "dowry-free"
-      ? "Dowry-Free Zone Matches"
-      : zone === "regular"
+    zone === "regular"
       ? "Regular Zone Matches"
       : zone === "vip"
       ? "Premium / VIP Zone Matches"
@@ -197,7 +195,6 @@ function MatchesContent() {
       : "Find Your Verified Life Partner";
 
   const zoneBadgeLabel = (z: MatchZone) => {
-    if (z === "dowry-free") return "Dowry-Free Zone";
     if (z === "vip") return "Premium / VIP Zone";
     if (z === "community-wedding") return "Community Wedding Zone";
     return "Regular Zone";
@@ -211,7 +208,7 @@ function MatchesContent() {
           <div>
             <div className="inline-flex items-center gap-2 bg-[#250606] border border-[#FF8917]/40 text-[#FF8917] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2.5">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>India&apos;s First Matrimonial Platform with a Dowry-Free Zone</span>
+              <span>India&apos;s Trusted Verified Matrimonial Platform</span>
             </div>
             <h1 className="font-cinzel text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               {zoneHeading}
@@ -234,7 +231,6 @@ function MatchesContent() {
         <div className="flex flex-wrap items-center gap-2 mb-6">
           {[
             { id: "all", label: "All Zones" },
-            { id: "dowry-free", label: "Dowry-Free Zone" },
             { id: "regular", label: "Regular Zone" },
             { id: "vip", label: "Premium / VIP Zone" },
             { id: "community-wedding", label: "Community Wedding Zone" },
@@ -769,7 +765,7 @@ function MatchesContent() {
           ))}
         </div>
 
-        {/* Bottom Spotlight Note for Zero-Dowry Weekly Feature */}
+        {/* Bottom Spotlight Note for Weekly Featured Verified Profiles */}
         <div className="mt-10 bg-[#250606] border border-[#FF8917]/40 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-2xl bg-[#FF8917]/15 border border-[#FF8917]/40 text-[#FF8917] flex items-center justify-center shrink-0">
@@ -777,15 +773,15 @@ function MatchesContent() {
             </div>
             <div>
               <h3 className="text-lg font-bold text-white">
-                Weekly Featured Spotlight for Zero-Dowry Profiles
+                Weekly Featured Spotlight for Verified Profiles
               </h3>
               <p className="text-xs sm:text-sm text-stone-300 mt-1 max-w-2xl">
-                Members who opt into our optional Zero-Dowry &amp; Dignity Pledge during registration are featured at the top of search results every week for maximum visibility.
+                Members who opt into our optional Dignity &amp; Equality Pledge during registration are featured at the top of search results every week for maximum visibility.
               </p>
             </div>
           </div>
           <Link
-            href="/register?zone=dowry-free"
+            href="/register"
             className="smooth-btn shrink-0 bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold px-6 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition"
           >
             <span>Register Your Profile</span>

@@ -41,10 +41,10 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-base font-bold text-[#FF8917] mb-1.5">
-                2. Dowry-Free Zone &amp; Optional Pledge
+                2. Dignity, Equality &amp; Mutual Respect
               </h2>
               <p>
-                Aashirwaad Weddings is India&apos;s first matrimonial platform featuring a dedicated Dowry-Free Zone. Taking the Zero-Dowry &amp; Dignity Pledge during registration is optional; however, members who opt into the Dowry-Free Zone commit to zero dowry demands in compliance with the Dowry Prohibition Act, 1961. Any reported violation within the Dowry-Free Zone results in permanent removal.
+                Aashirwaad Matrimony champions respectful, transparent, and verified matrimonial alliances across India. Every member is expected to uphold mutual dignity, honesty, and genuine family values. Any reported misconduct or misrepresentation results in permanent removal.
               </p>
             </section>
 

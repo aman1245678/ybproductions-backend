@@ -131,7 +131,7 @@ export default function HomePage() {
     {
       names: "Ananya & Rohan Verma",
       city: "Patna & New Delhi",
-      story: "We connected on Aashirwaad Weddings with total mutual respect and complete zero dowry. Both our families bonded over values and transparency. Truly the most dignified matrimonial experience.",
+      story: "We connected on Aashirwaad Matrimony with total mutual respect and transparency. Both our families bonded over shared values and honesty. Truly the most dignified matrimonial experience.",
       image: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
       tag: "Verified Match"
     },
@@ -140,7 +140,7 @@ export default function HomePage() {
       city: "Lucknow, Uttar Pradesh",
       story: "The profile screening and mobile verification ensured we met genuine families. From matchmaking to booking our wedding pandal and catering, everything was seamless.",
       image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
-      tag: "Zero Dowry Wedding"
+      tag: "Verified Royal Match"
     },
     {
       names: "Kavita & Alok Jha",
@@ -154,7 +154,7 @@ export default function HomePage() {
   const faqs = [
     {
       q: "How does verification work on Aashirwaad Weddings?",
-      a: "Every candidate undergoes strict Government ID verification, phone OTP authentication, and confirms a Zero Dowry commitment. Our dedicated verification team screens each profile before it becomes visible."
+      a: "Every candidate undergoes strict Government ID verification, phone verification, and manual screening by our team before their profile becomes visible to matches."
     },
     {
       q: "How do Mandap, Banquet Hall, and Catering Packages work?",
@@ -212,7 +212,7 @@ export default function HomePage() {
                 className="hero-rise-block mt-2 sm:mt-2.5 text-xs sm:text-sm text-stone-200/90 font-light leading-relaxed max-w-lg mx-auto drop-shadow-sm"
                 style={{ animationDelay: '0.62s' }}
               >
-                Connect with thousands of verified brides and grooms with zero dowry pledge, strict screening, and complete privacy protection.
+                Connect with thousands of verified brides and grooms with strict screening, mutual dignity, and complete privacy protection.
               </p>
 
             </div>
@@ -381,7 +381,7 @@ export default function HomePage() {
             </div>
             <h3 className="text-lg font-bold text-white mb-2">Connect with Dignity</h3>
             <p className="text-stone-300 text-sm leading-relaxed">
-              Connect family-to-family with mutual consent. Celebrate your wedding with pure respect, zero dowry, and transparent vendor coordination.
+              Connect family-to-family with mutual consent. Celebrate your wedding with pure respect, dignity, and transparent vendor coordination.
             </p>
           </div>
 
@@ -428,7 +428,7 @@ export default function HomePage() {
               <div className="w-12 h-12 mx-auto rounded-full bg-rose-100 text-[#FF8917] flex items-center justify-center mb-4">
                 <Heart className="w-6 h-6" />
               </div>
-              <h4 className="text-base font-bold text-white mb-1">Zero Dowry Pledge</h4>
+              <h4 className="text-base font-bold text-white mb-1">Mutual Dignity &amp; Respect</h4>
               <p className="text-xs text-stone-300 leading-relaxed">
                 Families who pledge equality, transparent arrangements, and mutual respect.
               </p>

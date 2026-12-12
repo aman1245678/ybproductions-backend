@@ -19,7 +19,7 @@ export default function Footer() {
               “Where Dignity &amp; Genuine Unions Begin”
             </p>
             <p className="text-xs text-stone-400 leading-relaxed">
-              Connecting verified prospective partners, premier wedding venues, and curated vendors with utmost dignity, complete transparency, and zero dowry.
+              Connecting verified prospective partners, premier wedding venues, and curated vendors with utmost dignity and complete transparency.
             </p>
             <div className="inline-flex items-center gap-2 bg-[#1A0303] border border-[#FF8917]/35 px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-200">
               <ShieldCheck className="w-4 h-4 text-[#FF8917] shrink-0" />
@@ -60,10 +60,10 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/register?zone=dowry-free"
+                  href="/matches"
                   className="hover:text-[#FF8917] transition"
                 >
-                  Zero-Dowry Dignity Pledge
+                  Verified Matchmaking Zones
                 </Link>
               </li>
               <li>
@@ -181,7 +181,7 @@ export default function Footer() {
             </Link>
             <span>•</span>
             <Link href="/terms" className="hover:text-[#FF8917] transition">
-              Zero Dowry Guidelines
+              Community Guidelines
             </Link>
           </div>
         </div>

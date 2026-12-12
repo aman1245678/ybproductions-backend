@@ -75,7 +75,7 @@ function RegisterContent() {
   const [incomeMax, setIncomeMax] = useState("₹20 Lakh");
   const [weddingBudgetMin, setWeddingBudgetMin] = useState("₹10 Lakhs");
   const [weddingBudgetMax, setWeddingBudgetMax] = useState("₹25 Lakhs");
-  const [zeroDowryConsent, setZeroDowryConsent] = useState(false);
+  const [dignityConsent, setDignityConsent] = useState(false);
 
   // Auto-fill from URL params if coming from HomePage search bar
   useEffect(() => {
@@ -87,8 +87,8 @@ function RegisterContent() {
     if (qLookingFor) {
       setGender(qLookingFor === "Bride" || qLookingFor === "Woman" ? "Female" : "Male");
     }
-    if (qZone === "dowry-free") {
-      setZeroDowryConsent(true);
+    if (qZone === "regular" || qZone === "vip") {
+      setDignityConsent(true);
     }
     if (qReligion && qReligion !== "All Religions") {
       setReligion(qReligion);
@@ -840,7 +840,7 @@ function RegisterContent() {
           )}
 
           {/* =====================================================================
-              STEP 6: CAREER, INCOME & ZERO-DOWRY PLEDGE (SHAADI.COM STEP 6)
+              STEP 6: CAREER, INCOME & DIGNITY PLEDGE (OPTIONAL)
           ====================================================================== */}
           {currentStep === 6 && (
             <form onSubmit={handleFinalSubmit} className="space-y-5">
@@ -998,21 +998,21 @@ function RegisterContent() {
                 </div>
               </div>
 
-              {/* OPTIONAL Zero-Dowry & Dignity Pledge Checkbox */}
+              {/* OPTIONAL Dignity & Equality Pledge Checkbox */}
               <div className="bg-[#FF8917]/15 border border-[#FF8917]/40 rounded-xl p-3.5 space-y-2">
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
-                    checked={zeroDowryConsent}
-                    onChange={(e) => setZeroDowryConsent(e.target.checked)}
+                    checked={dignityConsent}
+                    onChange={(e) => setDignityConsent(e.target.checked)}
                     className="mt-1 h-4 w-4 accent-[#FF8917] rounded border-[#FF8917]/40 focus:ring-[#FF8917]"
                   />
                   <span className="text-xs text-stone-200 leading-relaxed">
-                    <strong>Zero-Dowry &amp; Dignity Pledge (Optional):</strong> I commit to honoring mutual dignity, equality, and zero dowry demands.
+                    <strong>Dignity &amp; Equality Pledge (Optional):</strong> I commit to honoring mutual dignity, equality, and transparent family values.
                   </span>
                 </label>
                 <p className="text-[11px] text-[#FF8917] pl-6 leading-snug">
-                  ✨ Spotlight Benefit: Profiles opting for the Zero-Dowry Pledge are featured at the top of our platform every week!
+                  ✨ Spotlight Benefit: Profiles opting for the Dignity Pledge are featured at the top of our platform every week!
                 </p>
               </div>
 
@@ -1094,10 +1094,10 @@ function RegisterContent() {
                   <span className="font-semibold text-stone-100">{weddingBudgetMin} – {weddingBudgetMax}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-400 font-medium">Zero-Dowry Status</span>
-                  {zeroDowryConsent ? (
+                  <span className="text-stone-400 font-medium">Dignity Pledge Status</span>
+                  {dignityConsent ? (
                     <span className="font-bold text-[#FF8917] flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5" /> Pledged &amp; Verified (Weekly Featured Eligible)
+                      <Check className="w-3.5 h-3.5" /> Verified (Weekly Featured Eligible)
                     </span>
                   ) : (
                     <span className="text-stone-500">—</span>
@@ -1151,7 +1151,7 @@ function RegisterContent() {
               <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center mb-1">
                 <Heart className="w-4 h-4" />
               </div>
-              <span className="text-[11px] font-bold text-stone-100">Zero Dowry</span>
+              <span className="text-[11px] font-bold text-stone-100">Mutual Dignity</span>
               <span className="text-[10px] text-stone-400">Mutual equality pledge</span>
             </div>
 

@@ -1,4 +1,4 @@
-export type MatchZone = "dowry-free" | "regular" | "vip" | "community-wedding";
+export type MatchZone = "regular" | "vip" | "community-wedding";
 
 export interface MatchProfile {
   id: string;
@@ -22,7 +22,7 @@ export interface MatchProfile {
   hasPhoto?: boolean;
   nri: boolean;
   zone: MatchZone;
-  zeroDowryPledged: boolean;
+  dignityPledged: boolean;
   weeklyFeatured?: boolean;
   weddingBudgetMinLakhs: number;
   weddingBudgetMaxLakhs: number;
@@ -136,8 +136,8 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     education: "B.Tech, IIT Delhi",
     college: "IIT",
     nri: false,
-    zone: "dowry-free",
-    zeroDowryPledged: true,
+    zone: "regular",
+    dignityPledged: true,
     weeklyFeatured: true,
     weddingBudgetMinLakhs: 10,
     weddingBudgetMaxLakhs: 20,
@@ -162,8 +162,8 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     education: "CA, SRCC Delhi University",
     college: "SRCC",
     nri: false,
-    zone: "dowry-free",
-    zeroDowryPledged: true,
+    zone: "regular",
+    dignityPledged: true,
     weeklyFeatured: true,
     weddingBudgetMinLakhs: 15,
     weddingBudgetMaxLakhs: 30,
@@ -189,7 +189,7 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     college: "AIIMS",
     nri: false,
     zone: "vip",
-    zeroDowryPledged: true,
+    dignityPledged: true,
     weeklyFeatured: true,
     weddingBudgetMinLakhs: 40,
     weddingBudgetMaxLakhs: 80,
@@ -215,7 +215,7 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     college: "IIM",
     nri: false,
     zone: "vip",
-    zeroDowryPledged: false,
+    dignityPledged: false,
     weddingBudgetMinLakhs: 50,
     weddingBudgetMaxLakhs: 100,
     fullName: "Siddharth Jain",
@@ -240,7 +240,7 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     college: "Delhi University",
     nri: false,
     zone: "regular",
-    zeroDowryPledged: true,
+    dignityPledged: true,
     weddingBudgetMinLakhs: 8,
     weddingBudgetMaxLakhs: 15,
     fullName: "Priya Srivastava",
@@ -265,7 +265,7 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     college: "NIT",
     nri: false,
     zone: "regular",
-    zeroDowryPledged: true,
+    dignityPledged: true,
     weddingBudgetMinLakhs: 12,
     weddingBudgetMaxLakhs: 25,
     fullName: "Vikramaditya Singh",
@@ -290,7 +290,7 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     college: "ISB Hyderabad",
     nri: true,
     zone: "vip",
-    zeroDowryPledged: true,
+    dignityPledged: true,
     weeklyFeatured: true,
     weddingBudgetMinLakhs: 35,
     weddingBudgetMaxLakhs: 75,
@@ -315,8 +315,8 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     education: "LL.M, Delhi University",
     college: "Delhi University",
     nri: false,
-    zone: "dowry-free",
-    zeroDowryPledged: true,
+    zone: "regular",
+    dignityPledged: true,
     weddingBudgetMinLakhs: 10,
     weddingBudgetMaxLakhs: 20,
     fullName: "Nandini Arora",
@@ -341,7 +341,7 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     college: "Delhi University",
     nri: false,
     zone: "regular",
-    zeroDowryPledged: true,
+    dignityPledged: true,
     weddingBudgetMinLakhs: 6,
     weddingBudgetMaxLakhs: 15,
     fullName: "Zoya Siddiqui",
@@ -366,7 +366,7 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     college: "BITS Pilani",
     nri: true,
     zone: "vip",
-    zeroDowryPledged: true,
+    dignityPledged: true,
     weddingBudgetMinLakhs: 30,
     weddingBudgetMaxLakhs: 60,
     fullName: "Aarohi Deshmukh",
@@ -390,8 +390,8 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     education: "B.Tech, NIT Patna",
     college: "NIT",
     nri: false,
-    zone: "dowry-free",
-    zeroDowryPledged: true,
+    zone: "regular",
+    dignityPledged: true,
     weddingBudgetMinLakhs: 8,
     weddingBudgetMaxLakhs: 18,
     fullName: "Aditya Raj",
@@ -416,7 +416,7 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     college: "IIT",
     nri: false,
     zone: "regular",
-    zeroDowryPledged: false,
+    dignityPledged: false,
     weddingBudgetMinLakhs: 15,
     weddingBudgetMaxLakhs: 35,
     fullName: "Harpreet Singh Gill",
@@ -446,7 +446,7 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     hasPhoto: true,
     nri: false,
     zone: "community-wedding",
-    zeroDowryPledged: true,
+    dignityPledged: true,
     weeklyFeatured: true,
     weddingBudgetMinLakhs: 1,
     weddingBudgetMaxLakhs: 3,
@@ -477,7 +477,7 @@ export const SAMPLE_MATCH_PROFILES: MatchProfile[] = [
     hasPhoto: true,
     nri: false,
     zone: "community-wedding",
-    zeroDowryPledged: true,
+    dignityPledged: true,
     weddingBudgetMinLakhs: 1,
     weddingBudgetMaxLakhs: 4,
     fullName: "Nikhil Verma",
