@@ -88,7 +88,7 @@ import { SeoService } from '../../core/services/seo.service';
             Matrimonial Services
           </h2>
           <div class="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#FF8917] to-[#E07107] px-4 py-2 font-poppins text-[11px] font-extrabold text-[#1A0202] shadow-[0_4px_18px_rgba(255,137,23,0.4)] transition-all duration-300 group-hover:from-[#FFA23E] group-hover:to-[#FF8917]">
-            <span>Enter Matrimony</span>
+            <span>Begin Your Journey</span>
             <svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
@@ -125,7 +125,7 @@ import { SeoService } from '../../core/services/seo.service';
             IT Services
           </h2>
           <div class="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand-gold px-4 py-2 font-poppins text-[11px] font-extrabold text-brand-black shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all duration-300 group-hover:bg-white">
-            <span>Explore IT</span>
+            <span>Explore Services</span>
             <svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>

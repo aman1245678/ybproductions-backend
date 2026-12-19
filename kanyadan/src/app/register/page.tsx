@@ -291,7 +291,7 @@ function RegisterContent() {
                 <div className="bg-[#1A0202] border border-[#FF8917]/40 rounded-xl p-3.5 text-xs text-stone-200 flex items-start gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-[#FF8917] shrink-0 mt-0.5" />
                   <p className="leading-relaxed text-[11px] sm:text-xs">
-                    <strong className="text-[#FF8917]">Verification Disclaimer:</strong> Your mobile number and submitted details will be personally verified by our Aashirwaad Matrimony screening desk. <strong>Your profile will be made public and visible to matches only after verification is completed.</strong>
+                    <strong className="text-[#FF8917]">Verification Disclaimer:</strong> Your mobile number and submitted details will be verified by our Aashirwaad Matrimony screening desk. <strong>Your profile will be made public and visible to matches only after verification is completed.</strong>
                   </p>
                 </div>
 

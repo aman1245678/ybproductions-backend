@@ -137,7 +137,7 @@ export default function Footer() {
             <div className="space-y-2.5 text-xs text-stone-400">
               <p className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#FF8917] shrink-0" />
-                <span>+91 98765 43210 / 011-45678900</span>
+                <a href="tel:+918368595223" className="hover:text-[#FF8917] transition">+91 83685 95223</a>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#FF8917] shrink-0" />

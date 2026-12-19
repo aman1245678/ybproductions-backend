@@ -48,11 +48,11 @@ export default function Navbar() {
           {/* Left: Phone | Email | Official Tagline */}
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
             <a
-              href="tel:+919876543210"
+              href="tel:+918368595223"
               className="inline-flex items-center gap-1 text-stone-200 hover:text-[#FF8917] font-medium transition"
             >
               <Phone className="w-3 h-3 text-[#FF8917]" />
-              <span>+91 98765 43210</span>
+              <span>+91 83685 95223</span>
             </a>
             <span className="text-[#FF8917]/50 hidden sm:inline">|</span>
             <a

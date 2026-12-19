@@ -598,11 +598,11 @@ function BusinessInquiryContent() {
                 </p>
                 <div className="space-y-2.5 text-xs text-stone-200">
                   <a
-                    href="tel:+919876543210"
+                    href="tel:+918368595223"
                     className="flex items-center gap-2 font-bold text-[#FF8917] hover:underline"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#FF8917]" />
-                    +91 98765 43210
+                    +91 83685 95223
                   </a>
                   <a
                     href="mailto:aashirwadmatrimonial76@gmail.com"
