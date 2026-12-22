@@ -265,7 +265,7 @@ function MatchesContent() {
       ? "Premium / VIP Zone Matches"
       : zone === "community-wedding"
       ? "Community Wedding Zone (Samuhik Vivah)"
-      : "Find Your Verified Life Partner";
+      : "Find Your Life Partner";
 
   const zoneBadgeLabel = (z: MatchZone) => {
     if (z === "vip") return "Premium / VIP Zone";
@@ -281,13 +281,13 @@ function MatchesContent() {
           <div>
             <div className="inline-flex items-center gap-2 bg-[#250606] border border-[#FF8917]/40 text-[#FF8917] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2.5">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>India&apos;s Trusted Verified Matrimonial Platform</span>
+              <span>Trusted Matchmaking &amp; Family Introductions</span>
             </div>
             <h1 className="font-cinzel text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               {zoneHeading}
             </h1>
             <p className="text-stone-300 text-sm mt-1.5 max-w-2xl">
-              Filter verified brides and grooms by Zone, Religion, Caste, Mother Tongue, City, Profession, and Wedding Budget. Subscribe to unlock full profile details and contact information.
+              Filter prospective brides and grooms by Zone, Religion, Caste, Mother Tongue, City, Profession, and Wedding Budget. Subscribe to unlock full profile details and contact information.
             </p>
           </div>
 
@@ -964,7 +964,7 @@ export default function MatchesPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#1A0202] py-16 px-4 text-center text-sm text-stone-300">
-          Loading verified matches...
+          Loading matches...
         </div>
       }
     >

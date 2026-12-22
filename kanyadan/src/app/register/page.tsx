@@ -406,7 +406,7 @@ function RegisterContent() {
                   Enter Mobile Number
                 </h2>
                 <p className="text-xs sm:text-sm text-stone-400 mt-1">
-                  Enter your active mobile number to begin creating your verified matrimonial profile.
+                  Enter your active mobile number to begin creating your matrimonial profile.
                 </p>
               </div>
 
@@ -1354,7 +1354,7 @@ function RegisterContent() {
                   <span className="text-stone-400 font-medium">Dignity Pledge Status</span>
                   {dignityConsent ? (
                     <span className="font-bold text-[#FF8917] flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5" /> Verified (Weekly Featured Eligible)
+                      <Check className="w-3.5 h-3.5" /> Active (Weekly Featured Eligible)
                     </span>
                   ) : (
                     <span className="text-stone-500">—</span>

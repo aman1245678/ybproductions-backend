@@ -63,7 +63,7 @@ export default function Footer() {
                   href="/matches"
                   className="hover:text-[#FF8917] transition"
                 >
-                  Verified Matchmaking Zones
+                  Curated Matchmaking Zones
                 </Link>
               </li>
               <li>

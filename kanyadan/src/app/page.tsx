@@ -133,14 +133,14 @@ export default function HomePage() {
       city: "Patna & New Delhi",
       story: "We connected on Aashirwaad Matrimony with total mutual respect and transparency. Both our families bonded over shared values and honesty. Truly the most dignified matrimonial experience.",
       image: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
-      tag: "Verified Match"
+      tag: "Curated Match"
     },
     {
       names: "Priya & Sandeep Mishra",
       city: "Lucknow, Uttar Pradesh",
-      story: "The profile screening and mobile verification ensured we met genuine families. From matchmaking to booking our wedding pandal and catering, everything was seamless.",
+      story: "The profile screening and mobile confirmation ensured we met genuine families. From matchmaking to booking our wedding pandal and catering, everything was seamless.",
       image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
-      tag: "Verified Royal Match"
+      tag: "Premium Match"
     },
     {
       names: "Kavita & Alok Jha",
@@ -158,11 +158,11 @@ export default function HomePage() {
     },
     {
       q: "How do Mandap, Banquet Hall, and Catering Packages work?",
-      a: "Through our curated wedding packages, you can explore verified banquet halls, authentic Vedic mandaps, floral themes, and customized catering menus with transparent itemized pricing."
+      a: "Through our curated wedding packages, you can explore trusted banquet halls, authentic Vedic mandaps, floral themes, and customized catering menus with transparent itemized pricing."
     },
     {
       q: "Can Venue Owners, Decorators, and Caterers join as Partners?",
-      a: "Yes! Banquet owners, mandap decorators, and caterers can register via our 'Vendor Partner' portal to reach thousands of prospective families directly."
+      a: "Yes! Banquet owners, mandap decorators, and caterers can register via our 'Vendor Partner' portal to connect directly with prospective families."
     },
     {
       q: "How is personal privacy and candidate contact info protected?",
@@ -390,9 +390,9 @@ export default function HomePage() {
             <div className="w-12 h-12 rounded-xl bg-[#260606] text-[#FF8917] font-black text-xl flex items-center justify-center mb-5">
               2
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">Discover Screened Matches</h3>
+            <h3 className="text-lg font-bold text-white mb-2">Discover Curated Matches</h3>
             <p className="text-stone-300 text-sm leading-relaxed">
-              Explore thoroughly verified profiles filtered by your preferred community, education, profession, location, and lifestyle preferences.
+              Explore screened profiles filtered by your preferred community, education, profession, location, and lifestyle preferences.
             </p>
           </div>
 
@@ -446,7 +446,7 @@ export default function HomePage() {
               <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF8917]/20 text-[#FF8917] mb-2">
                 Core Check
               </span>
-              <h4 className="text-base font-bold text-white mb-1">Mobile Verified</h4>
+              <h4 className="text-base font-bold text-white mb-1">Mobile Checked</h4>
               <p className="text-xs text-stone-300 leading-relaxed">
                 Active mobile screening and confirmation before profiles go live to matches.
               </p>

@@ -79,7 +79,7 @@ export default function PlansPage() {
             className="hero-rise-block text-sm sm:text-base text-stone-300 mt-3"
             style={{ animationDelay: "0.28s" }}
           >
-            Register your profile for free, or choose a verified membership plan / direct event pass and pay securely via Yashvi Bagga Productions official UPI QR.
+            Register your profile for free, or choose a membership plan / direct event pass and pay securely via Yashvi Bagga Productions official UPI QR.
           </p>
           <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 bg-[#250606] border border-[#FF8917]/30 rounded-2xl px-4 py-2.5 text-[11px] sm:text-xs text-stone-300">
             <span>✓ Activation within 24 working hours</span>
@@ -209,7 +209,7 @@ export default function PlansPage() {
               Our 13 Partner Categories
             </h2>
             <p className="text-xs sm:text-sm text-stone-400 mt-1">
-              Connect with verified wedding specialists offering transparent packages without extravagant pressure.
+              Connect with curated wedding specialists offering transparent packages without extravagant pressure.
             </p>
           </div>
 

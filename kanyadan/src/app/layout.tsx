@@ -5,9 +5,9 @@ import Footer from "@/components/Footer";
 import RoyalEntrance3D from "@/components/RoyalEntrance3D";
 
 export const metadata: Metadata = {
-  title: "AASHIRWAAD MATRIMONY | India's Trusted Verified Matrimonial Platform",
+  title: "AASHIRWAAD MATRIMONY | Trusted Matchmaking & Wedding Platform",
   description:
-    "India's trusted matrimonial platform for verified matches, curated family meetups, community weddings, and end-to-end royal wedding management.",
+    "Trusted matrimonial platform for genuine matches, curated family meetups, community weddings, and end-to-end royal wedding management.",
 };
 
 export default function RootLayout({

@@ -66,7 +66,7 @@ export default function Navbar() {
             <span className="hidden lg:inline-flex items-center gap-1 text-[#FF8917] font-semibold">
               <MapPin className="w-3 h-3 text-[#FF8917]" />
               <span>
-                India&apos;s Trusted Verified Matrimonial Platform
+                Trusted Matchmaking &amp; Family Introductions
               </span>
             </span>
           </div>

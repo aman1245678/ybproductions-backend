@@ -38,7 +38,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     features: [
       "Profile creation & onboarding",
       "Complete human verification",
-      "Up to 5 curated verified matches",
+      "Up to 5 curated matches",
       "1 month active matchmaking support",
       "Direct family connection",
     ],
@@ -51,7 +51,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     matches: "Up to 10 Matches",
     features: [
       "Profile creation & verification",
-      "Up to 10 verified matches",
+      "Up to 10 curated matches",
       "1 month active matchmaking support",
       "Priority customer assistance",
     ],
@@ -85,7 +85,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     features: [
       "Skip full online registration & attend events directly",
       "VIP entry for 1 person to a curated matchmaking event",
-      "Meet verified prospective families & candidates in person",
+      "Meet prospective families & candidates in person",
       "On-site relationship host & guided introductions",
       "Curated venue hospitality & refreshments included",
     ],
