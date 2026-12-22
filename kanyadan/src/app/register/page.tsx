@@ -41,6 +41,14 @@ function RegisterContent() {
   // Step 1: Profile For & Gender
   const [profileFor, setProfileFor] = useState("Myself");
   const [gender, setGender] = useState("Female");
+  const [candidateConsent, setCandidateConsent] = useState(false);
+  const [consentError, setConsentError] = useState("");
+  const [draftSavedAt, setDraftSavedAt] = useState<string>("");
+
+  // Additional Profile Depth (Family, Partner Preferences, About Me)
+  const [familyBackground, setFamilyBackground] = useState("");
+  const [partnerPreferences, setPartnerPreferences] = useState("");
+  const [aboutMe, setAboutMe] = useState("");
 
   // Step 2: Name, DOB, Email
   const [firstName, setFirstName] = useState("");
@@ -98,6 +106,127 @@ function RegisterContent() {
     }
   }, [searchParams]);
 
+  // Restore saved registration draft from localStorage on mount
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("aashirwaad_register_draft");
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (d.mobileNumber) setMobileNumber(d.mobileNumber);
+      if (d.profileFor) setProfileFor(d.profileFor);
+      if (d.gender) setGender(d.gender);
+      if (typeof d.candidateConsent === "boolean") setCandidateConsent(d.candidateConsent);
+      if (d.firstName) setFirstName(d.firstName);
+      if (d.lastName) setLastName(d.lastName);
+      if (d.email) setEmail(d.email);
+      if (d.religion) setReligion(d.religion);
+      if (d.motherTongue) setMotherTongue(d.motherTongue);
+      if (d.caste) setCaste(d.caste);
+      if (d.stateCity) setStateCity(d.stateCity);
+      if (d.highestEducation) setHighestEducation(d.highestEducation);
+      if (d.collegeName) setCollegeName(d.collegeName);
+      if (d.workAs) setWorkAs(d.workAs);
+      if (d.companyName) setCompanyName(d.companyName);
+      if (d.familyBackground) setFamilyBackground(d.familyBackground);
+      if (d.partnerPreferences) setPartnerPreferences(d.partnerPreferences);
+      if (d.aboutMe) setAboutMe(d.aboutMe);
+      if (typeof d.currentStep === "number" && d.currentStep > 0 && d.currentStep < 7) {
+        setCurrentStep(d.currentStep);
+      }
+      if (d.savedAt) setDraftSavedAt(d.savedAt);
+    } catch {}
+  }, []);
+
+  // Auto-save draft whenever key fields change (before final submission)
+  useEffect(() => {
+    if (currentStep === 7) return;
+    if (!mobileNumber && !firstName && !email) return;
+    try {
+      const savedAt = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      localStorage.setItem(
+        "aashirwaad_register_draft",
+        JSON.stringify({
+          currentStep,
+          mobileNumber,
+          profileFor,
+          gender,
+          candidateConsent,
+          firstName,
+          lastName,
+          email,
+          religion,
+          motherTongue,
+          caste,
+          stateCity,
+          highestEducation,
+          collegeName,
+          workAs,
+          companyName,
+          familyBackground,
+          partnerPreferences,
+          aboutMe,
+          savedAt,
+        })
+      );
+      setDraftSavedAt(savedAt);
+    } catch {}
+  }, [
+    currentStep,
+    mobileNumber,
+    profileFor,
+    gender,
+    candidateConsent,
+    firstName,
+    lastName,
+    email,
+    religion,
+    motherTongue,
+    caste,
+    stateCity,
+    highestEducation,
+    collegeName,
+    workAs,
+    companyName,
+    familyBackground,
+    partnerPreferences,
+    aboutMe,
+  ]);
+
+  const handleClearDraft = () => {
+    try {
+      localStorage.removeItem("aashirwaad_register_draft");
+    } catch {}
+    setDraftSavedAt("");
+    setCurrentStep(0);
+    setMobileNumber("");
+    setFirstName("");
+    setLastName("");
+    setEmail("");
+    setFamilyBackground("");
+    setPartnerPreferences("");
+    setAboutMe("");
+    setCandidateConsent(false);
+  };
+
+  // Profile Completeness % calculation
+  const completenessFields = [
+    mobileNumber.length >= 10,
+    Boolean(profileFor),
+    Boolean(firstName.trim()),
+    Boolean(lastName.trim()),
+    Boolean(email.trim()),
+    Boolean(religion),
+    Boolean(stateCity.trim()),
+    Boolean(highestEducation),
+    Boolean(workAs.trim()),
+    Boolean(familyBackground.trim()),
+    Boolean(partnerPreferences.trim()),
+    Boolean(aboutMe.trim()),
+  ];
+  const completenessPercent = Math.round(
+    (completenessFields.filter(Boolean).length / completenessFields.length) * 100
+  );
+
   // Handle Mobile Number Continue (Direct to Step 1 without OTP; manual verification disclaimer shown)
   const handleContinueFromMobile = () => {
     if (!mobileNumber || mobileNumber.length < 10) {
@@ -112,6 +241,10 @@ function RegisterContent() {
   // Handle Final Submit
   const handleFinalSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      localStorage.removeItem("aashirwaad_register_draft");
+    } catch {}
+    setDraftSavedAt("");
     confetti({
       particleCount: 80,
       spread: 70,
@@ -222,13 +355,26 @@ function RegisterContent() {
           </Link>
 
           {currentStep > 0 && currentStep < 7 && (
-            <div className="flex items-center gap-2 text-xs font-medium text-stone-400">
-              <span>Step {currentStep} of 6</span>
-              <div className="w-24 sm:w-36 h-2 bg-[#2C0808] rounded-full overflow-hidden border border-[#FF8917]/25">
-                <div 
-                  className="h-full bg-[#FF8917] transition-all duration-300" 
-                  style={{ width: `${(currentStep / 6) * 100}%` }}
-                />
+            <div className="flex items-center gap-3 text-xs font-medium text-stone-400">
+              {draftSavedAt && (
+                <button
+                  type="button"
+                  onClick={handleClearDraft}
+                  title="Clear saved draft"
+                  className="hidden sm:inline-flex items-center gap-1 text-[11px] text-[#FF8917] bg-[#1A0202] border border-[#FF8917]/30 px-2.5 py-1 rounded-full hover:border-[#FF8917] transition cursor-pointer"
+                >
+                  <span>Draft Saved ({draftSavedAt})</span>
+                  <span className="text-stone-400">• Clear</span>
+                </button>
+              )}
+              <div className="flex items-center gap-2">
+                <span>Step {currentStep}/6 • {completenessPercent}%</span>
+                <div className="w-20 sm:w-28 h-2 bg-[#2C0808] rounded-full overflow-hidden border border-[#FF8917]/25">
+                  <div 
+                    className="h-full bg-[#FF8917] transition-all duration-300" 
+                    style={{ width: `${Math.max((currentStep / 6) * 100, completenessPercent)}%` }}
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -333,6 +479,43 @@ function RegisterContent() {
                 </p>
               </div>
 
+              {/* Two Explicit Registration Routes: Self vs Parent/Guardian */}
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setProfileFor("Myself");
+                    setConsentError("");
+                  }}
+                  className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
+                    profileFor === "Myself"
+                      ? "bg-[#FF8917]/15 border-[#FF8917] text-white"
+                      : "bg-[#2C0808] border-[#FF8917]/25 text-stone-300 hover:border-[#FF8917]/60"
+                  }`}
+                >
+                  <p className="text-xs font-extrabold text-[#FF8917]">Self-Registration</p>
+                  <p className="text-[11px] text-stone-300 mt-0.5">
+                    Bride or groom creating their own profile
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (profileFor === "Myself") setProfileFor("My Son");
+                  }}
+                  className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
+                    profileFor !== "Myself"
+                      ? "bg-[#FF8917]/15 border-[#FF8917] text-white"
+                      : "bg-[#2C0808] border-[#FF8917]/25 text-stone-300 hover:border-[#FF8917]/60"
+                  }`}
+                >
+                  <p className="text-xs font-extrabold text-[#FF8917]">Parent / Guardian</p>
+                  <p className="text-[11px] text-stone-300 mt-0.5">
+                    Created with the candidate&apos;s consent
+                  </p>
+                </button>
+              </div>
+
               {/* Profile For Pills */}
               <div>
                 <div className="flex flex-wrap gap-2 justify-center">
@@ -340,11 +523,14 @@ function RegisterContent() {
                     <button
                       key={opt}
                       type="button"
-                      onClick={() => setProfileFor(opt)}
-                      className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
+                      onClick={() => {
+                        setProfileFor(opt);
+                        if (opt === "Myself") setConsentError("");
+                      }}
+                      className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all border cursor-pointer ${
                         profileFor === opt
-                          ? "bg-[#FF8917] text-white border-[#FF8917] shadow-sm"
-                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:bg-[#2C0808]"
+                          ? "bg-[#FF8917] text-[#1A0202] border-[#FF8917] shadow-sm"
+                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:border-[#FF8917]/60"
                       }`}
                     >
                       {opt}
@@ -352,6 +538,31 @@ function RegisterContent() {
                   ))}
                 </div>
               </div>
+
+              {/* Mandatory Candidate Consent when Parent/Guardian registers */}
+              {profileFor !== "Myself" && (
+                <div className="bg-[#1A0202] border border-[#FF8917]/40 rounded-xl p-3.5 space-y-1.5">
+                  <label className="flex items-start gap-2.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={candidateConsent}
+                      onChange={(e) => {
+                        setCandidateConsent(e.target.checked);
+                        if (e.target.checked) setConsentError("");
+                      }}
+                      className="mt-0.5 h-4 w-4 accent-[#FF8917] rounded"
+                    />
+                    <span className="text-xs text-stone-200 leading-relaxed">
+                      <strong>Candidate Consent Required:</strong> I confirm that this profile is being created with the adult candidate&apos;s full knowledge and permission to publish their information.
+                    </span>
+                  </label>
+                  {consentError && (
+                    <p className="text-[11px] text-red-400 pl-6 font-semibold">
+                      {consentError}
+                    </p>
+                  )}
+                </div>
+              )}
 
               {/* Gender Section */}
               <div className="pt-2">
@@ -364,10 +575,10 @@ function RegisterContent() {
                       key={g}
                       type="button"
                       onClick={() => setGender(g)}
-                      className={`px-8 py-2.5 rounded-full text-sm font-semibold transition-all border ${
+                      className={`px-8 py-2.5 rounded-full text-sm font-semibold transition-all border cursor-pointer ${
                         gender === g
-                          ? "bg-[#FF8917] text-white border-[#FF8917] shadow-sm"
-                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:bg-[#2C0808]"
+                          ? "bg-[#FF8917] text-[#1A0202] border-[#FF8917] shadow-sm"
+                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:border-[#FF8917]/60"
                       }`}
                     >
                       {g}
@@ -376,19 +587,25 @@ function RegisterContent() {
                 </div>
               </div>
 
-              {/* Shaadi.com Genuine seekers warning alert */}
+              {/* Genuine seekers warning alert */}
               <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 flex items-start gap-2.5">
                 <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <p className="leading-relaxed text-[11px] sm:text-xs">
-                  <strong>Notice:</strong> This platform is built exclusively for genuine match seekers. Any falsification, commercial use, or marriage brokers is strictly prohibited and may be reported.
+                  <strong>Notice:</strong> This platform is built exclusively for genuine match seekers. Your progress is auto-saved so you can complete your profile anytime.
                 </p>
               </div>
 
               {/* Continue Button */}
               <button
                 type="button"
-                onClick={() => setCurrentStep(2)}
-                className="w-full bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                onClick={() => {
+                  if (profileFor !== "Myself" && !candidateConsent) {
+                    setConsentError("Please confirm candidate consent before continuing.");
+                    return;
+                  }
+                  setCurrentStep(2);
+                }}
+                className="w-full bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Continue to Step 2</span>
                 <ArrowRight className="w-4 h-4" />
@@ -998,6 +1215,46 @@ function RegisterContent() {
                 </div>
               </div>
 
+              {/* Family Background, Partner Preferences & About Me */}
+              <div className="space-y-3 pt-1">
+                <div>
+                  <label className="block text-xs font-bold text-stone-200 mb-1">
+                    Family Background (Parents, Siblings &amp; Values)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Father (Govt Officer), Mother (Homemaker), 1 Younger Sister"
+                    value={familyBackground}
+                    onChange={(e) => setFamilyBackground(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#2C0808] border border-[#FF8917]/35 text-sm text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-200 mb-1">
+                    Partner Preferences (Age, Education, Profession, City)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Well-educated, family-oriented professional in Delhi NCR"
+                    value={partnerPreferences}
+                    onChange={(e) => setPartnerPreferences(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#2C0808] border border-[#FF8917]/35 text-sm text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-200 mb-1">
+                    About Me (Short Personal Introduction)
+                  </label>
+                  <textarea
+                    rows={2}
+                    placeholder="Share a brief introduction about personality, interests, and marriage outlook..."
+                    value={aboutMe}
+                    onChange={(e) => setAboutMe(e.target.value)}
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#2C0808] border border-[#FF8917]/35 text-sm text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  />
+                </div>
+              </div>
+
               {/* OPTIONAL Dignity & Equality Pledge Checkbox */}
               <div className="bg-[#FF8917]/15 border border-[#FF8917]/40 rounded-xl p-3.5 space-y-2">
                 <label className="flex items-start gap-2.5 cursor-pointer">
@@ -1135,7 +1392,7 @@ function RegisterContent() {
       <footer className="py-6 border-t border-[#FF8917]/25 bg-[#250606]">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <p className="text-xs font-bold text-stone-200 mb-3 uppercase tracking-wider">
-            Why register on Aashirwaad Weddings?
+            Why register on Aashirwaad Matrimony?
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             
@@ -1143,8 +1400,8 @@ function RegisterContent() {
               <div className="w-8 h-8 rounded-full bg-[#260606] text-[#FF8917] flex items-center justify-center mb-1">
                 <ShieldCheck className="w-4 h-4" />
               </div>
-              <span className="text-[11px] font-bold text-stone-100">100% ID Verified</span>
-              <span className="text-[10px] text-stone-400">Government ID checked</span>
+              <span className="text-[11px] font-bold text-stone-100">Screened Profiles</span>
+              <span className="text-[10px] text-stone-400">Multi-step trust checks</span>
             </div>
 
             <div className="flex flex-col items-center">

@@ -71,14 +71,14 @@ export default function Navbar() {
             </span>
           </div>
 
-          {/* Right: Download App | Help & Support | Language */}
+          {/* Right: Speak to an Expert | Help & Support | Language */}
           <div className="flex items-center gap-3 sm:gap-4 text-stone-300 font-medium shrink-0">
             <Link
-              href="/register"
+              href="/personal-matchmaker"
               className="inline-flex items-center gap-1 hover:text-[#FF8917] transition"
             >
-              <Smartphone className="w-3 h-3 text-[#FF8917]" />
-              <span>Download App</span>
+              <Phone className="w-3 h-3 text-[#FF8917]" />
+              <span>Speak to an Expert</span>
             </Link>
             <span className="text-[#FF8917]/50">|</span>
             <Link
@@ -104,7 +104,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center shrink-0 group">
             <img
               src="/aashirwaad-matrimony/logo.png?v=7"
-              alt="AASHIRWAAD Weddings"
+              alt="AASHIRWAAD Matrimony"
               className="h-11 sm:h-12 md:h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.18)] transition duration-200 group-hover:scale-[1.03]"
             />
           </Link>

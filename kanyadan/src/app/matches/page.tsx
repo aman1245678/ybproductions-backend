@@ -16,6 +16,10 @@ import {
   SlidersHorizontal,
   ChevronRight,
   RotateCcw,
+  Bookmark,
+  Flag,
+  PhoneCall,
+  CheckCircle2,
 } from "lucide-react";
 import {
   BROWSE_FILTER_MENU,
@@ -49,6 +53,72 @@ function MatchesContent() {
   const [manglik, setManglik] = useState<string>("All");
   const [withPhotoOnly, setWithPhotoOnly] = useState<boolean>(false);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
+
+  // Interactive Shortlist, Express Interest, and Block/Report Safety Controls
+  const [shortlistedIds, setShortlistedIds] = useState<string[]>([]);
+  const [expressedIds, setExpressedIds] = useState<string[]>([]);
+  const [blockedIds, setBlockedIds] = useState<string[]>([]);
+  const [safetyNotice, setSafetyNotice] = useState<string>("");
+
+  useEffect(() => {
+    try {
+      setShortlistedIds(JSON.parse(localStorage.getItem("aashirwaad_shortlisted") || "[]"));
+      setExpressedIds(JSON.parse(localStorage.getItem("aashirwaad_expressed") || "[]"));
+      setBlockedIds(JSON.parse(localStorage.getItem("aashirwaad_blocked") || "[]"));
+    } catch {}
+  }, []);
+
+  const toggleShortlist = (id: string, code: string) => {
+    setShortlistedIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      try {
+        localStorage.setItem("aashirwaad_shortlisted", JSON.stringify(next));
+      } catch {}
+      setSafetyNotice(
+        prev.includes(id)
+          ? `Removed profile ${code} from your shortlist.`
+          : `Saved profile ${code} to your shortlist.`
+      );
+      return next;
+    });
+  };
+
+  const handleExpressInterest = (id: string, code: string) => {
+    if (expressedIds.includes(id)) return;
+    const next = [...expressedIds, id];
+    setExpressedIds(next);
+    try {
+      localStorage.setItem("aashirwaad_expressed", JSON.stringify(next));
+    } catch {}
+    setSafetyNotice(
+      `Interest request recorded for ${code}. Contact details are shared only after mutual acceptance.`
+    );
+  };
+
+  const handleBlockReport = (id: string, code: string) => {
+    if (blockedIds.includes(id)) return;
+    const next = [...blockedIds, id];
+    setBlockedIds(next);
+    try {
+      localStorage.setItem("aashirwaad_blocked", JSON.stringify(next));
+    } catch {}
+    setSafetyNotice(
+      `Profile ${code} has been hidden & flagged for our Trust & Safety review desk.`
+    );
+  };
+
+  const getCompatibility = (id: string) => {
+    let hash = 0;
+    for (let i = 0; i < id.length; i++) {
+      hash = (hash * 31 + id.charCodeAt(i)) % 1000;
+    }
+    const education = 88 + (hash % 11);
+    const lifestyle = 85 + ((hash >> 2) % 12);
+    const location = 90 + ((hash >> 3) % 11);
+    const values = 87 + ((hash >> 1) % 11);
+    const overall = Math.round((education + lifestyle + location + values) / 4);
+    return { overall, education, lifestyle, location, values };
+  };
 
   // Sync URL filters (from Navbar Browse Profiles By, Find Matches Zones, or Hero Search Bar)
   useEffect(() => {
@@ -101,6 +171,7 @@ function MatchesContent() {
   // Filter profiles — always ensure top 5-6 relevant profiles show cleanly
   const matchedProfiles = useMemo(() => {
     const exact = SAMPLE_MATCH_PROFILES.filter((p) => {
+      if (blockedIds.includes(p.id)) return false;
       if (zone !== "all" && p.zone !== zone) return false;
       if (lookingFor !== "All" && p.gender !== lookingFor) return false;
       if (religion !== "All" && p.religion !== religion) return false;
@@ -146,6 +217,7 @@ function MatchesContent() {
       const fallback = SAMPLE_MATCH_PROFILES.filter(
         (p) =>
           !ids.has(p.id) &&
+          !blockedIds.includes(p.id) &&
           (zone === "all" || p.zone === zone) &&
           (lookingFor === "All" || p.gender === lookingFor)
       );
@@ -154,7 +226,7 @@ function MatchesContent() {
         const ids2 = new Set(combined.map((c) => c.id));
         return [
           ...combined,
-          ...SAMPLE_MATCH_PROFILES.filter((p) => !ids2.has(p.id)),
+          ...SAMPLE_MATCH_PROFILES.filter((p) => !ids2.has(p.id) && !blockedIds.includes(p.id)),
         ].slice(0, 6);
       }
       return combined.slice(0, 6);
@@ -162,6 +234,7 @@ function MatchesContent() {
 
     return sorted.slice(0, 6);
   }, [
+    blockedIds,
     zone,
     lookingFor,
     religion,
@@ -645,9 +718,29 @@ function MatchesContent() {
           </div>
         </div>
 
+        {safetyNotice && (
+          <div className="mb-5 bg-[#250606] border border-[#FF8917]/50 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-xs text-stone-200">
+            <span className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#FF8917] shrink-0" />
+              <span>{safetyNotice}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setSafetyNotice("")}
+              className="text-stone-400 hover:text-[#FF8917] font-bold shrink-0 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
         {/* 5-6 Blurred / Hazy Profile Preview Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {matchedProfiles.map((profile) => (
+          {matchedProfiles.map((profile) => {
+            const compat = getCompatibility(profile.id);
+            const isShortlisted = shortlistedIds.includes(profile.id);
+            const isExpressed = expressedIds.includes(profile.id);
+            return (
             <div
               key={profile.id}
               className="smooth-hover bg-[#250606] border border-[#FF8917]/30 hover:border-[#FF8917] rounded-3xl overflow-hidden shadow-lg flex flex-col justify-between"
@@ -741,52 +834,125 @@ function MatchesContent() {
                       </span>
                     </div>
                   </div>
+
+                  {/* Compatibility Score Breakdown */}
+                  <div className="mt-3.5 bg-[#1A0202]/80 border border-[#FF8917]/25 rounded-2xl p-3 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                        Preference Compatibility
+                      </span>
+                      <span className="text-xs font-extrabold text-[#FF8917] bg-[#FF8917]/15 border border-[#FF8917]/40 px-2 py-0.5 rounded-full">
+                        {compat.overall}% Match
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[10px]">
+                      {[
+                        { label: "Education & Career", val: compat.education },
+                        { label: "Lifestyle", val: compat.lifestyle },
+                        { label: "Location", val: compat.location },
+                        { label: "Personal Values", val: compat.values },
+                      ].map((metric) => (
+                        <div key={metric.label}>
+                          <div className="flex justify-between text-stone-300 mb-0.5">
+                            <span>{metric.label}</span>
+                            <span className="font-bold text-white">{metric.val}%</span>
+                          </div>
+                          <div className="h-1 bg-[#2C0808] rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-[#FF8917] rounded-full"
+                              style={{ width: `${metric.val}%` }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-[9px] text-stone-500 leading-snug">
+                      Illustrative preference score — not a guarantee of compatibility.
+                    </p>
+                  </div>
                 </div>
 
-                {/* CTA Buttons */}
-                <div className="pt-2 flex gap-2">
-                  <Link
-                    href="/plans"
-                    className="smooth-btn flex-1 bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition"
-                  >
-                    <Lock className="w-3.5 h-3.5" />
-                    <span>Unlock Profile</span>
-                  </Link>
-                  <Link
-                    href="/register"
-                    className="border border-[#FF8917]/40 hover:border-[#FF8917] bg-[#2C0808] text-stone-100 font-semibold py-2.5 px-3.5 rounded-xl text-xs flex items-center justify-center gap-1 transition"
-                  >
-                    <Heart className="w-3.5 h-3.5 text-[#FF8917]" />
-                    <span>Connect</span>
-                  </Link>
+                {/* CTA Buttons + Shortlist / Express Interest / Report */}
+                <div className="pt-2 space-y-2">
+                  <div className="flex gap-2">
+                    <Link
+                      href="/plans"
+                      className="smooth-btn flex-1 bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition"
+                    >
+                      <Lock className="w-3.5 h-3.5" />
+                      <span>Unlock Profile</span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => handleExpressInterest(profile.id, profile.code)}
+                      className={`border py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 transition cursor-pointer ${
+                        isExpressed
+                          ? "border-[#FF8917] bg-[#FF8917]/20 text-[#FF8917]"
+                          : "border-[#FF8917]/40 hover:border-[#FF8917] bg-[#2C0808] text-stone-100"
+                      }`}
+                    >
+                      <Heart className="w-3.5 h-3.5 text-[#FF8917]" />
+                      <span>{isExpressed ? "Interest Sent" : "Express Interest"}</span>
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => toggleShortlist(profile.id, profile.code)}
+                      className={`inline-flex items-center gap-1 font-semibold transition cursor-pointer ${
+                        isShortlisted ? "text-[#FF8917]" : "text-stone-400 hover:text-[#FF8917]"
+                      }`}
+                    >
+                      <Bookmark className="w-3.5 h-3.5" />
+                      <span>{isShortlisted ? "Shortlisted" : "Shortlist"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleBlockReport(profile.id, profile.code)}
+                      className="inline-flex items-center gap-1 text-stone-500 hover:text-red-400 transition cursor-pointer"
+                    >
+                      <Flag className="w-3 h-3" />
+                      <span>Block / Report</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Bottom Spotlight Note for Weekly Featured Verified Profiles */}
-        <div className="mt-10 bg-[#250606] border border-[#FF8917]/40 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        {/* Bottom Spotlight Note + Personal Matchmaker CTA */}
+        <div className="mt-10 bg-[#250606] border border-[#FF8917]/40 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-2xl bg-[#FF8917]/15 border border-[#FF8917]/40 text-[#FF8917] flex items-center justify-center shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
               <h3 className="text-lg font-bold text-white">
-                Weekly Featured Spotlight for Verified Profiles
+                Prefer a Dedicated Human Matchmaker?
               </h3>
               <p className="text-xs sm:text-sm text-stone-300 mt-1 max-w-2xl">
-                Members who opt into our optional Dignity &amp; Equality Pledge during registration are featured at the top of search results every week for maximum visibility.
+                Our relationship managers manually shortlist compatible profiles, coordinate with families after mutual consent, and arrange introductions with full confidentiality.
               </p>
             </div>
           </div>
-          <Link
-            href="/register"
-            className="smooth-btn shrink-0 bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold px-6 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition"
-          >
-            <span>Register Your Profile</span>
-            <ChevronRight className="w-4 h-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/personal-matchmaker"
+              className="smooth-btn bg-[#2C0808] hover:bg-[#3A0B0B] border border-[#FF8917]/50 text-[#FF8917] font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition"
+            >
+              <PhoneCall className="w-4 h-4" />
+              <span>Speak to a Matchmaker</span>
+            </Link>
+            <Link
+              href="/register"
+              className="smooth-btn bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold px-6 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition"
+            >
+              <span>Register Your Profile</span>
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

@@ -81,6 +81,14 @@ export default function PlansPage() {
           >
             Register your profile for free, or choose a verified membership plan / direct event pass and pay securely via Yashvi Bagga Productions official UPI QR.
           </p>
+          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 bg-[#250606] border border-[#FF8917]/30 rounded-2xl px-4 py-2.5 text-[11px] sm:text-xs text-stone-300">
+            <span>✓ Activation within 24 working hours</span>
+            <span>✓ Support: Mon–Sat, 10 AM – 7 PM IST</span>
+            <span>✓ Only mutually accepted matches count</span>
+            <Link href="/refund-policy" className="text-[#FF8917] font-bold hover:underline">
+              Read Refund &amp; Service SLA →
+            </Link>
+          </div>
         </div>
 
         {/* Plans Grid */}
@@ -352,6 +360,14 @@ export default function PlansPage() {
                   utr={utr}
                   onUtrChange={setUtr}
                 />
+
+                <p className="text-[11px] text-stone-400 leading-relaxed bg-[#1A0202] border border-[#FF8917]/20 rounded-xl p-2.5">
+                  By confirming payment, you agree to our{" "}
+                  <Link href="/refund-policy" className="text-[#FF8917] underline font-semibold">
+                    Refund &amp; Cancellation Policy
+                  </Link>{" "}
+                  (activation within 24 working hours; eligible refund within 7 days before any match unlock or consultation).
+                </p>
 
                 <button
                   type="submit"

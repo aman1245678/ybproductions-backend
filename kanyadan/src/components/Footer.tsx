@@ -11,19 +11,19 @@ export default function Footer() {
             <Link href="/" className="inline-block">
               <img
                 src="/aashirwaad-matrimony/logo.png?v=7"
-                alt="AASHIRWAAD Weddings"
+                alt="AASHIRWAAD Matrimony"
                 className="h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.15)]"
               />
             </Link>
             <p className="text-xs text-[#FF8917] font-bold tracking-wide">
-              “Where Dignity &amp; Genuine Unions Begin”
+              “Not Just a Match. A Relationship That Matters.”
             </p>
             <p className="text-xs text-stone-400 leading-relaxed">
-              Connecting verified prospective partners, premier wedding venues, and curated vendors with utmost dignity and complete transparency.
+              Aashirwaad Matrimony (by Yashvi Bagga Productions) connects genuine prospective partners, families, and trusted wedding services with dignity and transparency.
             </p>
             <div className="inline-flex items-center gap-2 bg-[#1A0303] border border-[#FF8917]/35 px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-200">
               <ShieldCheck className="w-4 h-4 text-[#FF8917] shrink-0" />
-              100% ID Verified &amp; Privacy Protected
+              Screened Profiles &amp; Privacy-First Platform
             </div>
           </div>
 
@@ -67,8 +67,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/personal-matchmaker"
+                  className="hover:text-[#FF8917] font-semibold text-[#FF8917] transition"
+                >
+                  Speak to a Matchmaking Expert
+                </Link>
+              </li>
+              <li>
                 <Link href="/register" className="hover:text-[#FF8917] transition">
-                  Screening &amp; ID Verification Desk
+                  Screening &amp; Verification Desk
                 </Link>
               </li>
             </ul>
@@ -147,14 +155,26 @@ export default function Footer() {
                 <MapPin className="w-4 h-4 text-[#FF8917] shrink-0 mt-0.5" />
                 <span>India Operations: New Delhi &amp; Patna Support Hubs</span>
               </p>
-              <p className="pt-1">
+              <div className="pt-1 flex flex-col gap-1">
+                <Link
+                  href="/privacy-policy"
+                  className="text-[#FF8917] hover:underline font-semibold"
+                >
+                  Privacy &amp; Data Protection Policy →
+                </Link>
+                <Link
+                  href="/refund-policy"
+                  className="text-[#FF8917] hover:underline font-semibold"
+                >
+                  Refund, Cancellation &amp; Service SLA →
+                </Link>
                 <Link
                   href="/terms"
-                  className="text-[#FF8917] hover:underline font-semibold"
+                  className="text-stone-300 hover:text-[#FF8917] hover:underline font-medium"
                 >
                   Terms &amp; Conditions →
                 </Link>
-              </p>
+              </div>
             </div>
             <div className="pt-2">
               <Link
@@ -170,18 +190,18 @@ export default function Footer() {
 
           {/* Bottom Copyright */}
         <div className="border-t border-[#FF8917]/25 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-3">
-          <p>© {new Date().getFullYear()} Aashirwaad Weddings. All rights reserved.</p>
-          <div className="flex gap-4">
+          <p>© {new Date().getFullYear()} Aashirwaad Matrimony (Yashvi Bagga Productions). All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Link href="/terms" className="hover:text-[#FF8917] transition">
               Terms &amp; Conditions
             </Link>
             <span>•</span>
-            <Link href="/terms" className="hover:text-[#FF8917] transition">
+            <Link href="/privacy-policy" className="hover:text-[#FF8917] transition">
               Privacy Policy
             </Link>
             <span>•</span>
-            <Link href="/terms" className="hover:text-[#FF8917] transition">
-              Community Guidelines
+            <Link href="/refund-policy" className="hover:text-[#FF8917] transition">
+              Refund &amp; Cancellation Policy
             </Link>
           </div>
         </div>

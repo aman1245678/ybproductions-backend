@@ -193,26 +193,24 @@ export default function HomePage() {
           {/* Subtle Overlay Content - Positioned comfortably at the bottom so the couple's faces are 100% visible and unobstructed */}
           <div className="absolute inset-0 flex flex-col justify-end items-center text-center px-4 sm:px-6 lg:px-8 pb-14 sm:pb-16 md:pb-20 lg:pb-22 z-10">
             <div className="max-w-xl">
-              {/* Subtle Elegant Headline - Staggered Word Rise (YouSpot Style) */}
-              <h1 className="font-cinzel text-xl sm:text-2xl md:text-3xl lg:text-[34px] font-bold text-white tracking-wide leading-tight drop-shadow-md">
+              {/* Brand Promise Headline - Staggered Word Rise */}
+              <h1 className="font-cinzel text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-bold text-white tracking-wide leading-tight drop-shadow-md">
                 <span className="block">
-                  <span className="hero-rise" style={{ animationDelay: '0.15s' }}>Find Your</span>{" "}
-                  <span className="hero-rise" style={{ animationDelay: '0.23s' }}>Life Partner</span>{" "}
-                  <span className="hero-rise" style={{ animationDelay: '0.31s' }}>with</span>
+                  <span className="hero-rise" style={{ animationDelay: '0.15s' }}>Not Just</span>{" "}
+                  <span className="hero-rise" style={{ animationDelay: '0.23s' }}>a Match.</span>
                 </span>
                 <span className="block mt-0.5 sm:mt-1">
-                  <span className="hero-rise text-[#FF8917]" style={{ animationDelay: '0.39s' }}>Dignity,</span>{" "}
-                  <span className="hero-rise text-[#FF8917]" style={{ animationDelay: '0.47s' }}>Equality</span>{" "}
-                  <span className="hero-rise text-[#FF8917]" style={{ animationDelay: '0.54s' }}>&amp; Respect</span>
+                  <span className="hero-rise text-[#FF8917]" style={{ animationDelay: '0.35s' }}>A Relationship</span>{" "}
+                  <span className="hero-rise text-[#FF8917]" style={{ animationDelay: '0.47s' }}>That Matters.</span>
                 </span>
               </h1>
 
-              {/* Soft Subtitle - YouSpot Hero Sub Rise */}
+              {/* Brand Promise Subtitle */}
               <p 
-                className="hero-rise-block mt-2 sm:mt-2.5 text-xs sm:text-sm text-stone-200/90 font-light leading-relaxed max-w-lg mx-auto drop-shadow-sm"
-                style={{ animationDelay: '0.62s' }}
+                className="hero-rise-block mt-2 sm:mt-2.5 text-xs sm:text-sm text-stone-200/95 font-light leading-relaxed max-w-lg mx-auto drop-shadow-sm"
+                style={{ animationDelay: '0.58s' }}
               >
-                Connect with thousands of verified brides and grooms with strict screening, mutual dignity, and complete privacy protection.
+                Where genuine people meet, families connect, and lifelong relationships begin.
               </p>
 
             </div>
@@ -320,14 +318,38 @@ export default function HomePage() {
                 <div>
                   <button
                     type="submit"
-                    className="smooth-btn w-full bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all cursor-pointer"
+                    className="smooth-btn w-full bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all cursor-pointer"
                   >
-                    <span>Let's Begin</span>
+                    <span>Find My Match</span>
                     <ChevronRight className="w-4 h-4 stroke-[2.5]" />
                   </button>
                 </div>
 
               </form>
+            </div>
+
+            {/* 3 Prominent Quick-Action CTAs */}
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/register"
+                className="smooth-btn inline-flex items-center gap-2 bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold px-5 py-2.5 rounded-full text-xs shadow-md transition"
+              >
+                <span>Register Free</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/plans"
+                className="smooth-btn inline-flex items-center gap-2 bg-[#250606] hover:bg-[#2E0808] border border-[#FF8917]/50 text-white font-bold px-5 py-2.5 rounded-full text-xs transition"
+              >
+                <span>Explore Membership Plans</span>
+              </Link>
+              <Link
+                href="/personal-matchmaker"
+                className="smooth-btn inline-flex items-center gap-2 bg-[#250606] hover:bg-[#FF8917]/15 border border-[#FF8917] text-[#FF8917] font-bold px-5 py-2.5 rounded-full text-xs transition"
+              >
+                <PhoneCall className="w-3.5 h-3.5" />
+                <span>Speak to a Matchmaking Expert</span>
+              </Link>
             </div>
 
           </div>
@@ -399,58 +421,73 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          WHY REGISTER WITH AASHIRWAAD (TRUST PILLARS)
+          AASHIRWAAD TRUST FRAMEWORK (TRANSPARENT VERIFICATION TIERS)
       ========================================================================== */}
       <section className="py-16 bg-[#250606] border-y border-[#FF8917]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
+            <div className="text-xs uppercase tracking-widest text-[#FF8917] font-bold mb-2">
+              Aashirwaad Trust Framework
+            </div>
             <h2 className="font-cinzel text-3xl font-bold text-white">
-              Why Register on Aashirwaad Weddings?
+              Privacy &amp; Verification Built Into Every Step
             </h2>
             <p className="text-stone-300 text-sm mt-2">
-              India's trusted platform championing respectful matrimonial alliances and all-in-one wedding coordination.
+              Verification badges are displayed only after the relevant check is completed by our screening desk.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             
-            <div className="p-6 rounded-2xl bg-[#260606] border border-[#FF8917]/30 shadow-2xs">
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#FF8917]/15 text-[#FF8917] flex items-center justify-center mb-4">
+            <div className="p-6 rounded-2xl bg-[#1A0202] border border-[#FF8917]/30 shadow-2xs">
+              <div className="w-12 h-12 mx-auto rounded-full bg-[#FF8917]/15 text-[#FF8917] flex items-center justify-center mb-3">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h4 className="text-base font-bold text-white mb-1">100% ID Screening</h4>
+              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF8917]/20 text-[#FF8917] mb-2">
+                Core Check
+              </span>
+              <h4 className="text-base font-bold text-white mb-1">Mobile Verified</h4>
               <p className="text-xs text-stone-300 leading-relaxed">
-                Govt ID &amp; mobile OTP verified profiles to prevent fake registrations and commercial brokers.
+                Active mobile screening and confirmation before profiles go live to matches.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#1A0202] border border-[#FF8917]/25 shadow-2xs">
-              <div className="w-12 h-12 mx-auto rounded-full bg-rose-100 text-[#FF8917] flex items-center justify-center mb-4">
-                <Heart className="w-6 h-6" />
-              </div>
-              <h4 className="text-base font-bold text-white mb-1">Mutual Dignity &amp; Respect</h4>
-              <p className="text-xs text-stone-300 leading-relaxed">
-                Families who pledge equality, transparent arrangements, and mutual respect.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#1A0202] border border-[#FF8917]/25 shadow-2xs">
-              <div className="w-12 h-12 mx-auto rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
+            <div className="p-6 rounded-2xl bg-[#1A0202] border border-[#FF8917]/30 shadow-2xs">
+              <div className="w-12 h-12 mx-auto rounded-full bg-[#FF8917]/15 text-[#FF8917] flex items-center justify-center mb-3">
                 <Lock className="w-6 h-6" />
               </div>
-              <h4 className="text-base font-bold text-white mb-1">100% Privacy Control</h4>
+              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF8917]/20 text-[#FF8917] mb-2">
+                Core Check
+              </span>
+              <h4 className="text-base font-bold text-white mb-1">Identity Checked</h4>
               <p className="text-xs text-stone-300 leading-relaxed">
-                Control who views your photos and contact information with custom permission controls.
+                Government ID review to deter fake profiles, impersonation, and commercial brokers.
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-[#1A0202] border border-[#FF8917]/25 shadow-2xs">
-              <div className="w-12 h-12 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
-                <Building2 className="w-6 h-6" />
+              <div className="w-12 h-12 mx-auto rounded-full bg-[#FF8917]/10 text-[#FF8917] flex items-center justify-center mb-3">
+                <Award className="w-6 h-6" />
               </div>
-              <h4 className="text-base font-bold text-white mb-1">All-In-One Weddings</h4>
+              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2C0808] text-stone-300 mb-2">
+                Optional Badge
+              </span>
+              <h4 className="text-base font-bold text-white mb-1">Education / Career Checked</h4>
               <p className="text-xs text-stone-300 leading-relaxed">
-                Banquet halls, Vedic pandals, catering packages, and photography in one trusted ecosystem.
+                Optional academic and employment verification for higher family confidence.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-[#1A0202] border border-[#FF8917]/25 shadow-2xs">
+              <div className="w-12 h-12 mx-auto rounded-full bg-[#FF8917]/10 text-[#FF8917] flex items-center justify-center mb-3">
+                <Users className="w-6 h-6" />
+              </div>
+              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2C0808] text-stone-300 mb-2">
+                Optional Badge
+              </span>
+              <h4 className="text-base font-bold text-white mb-1">Family Reference Checked</h4>
+              <p className="text-xs text-stone-300 leading-relaxed">
+                Personal relationship manager consultation with parents for dignified introductions.
               </p>
             </div>
 
@@ -459,16 +496,19 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          SUCCESS STORIES
+          ILLUSTRATIVE MEMBER JOURNEYS
       ========================================================================== */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="text-xs uppercase tracking-widest text-[#FF8917] font-bold mb-2">
-            Real Couples, Real Happiness
+            Illustrative Member Experiences
           </div>
           <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-white">
             Matched with Dignity &amp; Respect
           </h2>
+          <p className="text-[11px] text-stone-400 mt-1.5">
+            Sample community stories shown for demonstration. Real member stories are published only with explicit couple consent.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
