@@ -370,7 +370,7 @@ function RegisterContent() {
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
             <img 
-              src="/aashirwaad-matrimony/logo.png?v=7" 
+              src="/aashirwaad-matrimony/logo-royal.svg" 
               alt="AASHIRWAAD Matrimony" 
               className="h-10 sm:h-11 w-auto object-contain"
             />

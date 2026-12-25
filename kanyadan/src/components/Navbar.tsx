@@ -74,14 +74,12 @@ export default function Navbar() {
       <div className="bg-[#FFFDF9]/95 backdrop-blur-md py-2.5 px-3 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="bg-[#8B1E3F] rounded-xl px-2.5 py-1 shadow-xs">
-              <img
-                src="/aashirwaad-matrimony/logo.png?v=7"
-                alt="AASHIRWAAD Matrimony"
-                className="h-9 sm:h-10 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
-              />
-            </div>
+          <Link href="/" className="flex items-center gap-2 shrink-0 group">
+            <img
+              src="/aashirwaad-matrimony/logo-royal.svg"
+              alt="AASHIRWAAD Matrimony"
+              className="h-11 sm:h-12 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
+            />
           </Link>
 
           {/* Desktop Navigation */}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" fill="none" role="img" aria-label="AASHIRWAAD Matrimony">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D8AF47"/>
+      <stop offset="50%" stop-color="#B8891F"/>
+      <stop offset="100%" stop-color="#E5C36A"/>
+    </linearGradient>
+    <linearGradient id="maroonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9E2248"/>
+      <stop offset="100%" stop-color="#6E1530"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Royal Laurel & Double Ring Emblem -->
+  <g transform="translate(180, 44)">
+    <!-- Outer & Inner Gold Rings -->
+    <circle cx="0" cy="0" r="34" stroke="url(#goldGrad)" stroke-width="2.2" fill="#FFFDF9"/>
+    <circle cx="0" cy="0" r="29" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="2 2" opacity="0.85"/>
+
+    <!-- Left Laurel Arc -->
+    <path d="M-36,14 C-44,2 -44,-14 -34,-26" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <ellipse cx="-42" cy="6" rx="4.5" ry="2.2" transform="rotate(-35 -42 6)" fill="url(#goldGrad)"/>
+    <ellipse cx="-44" cy="-4" rx="4.5" ry="2.2" transform="rotate(-10 -44 -4)" fill="url(#goldGrad)"/>
+    <ellipse cx="-42" cy="-14" rx="4.5" ry="2.2" transform="rotate(20 -42 -14)" fill="url(#goldGrad)"/>
+    <ellipse cx="-37" cy="-23" rx="4" ry="2" transform="rotate(42 -37 -23)" fill="url(#goldGrad)"/>
+
+    <!-- Right Laurel Arc -->
+    <path d="M36,14 C44,2 44,-14 34,-26" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <ellipse cx="42" cy="6" rx="4.5" ry="2.2" transform="rotate(35 42 6)" fill="url(#goldGrad)"/>
+    <ellipse cx="44" cy="-4" rx="4.5" ry="2.2" transform="rotate(10 44 -4)" fill="url(#goldGrad)"/>
+    <ellipse cx="42" cy="-14" rx="4.5" ry="2.2" transform="rotate(-20 42 -14)" fill="url(#goldGrad)"/>
+    <ellipse cx="37" cy="-23" rx="4" ry="2" transform="rotate(-42 37 -23)" fill="url(#goldGrad)"/>
+
+    <!-- Top Crown Diamond -->
+    <polygon points="0,-39 4,-34 0,-29 -4,-34" fill="url(#maroonGrad)"/>
+
+    <!-- Monogram AM -->
+    <text x="0" y="9" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" letter-spacing="-1.5" fill="url(#maroonGrad)">AM</text>
+  </g>
+
+  <!-- Brand Wordmark: AASHIRWAAD -->
+  <text x="180" y="108" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" letter-spacing="4.5" fill="url(#maroonGrad)">AASHIRWAAD</text>
+
+  <!-- Ornamental Divider + Subtitle: Matrimony -->
+  <line x1="68" y1="129" x2="122" y2="129" stroke="url(#goldGrad)" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="180" y="134" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic" font-weight="600" letter-spacing="1.2" fill="url(#goldGrad)">Matrimony</text>
+  <line x1="238" y1="129" x2="292" y2="129" stroke="url(#goldGrad)" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Bottom Center Gold Diamond -->
+  <polygon points="180,141 184,145 180,149 176,145" fill="url(#goldGrad)"/>
+</svg>

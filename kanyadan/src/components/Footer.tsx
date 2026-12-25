@@ -8,11 +8,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-12">
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link href="/" className="inline-block bg-[#8B1E3F] rounded-xl px-3 py-1.5 shadow-xs">
+            <Link href="/" className="inline-block">
               <img
-                src="/aashirwaad-matrimony/logo.png?v=7"
+                src="/aashirwaad-matrimony/logo-royal.svg"
                 alt="AASHIRWAAD Matrimony"
-                className="h-11 w-auto object-contain"
+                className="h-14 w-auto object-contain"
               />
             </Link>
             <p className="text-xs text-[#8B1E3F] font-bold tracking-wide">
