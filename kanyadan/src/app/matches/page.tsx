@@ -274,26 +274,26 @@ function MatchesContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#1A0202] text-white py-10 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#FFFDF9] text-white py-10 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-2 bg-[#250606] border border-[#FF8917]/40 text-[#FF8917] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2.5">
+            <div className="inline-flex items-center gap-2 bg-white border border-[#E2CEB8] text-[#8B1E3F] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2.5">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Trusted Matchmaking &amp; Family Introductions</span>
             </div>
-            <h1 className="font-cinzel text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h1 className="font-cinzel text-3xl sm:text-4xl font-extrabold text-[#2B1B17] tracking-tight">
               {zoneHeading}
             </h1>
-            <p className="text-stone-300 text-sm mt-1.5 max-w-2xl">
+            <p className="text-[#5C433B] text-sm mt-1.5 max-w-2xl">
               Filter prospective brides and grooms by Zone, Religion, Caste, Mother Tongue, City, Profession, and Wedding Budget. Subscribe to unlock full profile details and contact information.
             </p>
           </div>
 
           <Link
             href="/plans"
-            className="smooth-btn shrink-0 inline-flex items-center justify-center gap-2 bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold px-5 py-3 rounded-xl text-sm shadow-[0_0_20px_rgba(255,137,23,0.35)] transition"
+            className="smooth-btn shrink-0 inline-flex items-center justify-center gap-2 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold px-5 py-3 rounded-xl text-sm shadow-[0_0_20px_rgba(255,137,23,0.35)] transition"
           >
             <Crown className="w-4 h-4" />
             <span>Subscribe to Unlock Profiles</span>
@@ -314,8 +314,8 @@ function MatchesContent() {
               onClick={() => setZone(tab.id)}
               className={`px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer border ${
                 zone === tab.id
-                  ? "bg-[#FF8917] text-[#1A0202] border-[#FF8917] shadow-md"
-                  : "bg-[#250606] text-stone-200 border-[#FF8917]/30 hover:border-[#FF8917]"
+                  ? "bg-[#8B1E3F] text-white border-[#8B1E3F] shadow-md"
+                  : "bg-white text-[#2B1B17] border-[#E8D7C3] hover:border-[#8B1E3F]"
               }`}
             >
               {tab.label}
@@ -323,23 +323,23 @@ function MatchesContent() {
           ))}
           <Link
             href="/community-wedding"
-            className="ml-auto text-xs font-bold text-[#FF8917] hover:underline"
+            className="ml-auto text-xs font-bold text-[#8B1E3F] hover:underline"
           >
             Register for Community Wedding →
           </Link>
         </div>
 
         {/* Jeevansathi-Style Multi-Filter Window */}
-        <div className="bg-[#250606] border border-[#FF8917]/35 rounded-3xl p-5 sm:p-6 shadow-xl mb-10">
+        <div className="bg-white border border-[#DFCBB5] rounded-3xl p-5 sm:p-6 shadow-xl mb-10">
           <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#FF8917]">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#8B1E3F]">
               <SlidersHorizontal className="w-4 h-4" />
               <span>Filter Profiles By Preferences</span>
             </div>
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-stone-300 hover:text-[#FF8917] transition cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#5C433B] hover:text-[#8B1E3F] transition cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filters</span>
@@ -349,13 +349,13 @@ function MatchesContent() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
             {/* Seeking */}
             <div>
-              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                 I am Seeking
               </label>
               <select
                 value={lookingFor}
                 onChange={(e) => setLookingFor(e.target.value)}
-                className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">Bride &amp; Groom (All)</option>
                 <option value="Bride">Bride</option>
@@ -365,13 +365,13 @@ function MatchesContent() {
 
             {/* Religion */}
             <div>
-              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                 Religion
               </label>
               <select
                 value={religion}
                 onChange={(e) => setReligion(e.target.value)}
-                className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">All Religions</option>
                 {BROWSE_FILTER_MENU.Religion.map((r) => (
@@ -384,13 +384,13 @@ function MatchesContent() {
 
             {/* Caste */}
             <div>
-              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                 Caste / Community
               </label>
               <select
                 value={caste}
                 onChange={(e) => setCaste(e.target.value)}
-                className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">All Castes</option>
                 {BROWSE_FILTER_MENU.Caste.map((c) => (
@@ -403,13 +403,13 @@ function MatchesContent() {
 
             {/* Mother Tongue */}
             <div>
-              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                 Mother Tongue
               </label>
               <select
                 value={motherTongue}
                 onChange={(e) => setMotherTongue(e.target.value)}
-                className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">All Languages</option>
                 {BROWSE_FILTER_MENU["Mother Tongue"].map((m) => (
@@ -422,13 +422,13 @@ function MatchesContent() {
 
             {/* City */}
             <div>
-              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                 City
               </label>
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">All Cities</option>
                 {BROWSE_FILTER_MENU.City.map((c) => (
@@ -441,13 +441,13 @@ function MatchesContent() {
 
             {/* Occupation */}
             <div>
-              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                 Occupation
               </label>
               <select
                 value={occupation}
                 onChange={(e) => setOccupation(e.target.value)}
-                className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">All Professions</option>
                 {BROWSE_FILTER_MENU.Occupation.map((o) => (
@@ -460,13 +460,13 @@ function MatchesContent() {
 
             {/* Wedding Budget */}
             <div>
-              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                 Wedding Budget
               </label>
               <select
                 value={budgetFilter}
                 onChange={(e) => setBudgetFilter(e.target.value)}
-                className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">Any Wedding Budget</option>
                 <option value="under15">Up to ₹15 Lakhs</option>
@@ -477,14 +477,14 @@ function MatchesContent() {
 
             {/* Age Range */}
             <div>
-              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+              <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                 Age Range ({minAge} - {maxAge} Yrs)
               </label>
               <div className="flex items-center gap-1.5">
                 <select
                   value={minAge}
                   onChange={(e) => setMinAge(Number(e.target.value))}
-                  className="w-1/2 bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-2 py-2.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                  className="w-1/2 bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-2 py-2.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                 >
                   {[18, 20, 21, 22, 24, 25, 27, 29, 31, 34].map((a) => (
                     <option key={a} value={a}>
@@ -492,11 +492,11 @@ function MatchesContent() {
                     </option>
                   ))}
                 </select>
-                <span className="text-xs text-stone-400">to</span>
+                <span className="text-xs text-[#7A5E54]">to</span>
                 <select
                   value={maxAge}
                   onChange={(e) => setMaxAge(Number(e.target.value))}
-                  className="w-1/2 bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-2 py-2.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                  className="w-1/2 bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-2 py-2.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                 >
                   {[24, 26, 28, 30, 32, 34, 36, 40, 45].map((a) => (
                     <option key={a} value={a}>
@@ -509,24 +509,24 @@ function MatchesContent() {
           </div>
 
           {/* Toggle for Complete Advanced Filters (Height, Marital Status, Country/NRI, State, Education, Diet, Manglik, Photo) */}
-          <div className="mt-4 pt-3 border-t border-[#FF8917]/20">
+          <div className="mt-4 pt-3 border-t border-[#E8D7C3]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => setShowAdvancedFilters((prev) => !prev)}
-                className="text-xs font-bold text-[#FF8917] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#8B1E3F] hover:underline cursor-pointer"
               >
                 {showAdvancedFilters
                   ? "− Hide Advanced Filters"
                   : "+ More Filters (Marital Status, Height, Country/NRI, State, Education, Diet, Manglik)"}
               </button>
 
-              <label className="inline-flex items-center gap-2 text-xs text-stone-200 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs text-[#2B1B17] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={withPhotoOnly}
                   onChange={(e) => setWithPhotoOnly(e.target.checked)}
-                  className="accent-[#FF8917] rounded"
+                  className="accent-[#8B1E3F] rounded"
                 />
                 <span>Profiles with Photo Only</span>
               </label>
@@ -535,13 +535,13 @@ function MatchesContent() {
             {showAdvancedFilters && (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5 mt-4">
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                     Marital Status
                   </label>
                   <select
                     value={maritalStatus}
                     onChange={(e) => setMaritalStatus(e.target.value)}
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                    className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                   >
                     <option value="All">Any Marital Status</option>
                     <option value="Never Married">Never Married</option>
@@ -552,25 +552,25 @@ function MatchesContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                     Height Range
                   </label>
                   <div className="flex items-center gap-1.5">
                     <select
                       value={minHeight}
                       onChange={(e) => setMinHeight(e.target.value)}
-                      className="w-1/2 bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-2 py-2 text-xs text-white"
+                      className="w-1/2 bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-2 py-2 text-xs text-white"
                     >
                       <option value="All">Min</option>
                       {["4' 8\"", "5' 0\"", "5' 2\"", "5' 4\"", "5' 6\"", "5' 8\"", "5' 10\"", "6' 0\""].map((h) => (
                         <option key={h} value={h}>{h}</option>
                       ))}
                     </select>
-                    <span className="text-xs text-stone-400">to</span>
+                    <span className="text-xs text-[#7A5E54]">to</span>
                     <select
                       value={maxHeight}
                       onChange={(e) => setMaxHeight(e.target.value)}
-                      className="w-1/2 bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-2 py-2 text-xs text-white"
+                      className="w-1/2 bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-2 py-2 text-xs text-white"
                     >
                       <option value="All">Max</option>
                       {["5' 4\"", "5' 6\"", "5' 8\"", "5' 10\"", "6' 0\"", "6' 2\"", "6' 4\""].map((h) => (
@@ -581,13 +581,13 @@ function MatchesContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                     Country / NRI
                   </label>
                   <select
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2 text-xs text-white"
                   >
                     <option value="All">Any Country</option>
                     <option value="India">India</option>
@@ -601,13 +601,13 @@ function MatchesContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                     State
                   </label>
                   <select
                     value={stateFilter}
                     onChange={(e) => setStateFilter(e.target.value)}
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2 text-xs text-white"
                   >
                     <option value="All">All States</option>
                     {BROWSE_FILTER_MENU.State.map((st) => (
@@ -617,13 +617,13 @@ function MatchesContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                     Education
                   </label>
                   <select
                     value={educationFilter}
                     onChange={(e) => setEducationFilter(e.target.value)}
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2 text-xs text-white"
                   >
                     <option value="All">Any Education</option>
                     <option value="B.Tech">B.Tech / Engineering</option>
@@ -636,13 +636,13 @@ function MatchesContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                     Diet / Food Habits
                   </label>
                   <select
                     value={diet}
                     onChange={(e) => setDiet(e.target.value)}
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2 text-xs text-white"
                   >
                     <option value="All">Any Diet</option>
                     <option value="Veg">Vegetarian</option>
@@ -654,13 +654,13 @@ function MatchesContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                     Manglik / Horoscope
                   </label>
                   <select
                     value={manglik}
                     onChange={(e) => setManglik(e.target.value)}
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2 text-xs text-white"
                   >
                     <option value="All">Doesn&apos;t Matter</option>
                     <option value="Non-Manglik">Non-Manglik</option>
@@ -669,13 +669,13 @@ function MatchesContent() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
+                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#8B1E3F] mb-1">
                     College / Institution
                   </label>
                   <select
                     value={college}
                     onChange={(e) => setCollege(e.target.value)}
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2 text-xs text-white"
                   >
                     <option value="All">Any College</option>
                     {BROWSE_FILTER_MENU.College.map((c) => (
@@ -690,44 +690,44 @@ function MatchesContent() {
 
         {/* Results Info & Wedding Budget Sort Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-stone-200">
-            <Search className="w-4 h-4 text-[#FF8917]" />
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#2B1B17]">
+            <Search className="w-4 h-4 text-[#8B1E3F]" />
             <span>
-              Showing <strong className="text-[#FF8917]">{matchedProfiles.length}</strong> matching preview profiles
+              Showing <strong className="text-[#8B1E3F]">{matchedProfiles.length}</strong> matching preview profiles
             </span>
           </div>
           <div className="flex items-center gap-3 flex-wrap">
             <div className="flex items-center gap-1.5 text-xs">
-              <span className="text-stone-400 font-semibold">Sort by:</span>
+              <span className="text-[#7A5E54] font-semibold">Sort by:</span>
               <select
                 value={budgetSort}
                 onChange={(e) =>
                   setBudgetSort(e.target.value as "featured" | "low-high" | "high-low")
                 }
-                className="bg-[#250606] border border-[#FF8917]/35 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#FF8917]"
+                className="bg-white border border-[#DFCBB5] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#8B1E3F]"
               >
                 <option value="featured">Weekly Featured First</option>
                 <option value="low-high">Wedding Budget: Low to High</option>
                 <option value="high-low">Wedding Budget: High to Low</option>
               </select>
             </div>
-            <span className="text-xs text-stone-400 flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-[#FF8917]" />
+            <span className="text-xs text-[#7A5E54] flex items-center gap-1.5">
+              <Lock className="w-3.5 h-3.5 text-[#8B1E3F]" />
               Details blurred until subscription
             </span>
           </div>
         </div>
 
         {safetyNotice && (
-          <div className="mb-5 bg-[#250606] border border-[#FF8917]/50 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-xs text-stone-200">
+          <div className="mb-5 bg-white border border-[#8B1E3F]/40 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-xs text-[#2B1B17]">
             <span className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#FF8917] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#8B1E3F] shrink-0" />
               <span>{safetyNotice}</span>
             </span>
             <button
               type="button"
               onClick={() => setSafetyNotice("")}
-              className="text-stone-400 hover:text-[#FF8917] font-bold shrink-0 cursor-pointer"
+              className="text-[#7A5E54] hover:text-[#8B1E3F] font-bold shrink-0 cursor-pointer"
             >
               Dismiss
             </button>
@@ -743,24 +743,24 @@ function MatchesContent() {
             return (
             <div
               key={profile.id}
-              className="smooth-hover bg-[#250606] border border-[#FF8917]/30 hover:border-[#FF8917] rounded-3xl overflow-hidden shadow-lg flex flex-col justify-between"
+              className="smooth-hover bg-white border border-[#E8D7C3] hover:border-[#8B1E3F] rounded-3xl overflow-hidden shadow-lg flex flex-col justify-between"
             >
               {/* Blurred Photo Header Area */}
               <div
                 className={`relative h-44 bg-gradient-to-br ${profile.avatarTint} flex items-center justify-center overflow-hidden`}
               >
                 {/* Silhouette Avatar (Hazy / Blurred) */}
-                <div className="w-24 h-24 rounded-full bg-white/15 blur-[6px] border-2 border-[#FF8917]/50 flex items-center justify-center text-3xl font-cinzel font-bold text-white/70 select-none">
+                <div className="w-24 h-24 rounded-full bg-white/15 blur-[6px] border-2 border-[#8B1E3F]/40 flex items-center justify-center text-3xl font-cinzel font-bold text-white/70 select-none">
                   {profile.gender === "Bride" ? "B" : "G"}
                 </div>
 
                 {/* Top Badges */}
                 <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                  <span className="bg-[#1A0202]/90 border border-[#FF8917]/50 text-[#FF8917] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                  <span className="bg-white/95 border border-[#8B1E3F]/40 text-[#8B1E3F] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
                     {zoneBadgeLabel(profile.zone)}
                   </span>
                   {profile.weeklyFeatured && (
-                    <span className="bg-[#FF8917] text-[#1A0202] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full flex items-center gap-1">
+                    <span className="bg-[#8B1E3F] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full flex items-center gap-1">
                       <Sparkles className="w-3 h-3" />
                       Weekly Featured
                     </span>
@@ -768,8 +768,8 @@ function MatchesContent() {
                 </div>
 
                 {/* Lock Pill */}
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#1A0202]/85 backdrop-blur-md border border-[#FF8917]/45 px-3 py-1 rounded-full text-[11px] font-semibold text-stone-200 flex items-center gap-1.5 whitespace-nowrap">
-                  <Lock className="w-3 h-3 text-[#FF8917]" />
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md border border-[#8B1E3F]/35 px-3 py-1 rounded-full text-[11px] font-semibold text-[#2B1B17] flex items-center gap-1.5 whitespace-nowrap">
+                  <Lock className="w-3 h-3 text-[#8B1E3F]" />
                   <span>Photo &amp; Contact Locked</span>
                 </div>
               </div>
@@ -778,57 +778,57 @@ function MatchesContent() {
               <div className="p-5 flex-grow flex flex-col justify-between space-y-4">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[11px] font-mono text-stone-400">
+                    <span className="text-[11px] font-mono text-[#7A5E54]">
                       ID: {profile.code}
                     </span>
-                    <span className="text-xs font-bold text-[#FF8917]">
+                    <span className="text-xs font-bold text-[#8B1E3F]">
                       {profile.gender} • {profile.age} Yrs • {profile.height}
                     </span>
                   </div>
 
                   {/* Blurred Name */}
-                  <h3 className="text-lg font-extrabold text-white blur-[5px] select-none pointer-events-none">
+                  <h3 className="text-lg font-extrabold text-[#2B1B17] blur-[5px] select-none pointer-events-none">
                     {profile.fullName}
                   </h3>
 
                   {/* Visible High-Level Filter Match Tags */}
                   <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
-                    <span className="bg-[#2C0808] border border-[#FF8917]/25 text-stone-200 px-2.5 py-0.5 rounded-md">
+                    <span className="bg-[#F9F2E8] border border-[#E8D7C3] text-[#2B1B17] px-2.5 py-0.5 rounded-md">
                       {profile.religion} • {profile.caste}
                     </span>
-                    <span className="bg-[#2C0808] border border-[#FF8917]/25 text-stone-200 px-2.5 py-0.5 rounded-md">
+                    <span className="bg-[#F9F2E8] border border-[#E8D7C3] text-[#2B1B17] px-2.5 py-0.5 rounded-md">
                       {profile.motherTongue}
                     </span>
-                    <span className="bg-[#2C0808] border border-[#FF8917]/25 text-stone-200 px-2.5 py-0.5 rounded-md inline-flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[#FF8917]" />
+                    <span className="bg-[#F9F2E8] border border-[#E8D7C3] text-[#2B1B17] px-2.5 py-0.5 rounded-md inline-flex items-center gap-1">
+                      <MapPin className="w-3 h-3 text-[#8B1E3F]" />
                       {profile.city}
                     </span>
                   </div>
 
                   {/* Hazy / Blurred Sensitive Details */}
-                  <div className="mt-4 bg-[#1A0202]/70 border border-[#FF8917]/20 rounded-2xl p-3.5 space-y-2 relative overflow-hidden">
-                    <div className="blur-[5px] select-none pointer-events-none space-y-1.5 text-xs text-stone-300">
+                  <div className="mt-4 bg-[#F9F2E8] border border-[#E8D7C3] rounded-2xl p-3.5 space-y-2 relative overflow-hidden">
+                    <div className="blur-[5px] select-none pointer-events-none space-y-1.5 text-xs text-[#5C433B]">
                       <div className="flex items-center gap-1.5">
-                        <GraduationCap className="w-3.5 h-3.5 text-[#FF8917] shrink-0" />
+                        <GraduationCap className="w-3.5 h-3.5 text-[#8B1E3F] shrink-0" />
                         <span>{profile.education}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Briefcase className="w-3.5 h-3.5 text-[#FF8917] shrink-0" />
+                        <Briefcase className="w-3.5 h-3.5 text-[#8B1E3F] shrink-0" />
                         <span>
                           {profile.occupation} • {profile.annualIncome}
                         </span>
                       </div>
-                      <p className="text-[11px] text-stone-400">
+                      <p className="text-[11px] text-[#7A5E54]">
                         {profile.familySummary}
                       </p>
-                      <p className="text-[11px] text-stone-400">
+                      <p className="text-[11px] text-[#7A5E54]">
                         Wedding Budget: ₹{profile.weddingBudgetMinLakhs}L – ₹
                         {profile.weddingBudgetMaxLakhs}L
                       </p>
                     </div>
 
-                    <div className="absolute inset-0 flex items-center justify-center bg-[#1A0202]/35">
-                      <span className="bg-[#1A0202]/95 border border-[#FF8917]/60 text-[#FF8917] text-[11px] font-bold px-3 py-1 rounded-full flex items-center gap-1.5 shadow-md">
+                    <div className="absolute inset-0 flex items-center justify-center bg-white/60">
+                      <span className="bg-white/95 border border-[#8B1E3F]/45 text-[#8B1E3F] text-[11px] font-bold px-3 py-1 rounded-full flex items-center gap-1.5 shadow-md">
                         <Lock className="w-3 h-3" />
                         Subscribe to View Full Details
                       </span>
@@ -836,12 +836,12 @@ function MatchesContent() {
                   </div>
 
                   {/* Compatibility Score Breakdown */}
-                  <div className="mt-3.5 bg-[#1A0202]/80 border border-[#FF8917]/25 rounded-2xl p-3 space-y-2">
+                  <div className="mt-3.5 bg-[#F9F2E8] border border-[#E8D7C3] rounded-2xl p-3 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#7A5E54]">
                         Preference Compatibility
                       </span>
-                      <span className="text-xs font-extrabold text-[#FF8917] bg-[#FF8917]/15 border border-[#FF8917]/40 px-2 py-0.5 rounded-full">
+                      <span className="text-xs font-extrabold text-[#8B1E3F] bg-[#F9F2E8] border border-[#E2CEB8] px-2 py-0.5 rounded-full">
                         {compat.overall}% Match
                       </span>
                     </div>
@@ -853,20 +853,20 @@ function MatchesContent() {
                         { label: "Personal Values", val: compat.values },
                       ].map((metric) => (
                         <div key={metric.label}>
-                          <div className="flex justify-between text-stone-300 mb-0.5">
+                          <div className="flex justify-between text-[#5C433B] mb-0.5">
                             <span>{metric.label}</span>
                             <span className="font-bold text-white">{metric.val}%</span>
                           </div>
-                          <div className="h-1 bg-[#2C0808] rounded-full overflow-hidden">
+                          <div className="h-1 bg-[#F9F2E8] rounded-full overflow-hidden">
                             <div
-                              className="h-full bg-[#FF8917] rounded-full"
+                              className="h-full bg-[#8B1E3F] rounded-full"
                               style={{ width: `${metric.val}%` }}
                             />
                           </div>
                         </div>
                       ))}
                     </div>
-                    <p className="text-[9px] text-stone-500 leading-snug">
+                    <p className="text-[9px] text-[#7A5E54] leading-snug">
                       Illustrative preference score — not a guarantee of compatibility.
                     </p>
                   </div>
@@ -877,7 +877,7 @@ function MatchesContent() {
                   <div className="flex gap-2">
                     <Link
                       href="/plans"
-                      className="smooth-btn flex-1 bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition"
+                      className="smooth-btn flex-1 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition"
                     >
                       <Lock className="w-3.5 h-3.5" />
                       <span>Unlock Profile</span>
@@ -887,11 +887,11 @@ function MatchesContent() {
                       onClick={() => handleExpressInterest(profile.id, profile.code)}
                       className={`border py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 transition cursor-pointer ${
                         isExpressed
-                          ? "border-[#FF8917] bg-[#FF8917]/20 text-[#FF8917]"
-                          : "border-[#FF8917]/40 hover:border-[#FF8917] bg-[#2C0808] text-stone-100"
+                          ? "border-[#8B1E3F] bg-[#8B1E3F]/10 text-[#8B1E3F]"
+                          : "border-[#E2CEB8] hover:border-[#8B1E3F] bg-[#F9F2E8] text-[#2B1B17]"
                       }`}
                     >
-                      <Heart className="w-3.5 h-3.5 text-[#FF8917]" />
+                      <Heart className="w-3.5 h-3.5 text-[#8B1E3F]" />
                       <span>{isExpressed ? "Interest Sent" : "Express Interest"}</span>
                     </button>
                   </div>
@@ -900,7 +900,7 @@ function MatchesContent() {
                       type="button"
                       onClick={() => toggleShortlist(profile.id, profile.code)}
                       className={`inline-flex items-center gap-1 font-semibold transition cursor-pointer ${
-                        isShortlisted ? "text-[#FF8917]" : "text-stone-400 hover:text-[#FF8917]"
+                        isShortlisted ? "text-[#8B1E3F]" : "text-[#7A5E54] hover:text-[#8B1E3F]"
                       }`}
                     >
                       <Bookmark className="w-3.5 h-3.5" />
@@ -909,7 +909,7 @@ function MatchesContent() {
                     <button
                       type="button"
                       onClick={() => handleBlockReport(profile.id, profile.code)}
-                      className="inline-flex items-center gap-1 text-stone-500 hover:text-red-400 transition cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[#7A5E54] hover:text-red-400 transition cursor-pointer"
                     >
                       <Flag className="w-3 h-3" />
                       <span>Block / Report</span>
@@ -923,16 +923,16 @@ function MatchesContent() {
         </div>
 
         {/* Bottom Spotlight Note + Personal Matchmaker CTA */}
-        <div className="mt-10 bg-[#250606] border border-[#FF8917]/40 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div className="mt-10 bg-white border border-[#E2CEB8] rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#FF8917]/15 border border-[#FF8917]/40 text-[#FF8917] flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#F9F2E8] border border-[#E2CEB8] text-[#8B1E3F] flex items-center justify-center shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white">
+              <h3 className="text-lg font-bold text-[#2B1B17]">
                 Prefer a Dedicated Human Matchmaker?
               </h3>
-              <p className="text-xs sm:text-sm text-stone-300 mt-1 max-w-2xl">
+              <p className="text-xs sm:text-sm text-[#5C433B] mt-1 max-w-2xl">
                 Our relationship managers manually shortlist compatible profiles, coordinate with families after mutual consent, and arrange introductions with full confidentiality.
               </p>
             </div>
@@ -940,14 +940,14 @@ function MatchesContent() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/personal-matchmaker"
-              className="smooth-btn bg-[#2C0808] hover:bg-[#3A0B0B] border border-[#FF8917]/50 text-[#FF8917] font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition"
+              className="smooth-btn bg-[#F9F2E8] hover:bg-[#F1E2D0] border border-[#8B1E3F]/40 text-[#8B1E3F] font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition"
             >
               <PhoneCall className="w-4 h-4" />
               <span>Speak to a Matchmaker</span>
             </Link>
             <Link
               href="/register"
-              className="smooth-btn bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold px-6 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition"
+              className="smooth-btn bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold px-6 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition"
             >
               <span>Register Your Profile</span>
               <ChevronRight className="w-4 h-4" />
@@ -963,7 +963,7 @@ export default function MatchesPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#1A0202] py-16 px-4 text-center text-sm text-stone-300">
+        <div className="min-h-screen bg-[#FFFDF9] py-16 px-4 text-center text-sm text-[#5C433B]">
           Loading matches...
         </div>
       }

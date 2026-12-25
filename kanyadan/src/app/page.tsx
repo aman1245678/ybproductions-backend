@@ -2,602 +2,575 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { 
-  Sparkles, 
-  ChevronDown,
-  ChevronRight,
-  ShieldCheck, 
-  Users, 
-  Building2, 
-  Store, 
-  Star,
-  Search,
-  CheckCircle2,
-  Lock,
-  Heart,
-  Calendar,
-  PhoneCall,
-  Award,
-  ArrowRight
-} from "lucide-react";
 import { useRouter } from "next/navigation";
+import {
+  ChevronRight,
+  ChevronDown,
+  ShieldCheck,
+  Lock,
+  Users,
+  Award,
+  PhoneCall,
+  Sparkles,
+  Calendar,
+  Flag,
+  HeartHandshake,
+  Compass,
+  BookOpen,
+  Star,
+} from "lucide-react";
 
 export default function HomePage() {
   const router = useRouter();
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
-  // Matchmaker quick search bar state (Shaadi.com pattern with respectful matrimonial vocab)
-  const [lookingFor, setLookingFor] = useState<"Bride" | "Groom">("Bride");
-  const [ageFrom, setAgeFrom] = useState(21);
-  const [ageTo, setAgeTo] = useState(28);
+  const [lookingFor, setLookingFor] = useState("Bride");
+  const [ageFrom, setAgeFrom] = useState("22");
+  const [ageTo, setAgeTo] = useState("30");
   const [religion, setReligion] = useState("Hindu");
   const [motherTongue, setMotherTongue] = useState("Hindi");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
+  const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push(`/matches?lookingFor=${encodeURIComponent(lookingFor)}&ageFrom=${ageFrom}&ageTo=${ageTo}&religion=${encodeURIComponent(religion)}&motherTongue=${encodeURIComponent(motherTongue)}`);
+    const params = new URLSearchParams({
+      lookingFor,
+      ageFrom,
+      ageTo,
+      religion,
+      motherTongue,
+    });
+    router.push(`/matches?${params.toString()}`);
   };
 
-  const toggleFaq = (index: number) => {
-    setActiveFaq(activeFaq === index ? null : index);
-  };
-
-  const quickActionButtons = [
+  const classifications = [
     {
-      titleLine1: "Find Your",
-      titleLine2: "Life Partner",
-      href: "/register",
-      iconBg: "bg-[#260606] text-[#FF8917]",
-      icon: (
-        <svg className="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M16 4C14.5 2 12 2 10.5 3.5C9 5 9 7.5 10.5 9L16 14L21.5 9C23 7.5 23 5 21.5 3.5C20 2 17.5 2 16 4Z" fill="currentColor" fillOpacity="0.15" stroke="currentColor"/>
-          <circle cx="16" cy="18" r="2.5" />
-          <path d="M11 28C11 25 13 23 16 23C19 23 21 25 21 28" />
-          <circle cx="8" cy="20" r="2" />
-          <path d="M4 28C4 26 5.5 24.5 8 24.5" />
-          <circle cx="24" cy="20" r="2" />
-          <path d="M28 28C28 26 26.5 24.5 24 24.5" />
-        </svg>
-      )
+      title: "REGULAR ZONE",
+      subtitle: "Thoughtful Everyday Family Matchmaking",
+      desc: "Designed for genuine individuals and families looking for compatible matches based on education, career, values, and location.",
+      cta: "Explore Regular Zone",
+      href: "/matches?zone=regular",
+      badge: "Most Active",
     },
     {
-      titleLine1: "Plan Your",
-      titleLine2: "Wedding",
-      href: "/plans",
-      iconBg: "bg-amber-100 text-amber-700",
-      icon: (
-        <svg className="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
-          <circle cx="12" cy="18" r="6.5" stroke="currentColor" />
-          <circle cx="20" cy="14" r="6.5" stroke="currentColor" />
-          <path d="M19 7.5L20 6L21 7.5" stroke="currentColor" strokeLinecap="round" />
-        </svg>
-      )
+      title: "PREMIUM ZONE",
+      subtitle: "Curated & Priority Introductions",
+      desc: "Higher-touch matchmaking with expanded connection limits, AstroConnect sessions, online events, and relationship manager guidance.",
+      cta: "Explore Premium Zone",
+      href: "/matches?zone=vip",
+      badge: "Priority",
     },
     {
-      titleLine1: "Book",
-      titleLine2: "Pandal & Halls",
-      href: "/vendors?category=PANDAL",
-      iconBg: "bg-teal-100 text-teal-700",
-      icon: (
-        <svg className="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M16 4L26 11H6L16 4Z" stroke="currentColor" strokeLinejoin="round" />
-          <circle cx="16" cy="4" r="1.5" fill="currentColor" />
-          <path d="M8 11V26M13 11V26M19 11V26M24 11V26" stroke="currentColor" strokeLinecap="round" />
-          <path d="M5 26H27" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      )
+      title: "SIMPLE WEDDINGS",
+      subtitle: "Graceful, Minimalist Celebrations",
+      desc: "For families who value meaningful rituals, intimacy, and dignified celebrations without unnecessary extravagance.",
+      cta: "Explore Simple Weddings",
+      href: "/matches?zone=simple",
+      badge: "Dignified",
     },
     {
-      titleLine1: "Choose",
-      titleLine2: "Trusted Vendors",
-      href: "/vendors",
-      iconBg: "bg-purple-100 text-purple-700",
-      icon: (
-        <svg className="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M5 12H27L25 6H7L5 12Z" stroke="currentColor" strokeLinejoin="round" />
-          <path d="M5 12C5 13.5 6.5 14.5 8 14.5C9.5 14.5 11 13.5 11 12C11 13.5 12.5 14.5 14 14.5C15.5 14.5 17 13.5 17 12C17 13.5 18.5 14.5 20 14.5C21.5 14.5 23 13.5 23 12C23 13.5 24.5 14.5 26 14.5C27.5 14.5 27 13.5 27 12" stroke="currentColor" />
-          <path d="M7 14.5V26H25V14.5" stroke="currentColor" />
-        </svg>
-      )
+      title: "GROUP / COMMUNITY WEDDINGS",
+      subtitle: "Samuhik Vivah with Full Respect",
+      desc: "Well-organized community wedding ceremonies bringing families together with shared hospitality, transparency, and joy.",
+      cta: "Join Community Weddings",
+      href: "/community-wedding",
+      badge: "Samuhik Vivah",
     },
-    {
-      titleLine1: "Capture",
-      titleLine2: "Your Moments",
-      href: "/packages",
-      iconBg: "bg-sky-100 text-sky-700",
-      icon: (
-        <svg className="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M6 10H10L12 7H20L22 10H26C27.1 10 28 10.9 28 12V24C28 25.1 27.1 26 26 26H6C4.9 26 4 25.1 4 24V12C4 10.9 4.9 10 6 10Z" stroke="currentColor" strokeLinejoin="round" />
-          <circle cx="16" cy="18" r="4.5" stroke="currentColor" />
-        </svg>
-      )
-    },
-    {
-      titleLine1: "Curated",
-      titleLine2: "Wedding Packages",
-      href: "/packages",
-      iconBg: "bg-rose-100 text-[#FF8917]",
-      icon: (
-        <svg className="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M5 13H27V17H5V13Z" stroke="currentColor" strokeLinejoin="round" />
-          <path d="M7 17V26C7 26.5 7.5 27 8 27H24C24.5 27 25 26.5 25 26V17" stroke="currentColor" strokeLinejoin="round" />
-          <path d="M16 13V27" stroke="currentColor" strokeLinecap="round" />
-        </svg>
-      )
-    }
   ];
 
-  const successStories = [
+  const services = [
     {
-      names: "Ananya & Rohan Verma",
-      city: "Patna & New Delhi",
-      story: "We connected on Aashirwaad Matrimony with total mutual respect and transparency. Both our families bonded over shared values and honesty. Truly the most dignified matrimonial experience.",
-      image: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
-      tag: "Curated Match"
+      title: "Matrimonial Services",
+      desc: "Structured matchmaking across Regular, Premium, Simple, and Community zones with privacy-first controls.",
+      href: "/matches",
     },
     {
-      names: "Priya & Sandeep Mishra",
-      city: "Lucknow, Uttar Pradesh",
-      story: "The profile screening and mobile confirmation ensured we met genuine families. From matchmaking to booking our wedding pandal and catering, everything was seamless.",
-      image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
-      tag: "Premium Match"
+      title: "Background Verification",
+      desc: "Multi-step screening including mobile & email confirmation, ID review, and optional education/family reference checks.",
+      href: "/about#verification",
     },
     {
-      names: "Kavita & Alok Jha",
-      city: "Darbhanga & Bengaluru",
-      story: "Finding a life partner who shares progressive values without financial pressure was our priority. Aashirwaad Weddings delivered on every promise. Highly recommended!",
-      image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80",
-      tag: "Happily Married"
-    }
+      title: "AstroConnect",
+      desc: "Connect with experienced astrologers for horoscope guidance and compatibility insights — included in Gold & Diamond or standalone.",
+      href: "/help-support?tab=matchmaking&service=AstroConnect",
+    },
+    {
+      title: "Wedding Management",
+      desc: "14 specialized wedding categories — from venues, décor, and catering to music band, mehndi, jewellery, and travel.",
+      href: "/venues",
+    },
+    {
+      title: "Marriage Counselling",
+      desc: "Confidential pre-marital and family counselling sessions to help couples build strong communication and alignment.",
+      href: "/help-support?tab=matchmaking&service=Marriage%20Counselling",
+    },
   ];
 
   const faqs = [
     {
-      q: "How does verification work on Aashirwaad Weddings?",
-      a: "Every candidate undergoes strict Government ID verification, phone verification, and manual screening by our team before their profile becomes visible to matches."
+      q: "How do I register and access my personal account page?",
+      a: "Complete our quick registration with mobile & email confirmation. Once registered, you get your own My Account Dashboard where you can edit your profile, upload a consent-protected family photo, manage your wishlist, accept/decline requests, and unlock the ChatBox upon mutual consent.",
     },
     {
-      q: "How do Mandap, Banquet Hall, and Catering Packages work?",
-      a: "Through our curated wedding packages, you can explore trusted banquet halls, authentic Vedic mandaps, floral themes, and customized catering menus with transparent itemized pricing."
+      q: "Why is there a ₹100/- nominal authentication charge?",
+      a: "A nominal charge of ₹100/- towards first bank details / debit card verification solely for the purpose of authentication applies to all registrations to deter fake profiles and ensure serious match seekers.",
     },
     {
-      q: "Can Venue Owners, Decorators, and Caterers join as Partners?",
-      a: "Yes! Banquet owners, mandap decorators, and caterers can register via our 'Vendor Partner' portal to connect directly with prospective families."
+      q: "How does the Consent-Gated Family Photo & ChatBox work?",
+      a: "Your family photo and direct chat remain locked by default. They become visible and active only after you explicitly press the Consent button for a specific match, while our Message Centre remains moderated by our admin team.",
     },
     {
-      q: "How is personal privacy and candidate contact info protected?",
-      a: "Personal phone numbers, addresses, and private details remain encrypted and are never shared publicly. Contact exchange occurs only with mutual family consent."
-    }
+      q: "Can I book AstroConnect or Marriage Counselling individually?",
+      a: "Yes! While Gold and Diamond plans include complimentary AstroConnect sessions, individual packages for both AstroConnect and Marriage Counselling are available via our Help & Support page.",
+    },
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#1A0202] text-white font-sans">
-      
-      {/* =========================================================================
-          HERO BANNER - HEROCONTENT WITH SUBTLE OVERLAY TEXT
-      ========================================================================== */}
-      <section className="relative w-full bg-[#1A0202] pb-3 overflow-hidden select-none">
-        
-        {/* Full-width Hero Container with Background Image & Subtle Content Overlay */}
-        <div className="relative w-full h-[400px] sm:h-[480px] md:h-[550px] lg:h-[620px] xl:h-[660px] overflow-hidden shadow-sm">
-          {/* Background Real Wedding Photograph */}
-          <img 
-            src="/aashirwaad-matrimony/herosection.jpg?v=3" 
-            alt="Aashirwaad Weddings Royal Couple" 
-            className="w-full h-full object-cover object-[center_22%] select-none"
-          />
+    <div className="flex flex-col min-h-screen bg-[#FFFDF9] text-[#2B1B17] font-sans">
+      {/* =====================================================================
+          1. HERO SECTION (Light Royal Maroon & Ivory Elegance)
+      ====================================================================== */}
+      <section className="relative w-full min-h-[540px] sm:min-h-[600px] flex items-end justify-center pt-16 sm:pt-24 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-no-repeat bg-[center_20%]"
+          style={{
+            backgroundImage: "url('/aashirwaad-matrimony/hero-wedding.jpg?v=5')",
+          }}
+        />
+        {/* Warm Royal Maroon-Ivory Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#3D0D1C]/92 via-[#5E142B]/55 to-[#2B1B17]/35" />
 
-          {/* Soft Gradient Overlay: darker at bottom for clean text contrast, completely transparent at top/center so faces stay clear */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+        <div className="relative z-10 w-full max-w-5xl mx-auto text-center space-y-5">
+          <div className="space-y-2.5 max-w-3xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 bg-white/95 text-[#8B1E3F] text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
+              Aashirwaad Matrimony
+            </span>
+            <h1 className="font-playfair text-3xl sm:text-5xl md:text-[54px] font-bold text-white leading-tight drop-shadow-md">
+              Not Just a Match.{" "}
+              <span className="text-[#F5D68E]">A Relationship That Matters.</span>
+            </h1>
+            <p className="text-sm sm:text-base text-[#FFFDF9]/90 font-normal max-w-2xl mx-auto">
+              Where genuine people meet, families connect with privacy and consent, and lifelong relationships begin.
+            </p>
+          </div>
 
-          {/* Subtle Overlay Content - Positioned comfortably at the bottom so the couple's faces are 100% visible and unobstructed */}
-          <div className="absolute inset-0 flex flex-col justify-end items-center text-center px-4 sm:px-6 lg:px-8 pb-14 sm:pb-16 md:pb-20 lg:pb-22 z-10">
-            <div className="max-w-xl">
-              {/* Brand Promise Headline - Staggered Word Rise */}
-              <h1 className="font-cinzel text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-bold text-white tracking-wide leading-tight drop-shadow-md">
-                <span className="block">
-                  <span className="hero-rise" style={{ animationDelay: '0.15s' }}>Not Just</span>{" "}
-                  <span className="hero-rise" style={{ animationDelay: '0.23s' }}>a Match.</span>
-                </span>
-                <span className="block mt-0.5 sm:mt-1">
-                  <span className="hero-rise text-[#FF8917]" style={{ animationDelay: '0.35s' }}>A Relationship</span>{" "}
-                  <span className="hero-rise text-[#FF8917]" style={{ animationDelay: '0.47s' }}>That Matters.</span>
-                </span>
-              </h1>
+          {/* Search Form Widget (Light Ivory Card) */}
+          <form
+            onSubmit={handleSearch}
+            className="bg-[#FFFDF9]/98 backdrop-blur-md rounded-2xl shadow-2xl p-4 sm:p-5 border border-[#C59B27]/50 text-left"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+              <div className="lg:col-span-2">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8B1E3F] mb-1">
+                  I&apos;m looking for
+                </label>
+                <select
+                  value={lookingFor}
+                  onChange={(e) => setLookingFor(e.target.value)}
+                  className="w-full bg-white border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-sm font-semibold text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                >
+                  <option value="Bride">A Bride</option>
+                  <option value="Groom">A Groom</option>
+                </select>
+              </div>
 
-              {/* Brand Promise Subtitle */}
-              <p 
-                className="hero-rise-block mt-2 sm:mt-2.5 text-xs sm:text-sm text-stone-200/95 font-light leading-relaxed max-w-lg mx-auto drop-shadow-sm"
-                style={{ animationDelay: '0.58s' }}
-              >
-                Where genuine people meet, families connect, and lifelong relationships begin.
-              </p>
+              <div className="lg:col-span-3">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8B1E3F] mb-1">
+                  Age Range
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <select
+                    value={ageFrom}
+                    onChange={(e) => setAgeFrom(e.target.value)}
+                    className="w-full bg-white border border-[#DFCBB5] rounded-xl px-2.5 py-2.5 text-sm font-semibold text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                  >
+                    {Array.from({ length: 40 }, (_, i) => 18 + i).map((a) => (
+                      <option key={a} value={a}>{a} yrs</option>
+                    ))}
+                  </select>
+                  <select
+                    value={ageTo}
+                    onChange={(e) => setAgeTo(e.target.value)}
+                    className="w-full bg-white border border-[#DFCBB5] rounded-xl px-2.5 py-2.5 text-sm font-semibold text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                  >
+                    {Array.from({ length: 40 }, (_, i) => 18 + i).map((a) => (
+                      <option key={a} value={a}>{a} yrs</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
 
+              <div className="lg:col-span-2">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8B1E3F] mb-1">
+                  Religion
+                </label>
+                <select
+                  value={religion}
+                  onChange={(e) => setReligion(e.target.value)}
+                  className="w-full bg-white border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-sm font-semibold text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                >
+                  <option value="Hindu">Hindu</option>
+                  <option value="Muslim">Muslim</option>
+                  <option value="Sikh">Sikh</option>
+                  <option value="Christian">Christian</option>
+                  <option value="Jain">Jain</option>
+                  <option value="Buddhist">Buddhist</option>
+                  <option value="All Religions">All Religions</option>
+                </select>
+              </div>
+
+              <div className="lg:col-span-3">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8B1E3F] mb-1">
+                  Mother Tongue
+                </label>
+                <select
+                  value={motherTongue}
+                  onChange={(e) => setMotherTongue(e.target.value)}
+                  className="w-full bg-white border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-sm font-semibold text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                >
+                  <option value="Hindi">Hindi</option>
+                  <option value="Punjabi">Punjabi</option>
+                  <option value="Maithili">Maithili</option>
+                  <option value="Bhojpuri">Bhojpuri</option>
+                  <option value="Bengali">Bengali</option>
+                  <option value="Marathi">Marathi</option>
+                  <option value="Gujarati">Gujarati</option>
+                  <option value="Tamil">Tamil</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="English">English</option>
+                </select>
+              </div>
+
+              <div className="lg:col-span-2">
+                <button
+                  type="submit"
+                  className="w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-1 cursor-pointer"
+                >
+                  <span>Find My Match</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
+          </form>
+
+          {/* 3 Prominent Hero CTA Buttons */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
+            <Link
+              href="/register"
+              className="bg-[#C59B27] hover:bg-[#B2891E] text-[#2B1B17] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md transition inline-flex items-center gap-1.5"
+            >
+              <span>Register Free</span>
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/plans"
+              className="bg-white/95 hover:bg-white text-[#8B1E3F] font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md transition"
+            >
+              Choose a Plan
+            </Link>
+            <Link
+              href="/help-support"
+              className="bg-[#8B1E3F]/90 hover:bg-[#8B1E3F] border border-[#F5D68E]/60 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md transition inline-flex items-center gap-1.5"
+            >
+              <PhoneCall className="w-3.5 h-3.5 text-[#F5D68E]" />
+              <span>Speak to an Expert</span>
+            </Link>
           </div>
         </div>
+      </section>
 
-        {/* =========================================================================
-            SHAADI.COM STYLE SEARCH BAR WIDGET (FLOATING DIRECTLY BELOW HERO BANNER)
-        ========================================================================== */}
-        <div 
-          className="hero-card-rise max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 md:-mt-8 relative z-20"
-          style={{ animationDelay: '0.70s' }}
-        >
-          <div className="p-3.5 sm:p-4 bg-[#250606] rounded-2xl sm:rounded-full shadow-2xl border border-[#FF8917]/25 transition-all duration-300 hover:shadow-[0_20px_50px_rgba(255,137,23,0.12)]">
-            <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-left items-end">
-                
-                {/* 1. Looking For (Clean English Matrimonial Vocab) */}
-                <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
-                    Looking For
-                  </label>
-                  <select 
-                    value={lookingFor}
-                    onChange={(e) => setLookingFor(e.target.value as "Bride" | "Groom")}
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917] cursor-pointer"
-                  >
-                    <option value="Bride">Bride</option>
-                    <option value="Groom">Groom</option>
-                  </select>
-                </div>
+      {/* =====================================================================
+          2. QUICK NAVIGATION BAR (All 10 PDF Home Page Buttons)
+      ====================================================================== */}
+      <section className="bg-[#F9F2E8] border-b border-[#E8D7C3] py-4 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+          {[
+            { label: "About Us", href: "/about" },
+            { label: "How it Works", href: "/how-it-works" },
+            { label: "Our Services", href: "#services" },
+            { label: "Categories", href: "#classifications" },
+            { label: "Choose a Plan", href: "/plans" },
+            { label: "Featured Stories", href: "#featured" },
+            { label: "Upcoming Meetups", href: "#events" },
+            { label: "Speak to an Expert", href: "/help-support" },
+            { label: "My Account", href: "/account" },
+            { label: "Report an Incident", href: "/report" },
+          ].map((btn) => (
+            <Link
+              key={btn.label}
+              href={btn.href}
+              className="px-3.5 py-1.5 rounded-full bg-white border border-[#E2CEB8] hover:border-[#8B1E3F] hover:text-[#8B1E3F] text-xs font-bold text-[#4A352E] transition shadow-2xs"
+            >
+              {btn.label}
+            </Link>
+          ))}
+        </div>
+      </section>
 
-                {/* 2. Age Selection: From & To */}
-                <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
-                    Age (From - To)
-                  </label>
-                  <div className="flex items-center gap-1.5">
-                    <select 
-                      value={ageFrom}
-                      onChange={(e) => setAgeFrom(Number(e.target.value))}
-                      className="w-1/2 bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-2 py-2.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917] cursor-pointer"
-                    >
-                      {[18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 35, 40].map((age) => (
-                        <option key={age} value={age}>{age} Yrs</option>
-                      ))}
-                    </select>
-                    <span className="text-xs font-bold text-stone-400">to</span>
-                    <select 
-                      value={ageTo}
-                      onChange={(e) => setAgeTo(Number(e.target.value))}
-                      className="w-1/2 bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-2 py-2.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917] cursor-pointer"
-                    >
-                      {[21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 35, 40, 45, 50, 60].map((age) => (
-                        <option key={age} value={age}>{age} Yrs</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
+      {/* =====================================================================
+          3. CLASSIFICATIONS (With Explanation & Click Button — PDF Page 1)
+      ====================================================================== */}
+      <section id="classifications" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="text-xs uppercase tracking-widest text-[#C59B27] font-extrabold">
+            Classifications
+          </span>
+          <h2 className="font-cinzel text-2xl sm:text-4xl font-bold text-[#8B1E3F] mt-1">
+            Choose Your Wedding &amp; Matchmaking Zone
+          </h2>
+          <p className="text-sm text-[#5C433B] mt-2">
+            Every family has a unique vision — select the category that matches your values and preferences.
+          </p>
+        </div>
 
-                {/* 3. Religion */}
-                <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
-                    Religion
-                  </label>
-                  <select 
-                    value={religion}
-                    onChange={(e) => setReligion(e.target.value)}
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917] cursor-pointer"
-                  >
-                    <option value="Hindu">Hindu</option>
-                    <option value="Muslim">Muslim</option>
-                    <option value="Sikh">Sikh</option>
-                    <option value="Christian">Christian</option>
-                    <option value="Jain">Jain</option>
-                    <option value="Buddhist">Buddhist</option>
-                    <option value="All Religions">Open to All</option>
-                  </select>
-                </div>
-
-                {/* 4. Mother Tongue */}
-                <div>
-                  <label className="block text-[11px] uppercase font-bold tracking-wider text-[#FF8917] mb-1">
-                    Mother Tongue
-                  </label>
-                  <select 
-                    value={motherTongue}
-                    onChange={(e) => setMotherTongue(e.target.value)}
-                    className="w-full bg-[#2C0808] border border-[#FF8917]/25 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917] cursor-pointer"
-                  >
-                    <option value="Hindi">Hindi</option>
-                    <option value="Punjabi">Punjabi</option>
-                    <option value="Bengali">Bengali</option>
-                    <option value="Gujarati">Gujarati</option>
-                    <option value="Marathi">Marathi</option>
-                    <option value="Telugu">Telugu</option>
-                    <option value="Tamil">Tamil</option>
-                    <option value="Kannada">Kannada</option>
-                    <option value="Malayalam">Malayalam</option>
-                    <option value="Urdu">Urdu</option>
-                    <option value="English">English</option>
-                  </select>
-                </div>
-
-                {/* Submit CTA Button */}
-                <div>
-                  <button
-                    type="submit"
-                    className="smooth-btn w-full bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all cursor-pointer"
-                  >
-                    <span>Find My Match</span>
-                    <ChevronRight className="w-4 h-4 stroke-[2.5]" />
-                  </button>
-                </div>
-
-              </form>
-            </div>
-
-            {/* 3 Prominent Quick-Action CTAs */}
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {classifications.map((c) => (
+            <div
+              key={c.title}
+              className="bg-white border border-[#E8D7C3] hover:border-[#8B1E3F] rounded-2xl p-6 flex flex-col justify-between shadow-xs hover:shadow-lg transition"
+            >
+              <div>
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-[#F9F2E8] text-[#8B1E3F] border border-[#C59B27]/40 px-2.5 py-0.5 rounded-full mb-3">
+                  {c.badge}
+                </span>
+                <h3 className="font-cinzel text-lg font-extrabold text-[#8B1E3F]">
+                  {c.title}
+                </h3>
+                <p className="text-xs font-bold text-[#C59B27] mt-0.5 mb-2.5">
+                  {c.subtitle}
+                </p>
+                <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
+                  {c.desc}
+                </p>
+              </div>
               <Link
-                href="/register"
-                className="smooth-btn inline-flex items-center gap-2 bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold px-5 py-2.5 rounded-full text-xs shadow-md transition"
+                href={c.href}
+                className="mt-5 w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold py-2.5 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-1.5 transition"
               >
-                <span>Register Free</span>
+                <span>{c.cta}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
-              <Link
-                href="/plans"
-                className="smooth-btn inline-flex items-center gap-2 bg-[#250606] hover:bg-[#2E0808] border border-[#FF8917]/50 text-white font-bold px-5 py-2.5 rounded-full text-xs transition"
-              >
-                <span>Explore Membership Plans</span>
-              </Link>
-              <Link
-                href="/personal-matchmaker"
-                className="smooth-btn inline-flex items-center gap-2 bg-[#250606] hover:bg-[#FF8917]/15 border border-[#FF8917] text-[#FF8917] font-bold px-5 py-2.5 rounded-full text-xs transition"
-              >
-                <PhoneCall className="w-3.5 h-3.5" />
-                <span>Speak to a Matchmaking Expert</span>
-              </Link>
-            </div>
-
-          </div>
-
-        </section>
-
-      {/* =========================================================================
-          HOW IT WORKS - 3 SIMPLE STEPS
-      ========================================================================== */}
-      <section className="pt-8 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="text-xs uppercase tracking-widest text-[#FF8917] font-bold mb-2">
-            Simple, Transparent &amp; Secure
-          </div>
-          <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-white">
-            Find Your Match in 3 Simple Steps
-          </h2>
-          <p className="mt-2 text-stone-300 text-sm sm:text-base">
-            Every step is designed to safeguard your privacy, verify genuine intention, and ensure mutual dignity.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          
-          {/* Step 1 */}
-          <div className="bg-[#250606] border border-[#FF8917]/25 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg hover:border-[#FF8917] transition duration-300">
-            <div className="w-12 h-12 rounded-xl bg-[#260606] text-[#FF8917] font-black text-xl flex items-center justify-center mb-5">
-              1
-            </div>
-            <h3 className="text-lg font-bold text-white mb-2">Verify Mobile &amp; Profile</h3>
-            <p className="text-stone-300 text-sm leading-relaxed">
-              Authenticate your mobile number via OTP, provide essential education, career, and lifestyle details, and get screened by our verification desk.
-            </p>
-          </div>
-
-          {/* Step 2 */}
-          <div className="bg-[#250606] border border-[#FF8917]/25 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg hover:border-[#FF8917] transition duration-300">
-            <div className="w-12 h-12 rounded-xl bg-[#260606] text-[#FF8917] font-black text-xl flex items-center justify-center mb-5">
-              2
-            </div>
-            <h3 className="text-lg font-bold text-white mb-2">Discover Curated Matches</h3>
-            <p className="text-stone-300 text-sm leading-relaxed">
-              Explore screened profiles filtered by your preferred community, education, profession, location, and lifestyle preferences.
-            </p>
-          </div>
-
-          {/* Step 3 */}
-          <div className="bg-[#250606] border border-[#FF8917]/25 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg hover:border-[#FF8917] transition duration-300">
-            <div className="w-12 h-12 rounded-xl bg-[#260606] text-[#FF8917] font-black text-xl flex items-center justify-center mb-5">
-              3
-            </div>
-            <h3 className="text-lg font-bold text-white mb-2">Connect with Dignity</h3>
-            <p className="text-stone-300 text-sm leading-relaxed">
-              Connect family-to-family with mutual consent. Celebrate your wedding with pure respect, dignity, and transparent vendor coordination.
-            </p>
-          </div>
-
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link
-            href="/register"
-            className="inline-flex items-center gap-2 bg-[#FF8917] hover:bg-[#E07107] text-white font-bold px-8 py-3.5 rounded-full text-sm shadow-md transition hover:shadow-lg"
-          >
-            <span>Register Profile For Free</span>
-            <ChevronRight className="w-4 h-4 stroke-[2.5]" />
-          </Link>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          AASHIRWAAD TRUST FRAMEWORK (TRANSPARENT VERIFICATION TIERS)
-      ========================================================================== */}
-      <section className="py-16 bg-[#250606] border-y border-[#FF8917]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="text-xs uppercase tracking-widest text-[#FF8917] font-bold mb-2">
-              Aashirwaad Trust Framework
-            </div>
-            <h2 className="font-cinzel text-3xl font-bold text-white">
-              Privacy &amp; Verification Built Into Every Step
-            </h2>
-            <p className="text-stone-300 text-sm mt-2">
-              Verification badges are displayed only after the relevant check is completed by our screening desk.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            
-            <div className="p-6 rounded-2xl bg-[#1A0202] border border-[#FF8917]/30 shadow-2xs">
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#FF8917]/15 text-[#FF8917] flex items-center justify-center mb-3">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF8917]/20 text-[#FF8917] mb-2">
-                Core Check
-              </span>
-              <h4 className="text-base font-bold text-white mb-1">Mobile Checked</h4>
-              <p className="text-xs text-stone-300 leading-relaxed">
-                Active mobile screening and confirmation before profiles go live to matches.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#1A0202] border border-[#FF8917]/30 shadow-2xs">
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#FF8917]/15 text-[#FF8917] flex items-center justify-center mb-3">
-                <Lock className="w-6 h-6" />
-              </div>
-              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF8917]/20 text-[#FF8917] mb-2">
-                Core Check
-              </span>
-              <h4 className="text-base font-bold text-white mb-1">Identity Checked</h4>
-              <p className="text-xs text-stone-300 leading-relaxed">
-                Government ID review to deter fake profiles, impersonation, and commercial brokers.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#1A0202] border border-[#FF8917]/25 shadow-2xs">
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#FF8917]/10 text-[#FF8917] flex items-center justify-center mb-3">
-                <Award className="w-6 h-6" />
-              </div>
-              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2C0808] text-stone-300 mb-2">
-                Optional Badge
-              </span>
-              <h4 className="text-base font-bold text-white mb-1">Education / Career Checked</h4>
-              <p className="text-xs text-stone-300 leading-relaxed">
-                Optional academic and employment verification for higher family confidence.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#1A0202] border border-[#FF8917]/25 shadow-2xs">
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#FF8917]/10 text-[#FF8917] flex items-center justify-center mb-3">
-                <Users className="w-6 h-6" />
-              </div>
-              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2C0808] text-stone-300 mb-2">
-                Optional Badge
-              </span>
-              <h4 className="text-base font-bold text-white mb-1">Family Reference Checked</h4>
-              <p className="text-xs text-stone-300 leading-relaxed">
-                Personal relationship manager consultation with parents for dignified introductions.
-              </p>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          ILLUSTRATIVE MEMBER JOURNEYS
-      ========================================================================== */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="text-xs uppercase tracking-widest text-[#FF8917] font-bold mb-2">
-            Illustrative Member Experiences
-          </div>
-          <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-white">
-            Matched with Dignity &amp; Respect
-          </h2>
-          <p className="text-[11px] text-stone-400 mt-1.5">
-            Sample community stories shown for demonstration. Real member stories are published only with explicit couple consent.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {successStories.map((story, i) => (
-            <div key={i} className="bg-[#250606] border border-[#FF8917]/25 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-              <div className="relative h-60 w-full">
-                <img 
-                  src={story.image} 
-                  alt={story.names} 
-                  className="w-full h-full object-cover object-top"
-                />
-                <div className="absolute top-3 right-3 bg-[#FF8917] text-white px-3 py-1 rounded-full text-[11px] font-bold shadow-xs">
-                  {story.tag}
-                </div>
-              </div>
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-lg font-bold text-white">{story.names}</h3>
-                  <div className="text-xs text-[#FF8917] font-semibold mb-2">{story.city}</div>
-                  <p className="text-stone-300 text-xs sm:text-sm leading-relaxed italic">
-                    "{story.story}"
-                  </p>
-                </div>
-              </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* =========================================================================
-          FREQUENTLY ASKED QUESTIONS
-      ========================================================================== */}
-      <section className="py-16 bg-[#250606] border-t border-[#FF8917]/25">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="font-cinzel text-3xl font-bold text-white">
-              Frequently Asked Questions
+      {/* =====================================================================
+          4. OUR 5 CORE SERVICES (PDF Page 2)
+      ====================================================================== */}
+      <section id="services" className="py-14 sm:py-16 bg-[#F9F2E8] border-y border-[#E8D7C3] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs uppercase tracking-widest text-[#C59B27] font-extrabold">
+              Our Services
+            </span>
+            <h2 className="font-cinzel text-2xl sm:text-4xl font-bold text-[#8B1E3F] mt-1">
+              Complete Matchmaking &amp; Wedding Ecosystem
             </h2>
-            <p className="text-stone-300 text-sm mt-2">
-              Everything you need to know about finding a partner and planning your wedding.
-            </p>
           </div>
 
-          <div className="space-y-3">
-            {faqs.map((faq, idx) => (
-              <div 
-                key={idx}
-                className="border border-[#FF8917]/25 rounded-xl bg-[#1A0202] overflow-hidden"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {services.map((s) => (
+              <Link
+                key={s.title}
+                href={s.href}
+                className="bg-white border border-[#E8D7C3] hover:border-[#8B1E3F] rounded-2xl p-5 flex flex-col justify-between shadow-2xs hover:shadow-md transition group"
               >
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left text-sm sm:text-base font-semibold text-white hover:text-[#FF8917] transition"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown className={`w-4 h-4 text-[#FF8917] shrink-0 transition-transform duration-300 ${activeFaq === idx ? "rotate-180" : ""}`} />
-                </button>
-                {activeFaq === idx && (
-                  <div className="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-stone-300 leading-relaxed border-t border-[#FF8917]/25 bg-[#250606] pt-3">
-                    {faq.a}
+                <div>
+                  <h3 className="font-bold text-base text-[#8B1E3F] group-hover:text-[#6E1530]">
+                    {s.title}
+                  </h3>
+                  <p className="text-xs text-[#5C433B] mt-2 leading-relaxed">
+                    {s.desc}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#8B1E3F]">
+                  <span>Explore</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          5. FEATURED WEEKLY STORY/VENDOR + UPCOMING EVENTS & MEETUPS
+      ====================================================================== */}
+      <section id="featured" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Weekly Featured Event / Vendor */}
+          <div className="bg-white border border-[#E8D7C3] rounded-3xl p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-[#F9F2E8] text-[#8B1E3F] border border-[#C59B27]/40 px-3 py-1 rounded-full mb-3">
+                <Star className="w-3.5 h-3.5 text-[#C59B27]" />
+                Featured Weekly Spotlight
+              </span>
+              <h3 className="font-cinzel text-2xl font-bold text-[#2B1B17]">
+                Featured Event &amp; Vendor of the Week
+              </h3>
+              <p className="text-sm text-[#5C433B] mt-2 leading-relaxed">
+                Every week, Aashirwaad Matrimony spotlights one curated wedding vendor or dignified community celebration so families can discover trusted wedding professionals with transparent pricing.
+              </p>
+              <div className="mt-5 p-4 rounded-2xl bg-[#FFFDF9] border border-[#E8D7C3] space-y-1">
+                <p className="text-xs font-extrabold text-[#8B1E3F] uppercase">
+                  This Week&apos;s Spotlight — Royal Vedic Décor &amp; Banquet Desk
+                </p>
+                <p className="text-xs text-[#5C433B]">
+                  End-to-end mandap styling, traditional floral décor, and curated vegetarian catering for Delhi NCR &amp; Bihar families.
+                </p>
+              </div>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                href="/venues"
+                className="bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-5 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5 transition"
+              >
+                <span>Browse Wedding Directory</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/help-support?tab=business"
+                className="border border-[#8B1E3F]/30 hover:border-[#8B1E3F] text-[#8B1E3F] font-bold px-4 py-2.5 rounded-xl text-xs transition"
+              >
+                Feature Your Brand
+              </Link>
+            </div>
+          </div>
+
+          {/* Upcoming Events / Meetups */}
+          <div id="events" className="bg-gradient-to-br from-[#8B1E3F] to-[#65132C] text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col justify-between">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-white/15 text-[#F5D68E] border border-[#F5D68E]/40 px-3 py-1 rounded-full mb-3">
+                <Calendar className="w-3.5 h-3.5" />
+                Upcoming Events &amp; Meetups
+              </span>
+              <h3 className="font-cinzel text-2xl font-bold text-white">
+                Curated Family Matchmaking Meetups
+              </h3>
+              <p className="text-sm text-white/85 mt-2 leading-relaxed">
+                Meet genuine prospective families in a warm, hosted setting. Subscribed members can book a <strong>Ticket to Meetup (₹3,000/- per person)</strong>, while Gold &amp; Diamond plans include complimentary online events.
+              </p>
+              <div className="mt-5 space-y-2 text-xs">
+                <div className="bg-white/10 border border-white/15 rounded-xl p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <p className="font-bold text-[#F5D68E]">Delhi NCR Family Parichay Meetup</p>
+                    <p className="text-white/80">Hosted in-person introductions • Subscribed Members</p>
                   </div>
-                )}
+                  <span className="font-extrabold text-white shrink-0">₹3,000/-</span>
+                </div>
+                <div className="bg-white/10 border border-white/15 rounded-xl p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <p className="font-bold text-[#F5D68E]">Monthly Online Matchmaking Event</p>
+                    <p className="text-white/80">Included in Gold (1 event) &amp; Diamond (3 events)</p>
+                  </div>
+                  <span className="font-extrabold text-[#F5D68E] shrink-0">Included</span>
+                </div>
+              </div>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                href="/plans"
+                className="bg-[#C59B27] hover:bg-[#B2891E] text-[#2B1B17] font-extrabold px-5 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5 transition"
+              >
+                <span>Book Ticket / Choose Plan</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/donation"
+                className="bg-white/15 hover:bg-white/25 text-white font-bold px-4 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5 transition"
+              >
+                <HeartHandshake className="w-3.5 h-3.5 text-[#F5D68E]" />
+                <span>Support Community Weddings</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          6. TRUST, PRIVACY & CONSENT SAFEGUARDS
+      ====================================================================== */}
+      <section className="py-14 bg-[#F9F2E8] border-y border-[#E8D7C3] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs uppercase tracking-widest text-[#C59B27] font-extrabold">
+              Privacy &amp; Safety
+            </span>
+            <h2 className="font-cinzel text-2xl sm:text-3xl font-bold text-[#8B1E3F] mt-1">
+              Built Around Consent, Screening &amp; Dignity
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-center">
+            {[
+              {
+                icon: ShieldCheck,
+                title: "Mobile & Email Screening",
+                desc: "Every registration undergoes mobile & email confirmation plus ₹100 nominal authentication.",
+              },
+              {
+                icon: Lock,
+                title: "Consent-Only Family Photo",
+                desc: "Family photos and private contact details remain hidden until you explicitly grant consent.",
+              },
+              {
+                icon: Users,
+                title: "Admin-Moderated Messages",
+                desc: "Message Centre is supervised by our admin desk and ChatBox unlocks only after mutual consent.",
+              },
+              {
+                icon: Flag,
+                title: "Report Profile or Incident",
+                desc: "Dedicated incident reporting desk with fast review and block controls for every member.",
+              },
+            ].map((item) => (
+              <div key={item.title} className="bg-white border border-[#E8D7C3] rounded-2xl p-6 shadow-2xs">
+                <div className="w-11 h-11 mx-auto rounded-full bg-[#F9F2E8] text-[#8B1E3F] flex items-center justify-center mb-3">
+                  <item.icon className="w-5 h-5" />
+                </div>
+                <h4 className="font-bold text-sm text-[#2B1B17] mb-1">{item.title}</h4>
+                <p className="text-xs text-[#5C433B] leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          BOTTOM CTA BANNER (ROYAL CRIMSON & GOLD GRADIENT)
-      ========================================================================== */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-[#1A0202] text-center">
-        <div className="max-w-4xl mx-auto bg-gradient-to-r from-[#3B0808] via-[#2B0606] to-[#1A0202] border border-[#FF8917]/50 rounded-3xl p-10 sm:p-14 text-white shadow-xl">
-          <h2 className="font-cinzel text-3xl sm:text-4xl font-bold mb-3">
-            Begin Your Matchmaking Journey Today
+      {/* =====================================================================
+          7. FAQ SECTION
+      ====================================================================== */}
+      <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+        <div className="text-center mb-8">
+          <h2 className="font-cinzel text-2xl sm:text-3xl font-bold text-[#8B1E3F]">
+            Frequently Asked Questions
           </h2>
-          <p className="text-stone-200 text-sm sm:text-base mb-8 max-w-xl mx-auto">
-            Create your profile in minutes, verify your details, and take the first step towards a lifelong partnership founded on dignity and mutual respect.
-          </p>
-          <Link
-            href="/register"
-            className="smooth-btn inline-flex items-center gap-2 bg-[#1A0202] text-white border border-[#FF8917] hover:bg-[#1A0202] font-bold px-10 py-3.5 rounded-full text-sm sm:text-base shadow-[0_0_24px_rgba(0,0,0,0.6)] transition"
-          >
-            <span>Register Profile For Free</span>
-            <ChevronRight className="w-5 h-5 stroke-[2.5]" />
-          </Link>
+        </div>
+
+        <div className="space-y-3">
+          {faqs.map((f, idx) => (
+            <div key={f.q} className="bg-white border border-[#E8D7C3] rounded-2xl overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-bold text-sm text-[#2B1B17] hover:text-[#8B1E3F] cursor-pointer"
+              >
+                <span>{f.q}</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#8B1E3F] shrink-0 transition-transform ${
+                    openFaq === idx ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {openFaq === idx && (
+                <div className="px-5 pb-4 text-xs sm:text-sm text-[#5C433B] leading-relaxed border-t border-[#F4EAE0] pt-3">
+                  {f.a}
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       </section>
-
     </div>
   );
 }

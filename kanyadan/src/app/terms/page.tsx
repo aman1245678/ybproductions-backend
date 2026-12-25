@@ -3,35 +3,35 @@ import { ShieldCheck, FileText, ChevronRight } from "lucide-react";
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#1A0202] text-white py-12 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#FFFDF9] text-white py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-4xl mx-auto">
-        <div className="flex items-center gap-2 text-xs text-stone-400 mb-6">
-          <Link href="/" className="hover:text-[#FF8917] transition">
+        <div className="flex items-center gap-2 text-xs text-[#7A5E54] mb-6">
+          <Link href="/" className="hover:text-[#8B1E3F] transition">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#FF8917] font-semibold">
+          <span className="text-[#8B1E3F] font-semibold">
             Terms &amp; Conditions
           </span>
         </div>
 
-        <div className="bg-[#250606] border border-[#FF8917]/35 rounded-3xl p-7 sm:p-10 shadow-xl space-y-6">
+        <div className="bg-white border border-[#DFCBB5] rounded-3xl p-7 sm:p-10 shadow-xl space-y-6">
           <div>
-            <div className="inline-flex items-center gap-2 bg-[#1A0202] border border-[#FF8917]/40 text-[#FF8917] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 bg-[#FFFDF9] border border-[#E2CEB8] text-[#8B1E3F] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
               <FileText className="w-3.5 h-3.5" />
               Legal &amp; Community Policy
             </div>
-            <h1 className="font-cinzel text-3xl sm:text-4xl font-bold text-white">
+            <h1 className="font-cinzel text-3xl sm:text-4xl font-bold text-[#2B1B17]">
               Terms &amp; Conditions
             </h1>
-            <p className="text-xs text-stone-400 mt-1">
+            <p className="text-xs text-[#7A5E54] mt-1">
               Last Updated: {new Date().getFullYear()} • Aashirwaad Weddings
             </p>
           </div>
 
-          <div className="space-y-5 text-sm text-stone-300 leading-relaxed">
+          <div className="space-y-5 text-sm text-[#5C433B] leading-relaxed">
             <section>
-              <h2 className="text-base font-bold text-[#FF8917] mb-1.5">
+              <h2 className="text-base font-bold text-[#8B1E3F] mb-1.5">
                 1. Eligibility &amp; Genuine Matrimonial Use
               </h2>
               <p>
@@ -40,7 +40,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-[#FF8917] mb-1.5">
+              <h2 className="text-base font-bold text-[#8B1E3F] mb-1.5">
                 2. Dignity, Equality &amp; Mutual Respect
               </h2>
               <p>
@@ -49,7 +49,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-[#FF8917] mb-1.5">
+              <h2 className="text-base font-bold text-[#8B1E3F] mb-1.5">
                 3. Privacy, Profile Visibility &amp; Subscriptions
               </h2>
               <p>
@@ -58,7 +58,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-[#FF8917] mb-1.5">
+              <h2 className="text-base font-bold text-[#8B1E3F] mb-1.5">
                 4. Wedding Venues &amp; Vendors Directory
               </h2>
               <p>
@@ -67,7 +67,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-base font-bold text-[#FF8917] mb-1.5">
+              <h2 className="text-base font-bold text-[#8B1E3F] mb-1.5">
                 5. Vendor Partner Accounts
               </h2>
               <p>
@@ -76,14 +76,14 @@ export default function TermsPage() {
             </section>
           </div>
 
-          <div className="pt-4 border-t border-[#FF8917]/25 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs text-stone-400">
-              <ShieldCheck className="w-4 h-4 text-[#FF8917]" />
+          <div className="pt-4 border-t border-[#E8D7C3] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-xs text-[#7A5E54]">
+              <ShieldCheck className="w-4 h-4 text-[#8B1E3F]" />
               <span>Questions? Email aashirwadmatrimonial76@gmail.com</span>
             </div>
             <Link
               href="/"
-              className="bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-bold px-5 py-2.5 rounded-xl text-xs transition"
+              className="bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-5 py-2.5 rounded-xl text-xs transition"
             >
               Back to Home
             </Link>

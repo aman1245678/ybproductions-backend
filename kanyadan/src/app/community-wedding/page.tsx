@@ -55,98 +55,98 @@ export default function CommunityWeddingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#1A0202] text-white py-12 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#FFFDF9] text-white py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-5xl mx-auto">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs text-stone-400 mb-6">
-          <Link href="/" className="hover:text-[#FF8917] transition">
+        <div className="flex items-center gap-2 text-xs text-[#7A5E54] mb-6">
+          <Link href="/" className="hover:text-[#8B1E3F] transition">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <Link
             href="/matches?zone=community-wedding"
-            className="hover:text-[#FF8917] transition"
+            className="hover:text-[#8B1E3F] transition"
           >
             Community Wedding Zone
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#FF8917] font-semibold">
+          <span className="text-[#8B1E3F] font-semibold">
             Register for Community Wedding
           </span>
         </div>
 
         {/* Hero Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 bg-[#250606] border border-[#FF8917]/40 text-[#FF8917] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 bg-white border border-[#E2CEB8] text-[#8B1E3F] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
             <Users className="w-4 h-4" />
             <span>Community Wedding (Samuhik Vivah) Initiative</span>
           </div>
-          <h1 className="font-cinzel text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h1 className="font-cinzel text-3xl sm:text-4xl font-extrabold text-[#2B1B17] tracking-tight">
             Register for Community Wedding
           </h1>
-          <p className="text-stone-300 text-sm sm:text-base mt-2.5 leading-relaxed">
+          <p className="text-[#5C433B] text-sm sm:text-base mt-2.5 leading-relaxed">
             A dignified, budget-friendly group wedding celebration for <strong>15–20 couples</strong> along with their parents and close family members. Venue, catering, Vedic pandit, decor, and hospitality are arranged together by Aashirwaad Weddings and costs are shared transparently among participating families.
           </p>
         </div>
 
         {/* 3 Key Highlights */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-          <div className="bg-[#250606] border border-[#FF8917]/30 rounded-2xl p-5">
-            <Heart className="w-6 h-6 text-[#FF8917] mb-2.5" />
-            <h3 className="text-sm font-bold text-white">
+          <div className="bg-white border border-[#E8D7C3] rounded-2xl p-5">
+            <Heart className="w-6 h-6 text-[#8B1E3F] mb-2.5" />
+            <h3 className="text-sm font-bold text-[#2B1B17]">
               Intimate &amp; Dignified
             </h3>
-            <p className="text-xs text-stone-300 mt-1 leading-relaxed">
+            <p className="text-xs text-[#5C433B] mt-1 leading-relaxed">
               Ideal for brides, grooms, parents, and close relatives who prefer a graceful ceremony without unnecessary financial burden.
             </p>
           </div>
-          <div className="bg-[#250606] border border-[#FF8917]/30 rounded-2xl p-5">
-            <Users className="w-6 h-6 text-[#FF8917] mb-2.5" />
-            <h3 className="text-sm font-bold text-white">
+          <div className="bg-white border border-[#E8D7C3] rounded-2xl p-5">
+            <Users className="w-6 h-6 text-[#8B1E3F] mb-2.5" />
+            <h3 className="text-sm font-bold text-[#2B1B17]">
               15–20 Couples Shared Cost
             </h3>
-            <p className="text-xs text-stone-300 mt-1 leading-relaxed">
+            <p className="text-xs text-[#5C433B] mt-1 leading-relaxed">
               By organizing 15–20 weddings together, premium banquet hall, pure catering, decor, and rituals become affordable for everyone.
             </p>
           </div>
-          <div className="bg-[#250606] border border-[#FF8917]/30 rounded-2xl p-5">
-            <ShieldCheck className="w-6 h-6 text-[#FF8917] mb-2.5" />
-            <h3 className="text-sm font-bold text-white">
+          <div className="bg-white border border-[#E8D7C3] rounded-2xl p-5">
+            <ShieldCheck className="w-6 h-6 text-[#8B1E3F] mb-2.5" />
+            <h3 className="text-sm font-bold text-[#2B1B17]">
               Complete End-to-End Setup
             </h3>
-            <p className="text-xs text-stone-300 mt-1 leading-relaxed">
+            <p className="text-xs text-[#5C433B] mt-1 leading-relaxed">
               We arrange the venue, pure veg catering, individual mandaps, pandit/priests, photography highlights, and family seating.
             </p>
           </div>
         </div>
 
         {submitted ? (
-          <div className="bg-[#250606] border border-[#FF8917]/50 rounded-3xl p-8 max-w-2xl mx-auto text-center shadow-2xl">
-            <div className="w-16 h-16 rounded-full bg-[#FF8917]/20 text-[#FF8917] flex items-center justify-center mx-auto mb-4">
+          <div className="bg-white border border-[#8B1E3F]/40 rounded-3xl p-8 max-w-2xl mx-auto text-center shadow-2xl">
+            <div className="w-16 h-16 rounded-full bg-[#8B1E3F]/10 text-[#8B1E3F] flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="w-10 h-10" />
             </div>
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-2xl font-bold text-[#2B1B17]">
               Community Wedding Registration Received!
             </h2>
-            <p className="text-sm text-stone-300 mt-2 mb-6">
+            <p className="text-sm text-[#5C433B] mt-2 mb-6">
               Thank you, <strong>{submitted.fullName}</strong>. Our Community Wedding coordinator will call you on{" "}
               <strong>{submitted.phone}</strong> with the upcoming group ceremony date and shared-cost breakdown.
             </p>
-            <div className="bg-[#1A0202] border border-[#FF8917]/25 rounded-2xl p-4 text-left text-xs space-y-2 mb-6">
+            <div className="bg-[#FFFDF9] border border-[#E8D7C3] rounded-2xl p-4 text-left text-xs space-y-2 mb-6">
               <div className="flex justify-between">
-                <span className="text-stone-400">Registration ID:</span>
-                <span className="font-mono font-bold text-[#FF8917]">
+                <span className="text-[#7A5E54]">Registration ID:</span>
+                <span className="font-mono font-bold text-[#8B1E3F]">
                   {submitted.regId}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">City &amp; Preferred Month:</span>
+                <span className="text-[#7A5E54]">City &amp; Preferred Month:</span>
                 <span className="font-semibold text-white">
                   {submitted.city} • {submitted.preferredMonth}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-400">Close Family Guests:</span>
+                <span className="text-[#7A5E54]">Close Family Guests:</span>
                 <span className="font-semibold text-white">
                   {submitted.familyGuestCount}
                 </span>
@@ -155,13 +155,13 @@ export default function CommunityWeddingPage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/matches?zone=community-wedding"
-                className="bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold px-6 py-2.5 rounded-full text-xs transition"
+                className="bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold px-6 py-2.5 rounded-full text-xs transition"
               >
                 Explore Community Wedding Zone Matches
               </Link>
               <Link
                 href="/"
-                className="border border-[#FF8917]/40 text-stone-200 hover:text-white px-6 py-2.5 rounded-full text-xs font-semibold transition"
+                className="border border-[#E2CEB8] text-[#2B1B17] hover:text-white px-6 py-2.5 rounded-full text-xs font-semibold transition"
               >
                 Return Home
               </Link>
@@ -170,10 +170,10 @@ export default function CommunityWeddingPage() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="bg-[#250606] border border-[#FF8917]/35 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5 max-w-3xl mx-auto"
+            className="bg-white border border-[#DFCBB5] rounded-3xl p-6 sm:p-8 shadow-xl space-y-5 max-w-3xl mx-auto"
           >
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#FF8917] mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#8B1E3F] mb-2">
                 1. Registration Type *
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -193,8 +193,8 @@ export default function CommunityWeddingPage() {
                     key={opt.id}
                     className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${
                       formData.applicantType === opt.id
-                        ? "bg-[#FF8917]/15 border-[#FF8917] text-white"
-                        : "bg-[#1A0202] border-[#FF8917]/25 text-stone-300"
+                        ? "bg-[#F9F2E8] border-[#8B1E3F] text-white"
+                        : "bg-[#FFFDF9] border-[#E8D7C3] text-[#5C433B]"
                     }`}
                   >
                     <input
@@ -205,11 +205,11 @@ export default function CommunityWeddingPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, applicantType: e.target.value })
                       }
-                      className="mt-1 accent-[#FF8917]"
+                      className="mt-1 accent-[#8B1E3F]"
                     />
                     <div>
                       <div className="text-xs font-bold">{opt.label}</div>
-                      <div className="text-[11px] text-stone-400">{opt.desc}</div>
+                      <div className="text-[11px] text-[#7A5E54]">{opt.desc}</div>
                     </div>
                   </label>
                 ))}
@@ -218,7 +218,7 @@ export default function CommunityWeddingPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Bride / Groom Full Name *
                 </label>
                 <input
@@ -229,11 +229,11 @@ export default function CommunityWeddingPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, fullName: e.target.value })
                   }
-                  className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                  className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Partner Name (if already finalized)
                 </label>
                 <input
@@ -243,11 +243,11 @@ export default function CommunityWeddingPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, partnerName: e.target.value })
                   }
-                  className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                  className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Parent / Guardian Name *
                 </label>
                 <input
@@ -258,11 +258,11 @@ export default function CommunityWeddingPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, parentName: e.target.value })
                   }
-                  className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                  className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Mobile Number (WhatsApp) *
                 </label>
                 <input
@@ -277,14 +277,14 @@ export default function CommunityWeddingPage() {
                       phone: e.target.value.replace(/\D/g, ""),
                     })
                   }
-                  className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                  className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   City / Region
                 </label>
                 <select
@@ -292,7 +292,7 @@ export default function CommunityWeddingPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, city: e.target.value })
                   }
-                  className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                  className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                 >
                   <option value="Delhi NCR">Delhi NCR</option>
                   <option value="Patna / Bihar">Patna / Bihar</option>
@@ -302,7 +302,7 @@ export default function CommunityWeddingPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Preferred Month
                 </label>
                 <select
@@ -310,7 +310,7 @@ export default function CommunityWeddingPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, preferredMonth: e.target.value })
                   }
-                  className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                  className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                 >
                   <option value="January 2027">January 2027</option>
                   <option value="February 2027">February 2027</option>
@@ -320,7 +320,7 @@ export default function CommunityWeddingPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Close Family Guests
                 </label>
                 <select
@@ -331,7 +331,7 @@ export default function CommunityWeddingPage() {
                       familyGuestCount: e.target.value,
                     })
                   }
-                  className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                  className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                 >
                   <option value="Couple + Parents Only (4-6)">
                     Couple + Parents Only (4–6)
@@ -347,7 +347,7 @@ export default function CommunityWeddingPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-stone-200 mb-1">
+              <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                 Additional Notes (Ritual preferences / community requirements)
               </label>
               <textarea
@@ -357,13 +357,13 @@ export default function CommunityWeddingPage() {
                 onChange={(e) =>
                   setFormData({ ...formData, notes: e.target.value })
                 }
-                className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl p-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl p-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               />
             </div>
 
             <button
               type="submit"
-              className="smooth-btn w-full bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer transition"
+              className="smooth-btn w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer transition"
             >
               <Send className="w-4 h-4" />
               <span>Register for Community Wedding</span>

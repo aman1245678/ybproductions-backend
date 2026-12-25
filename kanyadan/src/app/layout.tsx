@@ -16,8 +16,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="antialiased bg-[#1A0202] text-white flex flex-col min-h-screen selection:bg-[#FF8917] selection:text-[#1A0202]">
+    <html lang="en">
+      <body className="antialiased bg-[#FFFDF9] text-[#2B1B17] flex flex-col min-h-screen selection:bg-[#8B1E3F] selection:text-white overflow-x-hidden">
         <RoyalEntrance3D />
         <Navbar />
         <main className="flex-grow">{children}</main>

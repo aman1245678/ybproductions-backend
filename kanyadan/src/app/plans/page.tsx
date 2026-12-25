@@ -9,9 +9,12 @@ import {
   X,
   CheckCircle2,
   QrCode,
+  Sparkles,
+  Info,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import {
+  AUTHENTICATION_FEE_NOTICE,
   SUBSCRIPTION_PLANS,
   PARTNER_CATEGORIES,
   SubscriptionPlan,
@@ -32,10 +35,11 @@ export default function PlansPage() {
     const receipt = {
       paymentId: `AW-PAY-${Math.floor(100000 + Math.random() * 900000)}`,
       planName: payPlan.name,
-      amount: payPlan.price,
+      amount: payPlan.price === 0 ? 100 : payPlan.price,
       payerName,
       payerPhone,
       utr,
+      status: "Pending Verification",
       paidAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
     };
 
@@ -48,7 +52,7 @@ export default function PlansPage() {
     } catch {}
 
     setPaymentReceipt(receipt);
-    confetti({ particleCount: 110, spread: 70, origin: { y: 0.6 } });
+    confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
   };
 
   const closeModal = () => {
@@ -58,57 +62,56 @@ export default function PlansPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#1A0202] py-12 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#FFFDF9] py-10 sm:py-14 px-4 sm:px-6 lg:px-8 font-sans text-[#2B1B17]">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div
-            className="hero-rise inline-flex items-center gap-2 bg-[#260606] border border-[#FF8917]/35 text-[#FF8917] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
-            style={{ animationDelay: "0.08s" }}
-          >
-            <ShieldCheck className="w-4 h-4 text-[#FF8917]" />
-            Dignified &amp; Trusted Matchmaking
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <div className="inline-flex items-center gap-2 bg-[#F9F2E8] border border-[#C59B27]/40 text-[#8B1E3F] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+            <ShieldCheck className="w-4 h-4 text-[#8B1E3F]" />
+            Transparent Membership Plans
           </div>
-          <h1
-            className="hero-rise-block font-cinzel text-3xl sm:text-5xl font-black text-white tracking-tight"
-            style={{ animationDelay: "0.18s" }}
-          >
+          <h1 className="font-cinzel text-3xl sm:text-5xl font-extrabold text-[#2B1B17] tracking-tight">
             Choose a Membership Plan
           </h1>
-          <p
-            className="hero-rise-block text-sm sm:text-base text-stone-300 mt-3"
-            style={{ animationDelay: "0.28s" }}
-          >
-            Register your profile for free, or choose a membership plan / direct event pass and pay securely via Yashvi Bagga Productions official UPI QR.
+          <p className="text-sm sm:text-base text-[#5C433B] mt-3">
+            Start with Free Profile Registration or upgrade to Silver, Gold, Diamond, or Curated Meetup Tickets — with clear terms and UPI QR activation.
           </p>
-          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 bg-[#250606] border border-[#FF8917]/30 rounded-2xl px-4 py-2.5 text-[11px] sm:text-xs text-stone-300">
+
+          {/* Mandatory ₹100 Nominal Authentication Notice */}
+          <div className="mt-5 bg-[#8B1E3F]/5 border border-[#8B1E3F]/25 rounded-2xl p-4 text-left flex items-start gap-3">
+            <Info className="w-5 h-5 text-[#8B1E3F] shrink-0 mt-0.5" />
+            <div className="text-xs sm:text-sm text-[#2B1B17] leading-relaxed">
+              <strong className="text-[#8B1E3F]">Authentication Notice:</strong>{" "}
+              {AUTHENTICATION_FEE_NOTICE}
+            </div>
+          </div>
+
+          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 bg-[#F9F2E8] border border-[#E8D7C3] rounded-2xl px-4 py-2.5 text-[11px] sm:text-xs text-[#5C433B]">
             <span>✓ Activation within 24 working hours</span>
             <span>✓ Support: Mon–Sat, 10 AM – 7 PM IST</span>
-            <span>✓ Only mutually accepted matches count</span>
-            <Link href="/refund-policy" className="text-[#FF8917] font-bold hover:underline">
+            <Link href="/refund-policy" className="text-[#8B1E3F] font-bold hover:underline">
               Read Refund &amp; Service SLA →
             </Link>
           </div>
         </div>
 
         {/* Plans Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-20">
-          {SUBSCRIPTION_PLANS.map((plan, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 mb-12">
+          {SUBSCRIPTION_PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`hero-card-rise smooth-hover rounded-3xl p-6 flex flex-col justify-between relative ${
+              className={`rounded-3xl p-5 sm:p-6 flex flex-col justify-between relative transition hover:shadow-lg ${
                 plan.popular
-                  ? "bg-gradient-to-b from-[#3B0808] via-[#280606] to-[#1A0202] text-white shadow-xl ring-2 ring-[#FF8917]/60"
-                  : "bg-[#250606] text-white border border-[#FF8917]/25 shadow-sm"
+                  ? "bg-gradient-to-b from-[#8B1E3F] to-[#65132C] text-white shadow-xl ring-2 ring-[#C59B27]"
+                  : "bg-white text-[#2B1B17] border border-[#E8D7C3] shadow-xs"
               }`}
-              style={{ animationDelay: `${0.35 + idx * 0.08}s` }}
             >
               {plan.badge && (
                 <span
-                  className={`absolute -top-3 left-6 text-[11px] font-extrabold uppercase px-3 py-1 rounded-full shadow-xs ${
+                  className={`absolute -top-3 left-5 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow-xs ${
                     plan.popular
-                      ? "bg-[#FF8917] text-[#1A0202]"
-                      : "bg-[#260606] text-[#FF8917] border border-[#FF8917]/40"
+                      ? "bg-[#C59B27] text-[#2B1B17]"
+                      : "bg-[#F9F2E8] text-[#8B1E3F] border border-[#C59B27]/50"
                   }`}
                 >
                   {plan.badge}
@@ -116,52 +119,48 @@ export default function PlansPage() {
               )}
 
               <div>
-                <div className="flex justify-between items-baseline mb-2">
-                  <h3 className="font-cinzel font-bold text-lg text-white">
+                <div className="flex justify-between items-baseline gap-2 mb-2 mt-1">
+                  <h3 className={`font-cinzel font-bold text-base ${plan.popular ? "text-white" : "text-[#8B1E3F]"}`}>
                     {plan.name}
                   </h3>
-                  <span className="text-xs font-semibold text-[#FF8917]">
+                  <span className={`text-[11px] font-semibold ${plan.popular ? "text-[#F5D68E]" : "text-[#7A5E54]"}`}>
                     {plan.duration}
                   </span>
                 </div>
 
-                <div className="my-4 pb-4 border-b border-[#FF8917]/25">
+                <div className={`my-3 pb-3 border-b ${plan.popular ? "border-white/20" : "border-[#F0E4D6]"}`}>
                   <div className="flex items-baseline gap-1 flex-wrap">
-                    <span
-                      className={`font-cinzel text-3xl font-black ${
-                        plan.popular ? "text-white" : "text-[#FF8917]"
-                      }`}
-                    >
-                      {plan.price === 0
-                        ? "FREE"
-                        : `₹${plan.price.toLocaleString("en-IN")}`}
+                    <span className={`font-cinzel text-2xl sm:text-3xl font-black ${plan.popular ? "text-white" : "text-[#2B1B17]"}`}>
+                      {plan.price === 0 ? "FREE" : `₹${plan.price.toLocaleString("en-IN")}`}
                     </span>
                     {plan.price > 0 && (
-                      <span className="text-xs text-stone-400">
+                      <span className={`text-[11px] ${plan.popular ? "text-white/80" : "text-[#7A5E54]"}`}>
                         {plan.priceUnit || "/-"}
                       </span>
                     )}
                   </div>
-                  <span className="text-xs block mt-1 font-semibold text-[#FF8917]">
+                  <span className={`text-[11px] block mt-1 font-bold ${plan.popular ? "text-[#F5D68E]" : "text-[#8B1E3F]"}`}>
                     {plan.matches}
                   </span>
                 </div>
 
                 {plan.vendorDiscount && (
-                  <div className="mb-4 p-2.5 rounded-xl bg-[#FF8917]/20 border border-[#FF8917]/40 text-[#FF8917] text-xs font-bold">
+                  <div
+                    className={`mb-3 p-2.5 rounded-xl text-[11px] font-bold ${
+                      plan.popular
+                        ? "bg-white/15 border border-[#F5D68E]/40 text-[#F5D68E]"
+                        : "bg-[#F9F2E8] border border-[#C59B27]/40 text-[#8B1E3F]"
+                    }`}
+                  >
                     ✨ {plan.vendorDiscount}
                   </div>
                 )}
 
-                <ul className="space-y-2.5 text-xs">
+                <ul className="space-y-2 text-xs">
                   {plan.features.map((feat, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#FF8917] shrink-0 mt-0.5" />
-                      <span
-                        className={
-                          plan.popular ? "text-stone-200" : "text-stone-300"
-                        }
-                      >
+                      <Check className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${plan.popular ? "text-[#F5D68E]" : "text-[#8B1E3F]"}`} />
+                      <span className={plan.popular ? "text-white/90" : "text-[#5C433B]"}>
                         {feat}
                       </span>
                     </li>
@@ -169,11 +168,11 @@ export default function PlansPage() {
                 </ul>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-[#FF8917]/25">
+              <div className={`pt-5 mt-5 border-t ${plan.popular ? "border-white/20" : "border-[#F0E4D6]"}`}>
                 {plan.price === 0 ? (
                   <Link
                     href="/register?plan=plan-free"
-                    className="w-full py-3 rounded-full font-extrabold text-xs text-center block transition shadow-md bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202]"
+                    className="w-full py-2.5 rounded-full font-extrabold text-xs text-center block transition bg-[#8B1E3F] hover:bg-[#6E1530] text-white"
                   >
                     Register Free
                   </Link>
@@ -184,13 +183,15 @@ export default function PlansPage() {
                       setPayPlan(plan);
                       setPaymentReceipt(null);
                     }}
-                    className="w-full py-3 rounded-full font-extrabold text-xs text-center flex items-center justify-center gap-1.5 transition shadow-md bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] cursor-pointer"
+                    className={`w-full py-2.5 rounded-full font-extrabold text-xs text-center flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                      plan.popular
+                        ? "bg-[#C59B27] hover:bg-[#B2891E] text-[#2B1B17]"
+                        : "bg-[#8B1E3F] hover:bg-[#6E1530] text-white"
+                    }`}
                   >
                     <QrCode className="w-3.5 h-3.5" />
                     <span>
-                      {plan.ctaLabel
-                        ? `${plan.ctaLabel} — Pay Now`
-                        : `Pay Now (₹${plan.price.toLocaleString("en-IN")})`}
+                      {plan.ctaLabel || `Choose ${plan.name}`}
                     </span>
                   </button>
                 )}
@@ -199,114 +200,113 @@ export default function PlansPage() {
           ))}
         </div>
 
-        {/* 13 PARTNERS SECTION */}
-        <div id="partners" className="pt-10 border-t border-[#FF8917]/25">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#FF8917] bg-[#260606] px-3 py-1 rounded-full border border-[#FF8917]/35">
-              Wedding Resources &amp; Vendor Ecosystem
+        {/* Individual AstroConnect & Marriage Counselling Note */}
+        <div className="mb-16 bg-[#F9F2E8] border border-[#C59B27]/45 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5">
+          <div className="flex items-start gap-3.5">
+            <div className="w-11 h-11 rounded-2xl bg-[#8B1E3F] text-[#F5D68E] flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-cinzel text-lg sm:text-xl font-bold text-[#2B1B17]">
+                Individual Packages for AstroConnect &amp; Marriage Counselling
+              </h3>
+              <p className="text-xs sm:text-sm text-[#5C433B] mt-1">
+                Individual packages for AstroConnect consultations and pre-marital / family Marriage Counselling are also available on request.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/help-support?tab=matchmaking&service=AstroConnect"
+            className="shrink-0 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm inline-flex items-center gap-1.5 transition"
+          >
+            <span>Enquire for Individual Package</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        {/* 14 WEDDING MANAGEMENT PARTNER CATEGORIES */}
+        <div id="partners" className="pt-10 border-t border-[#E8D7C3]">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#8B1E3F] bg-[#F9F2E8] px-3.5 py-1 rounded-full border border-[#C59B27]/40">
+              Wedding Management Ecosystem
             </span>
-            <h2 className="font-cinzel text-2xl sm:text-4xl font-bold text-white mt-2">
-              Our 13 Partner Categories
+            <h2 className="font-cinzel text-2xl sm:text-4xl font-bold text-[#2B1B17] mt-2">
+              14 Wedding Management Categories
             </h2>
-            <p className="text-xs sm:text-sm text-stone-400 mt-1">
-              Connect with curated wedding specialists offering transparent packages without extravagant pressure.
+            <p className="text-xs sm:text-sm text-[#5C433B] mt-1">
+              Filter by vendor type and estimated cost in our wedding management directory.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {PARTNER_CATEGORIES.map((partner) => (
-              <div
+              <Link
                 key={partner.id}
-                className="bg-[#250606] p-5 rounded-2xl border border-[#FF8917]/25 shadow-2xs hover:shadow-md hover:border-[#FF8917]/50 transition flex items-center gap-3.5 group"
+                href={`/venues?vendorType=${encodeURIComponent(partner.name)}`}
+                className="bg-white p-4 rounded-2xl border border-[#E8D7C3] hover:border-[#8B1E3F] hover:shadow-md transition flex items-center gap-3.5 group"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#260606] text-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-11 h-11 rounded-xl bg-[#F9F2E8] text-xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                   {partner.icon}
                 </div>
-                <div>
-                  <h4 className="font-semibold text-white text-xs sm:text-sm group-hover:text-[#FF8917] transition">
+                <div className="min-w-0">
+                  <h4 className="font-bold text-[#2B1B17] text-xs sm:text-sm group-hover:text-[#8B1E3F] transition truncate">
                     {partner.name}
                   </h4>
-                  <Link
-                    href="/venues"
-                    className="text-[11px] text-stone-400 group-hover:text-[#FF8917] flex items-center gap-1 mt-0.5"
-                  >
+                  <span className="text-[11px] text-[#7A5E54] group-hover:text-[#8B1E3F] flex items-center gap-1 mt-0.5">
                     <span>Explore listings</span>
                     <ArrowRight className="w-3 h-3" />
-                  </Link>
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
-          </div>
-
-          <div className="mt-10 p-8 bg-gradient-to-r from-[#3B0808] via-[#2B0606] to-[#1A0202] border border-[#FF8917]/40 text-white rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-            <div>
-              <h3 className="font-cinzel text-xl font-bold">
-                Are you a wedding service provider?
-              </h3>
-              <p className="text-xs text-stone-300 mt-1">
-                List your catering, pandal, banquet hall, photography, or floral decor with Aashirwaad Weddings.
-              </p>
-            </div>
-            <Link
-              href="/vendor-login"
-              className="bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold text-xs px-6 py-3 rounded-full transition shadow-md whitespace-nowrap"
-            >
-              Vendor Partner Portal
-            </Link>
           </div>
         </div>
       </div>
 
       {/* PAY NOW UPI QR MODAL */}
       {payPlan && (
-        <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#250606] border border-[#FF8917]/50 rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative my-8">
+        <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white border border-[#E8D7C3] rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl relative my-8">
             <button
               type="button"
               onClick={closeModal}
               aria-label="Close payment modal"
-              className="absolute top-4 right-4 p-1.5 rounded-full bg-[#1A0202] text-stone-300 hover:text-[#FF8917] cursor-pointer"
+              className="absolute top-4 right-4 p-1.5 rounded-full bg-[#F9F2E8] text-[#5C433B] hover:text-[#8B1E3F] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             {paymentReceipt ? (
               <div className="text-center space-y-4 py-3">
-                <div className="w-14 h-14 rounded-full bg-[#FF8917]/20 text-[#FF8917] flex items-center justify-center mx-auto">
+                <div className="w-14 h-14 rounded-full bg-[#F9F2E8] text-[#8B1E3F] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-9 h-9" />
                 </div>
-                <h3 className="font-cinzel text-2xl font-bold text-white">
-                  Payment Verification Submitted!
+                <h3 className="font-cinzel text-2xl font-bold text-[#2B1B17]">
+                  Payment Submitted for Confirmation
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-300">
-                  Thank you, <strong>{paymentReceipt.payerName}</strong>. Our accounts team will verify UTR{" "}
-                  <strong className="text-[#FF8917]">{paymentReceipt.utr}</strong> and activate your{" "}
-                  <strong>{paymentReceipt.planName}</strong> plan shortly.
+                <p className="text-xs sm:text-sm text-[#5C433B]">
+                  Thank you, <strong>{paymentReceipt.payerName}</strong>. Our accounts desk will confirm UTR{" "}
+                  <strong className="text-[#8B1E3F]">{paymentReceipt.utr}</strong> and activate your{" "}
+                  <strong>{paymentReceipt.planName}</strong> plan within 24 working hours.
                 </p>
-                <div className="bg-[#1A0202] border border-[#FF8917]/30 rounded-2xl p-4 text-left text-xs space-y-1.5">
+                <div className="bg-[#F9F2E8] border border-[#E8D7C3] rounded-2xl p-4 text-left text-xs space-y-1.5">
                   <div className="flex justify-between">
-                    <span className="text-stone-400">Receipt ID:</span>
-                    <span className="font-mono font-bold text-[#FF8917]">
-                      {paymentReceipt.paymentId}
-                    </span>
+                    <span className="text-[#6E544B]">Receipt ID:</span>
+                    <span className="font-mono font-bold text-[#8B1E3F]">{paymentReceipt.paymentId}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-stone-400">Plan:</span>
-                    <span className="font-semibold text-white">
-                      {paymentReceipt.planName}
-                    </span>
+                    <span className="text-[#6E544B]">Plan:</span>
+                    <span className="font-semibold text-[#2B1B17]">{paymentReceipt.planName}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-stone-400">Amount:</span>
-                    <span className="font-bold text-[#FF8917]">
-                      ₹{paymentReceipt.amount.toLocaleString("en-IN")}
-                    </span>
+                    <span className="text-[#6E544B]">Amount:</span>
+                    <span className="font-bold text-[#8B1E3F]">₹{paymentReceipt.amount.toLocaleString("en-IN")}</span>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold px-6 py-2.5 rounded-full text-xs cursor-pointer"
+                  className="bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-6 py-2.5 rounded-full text-xs cursor-pointer"
                 >
                   Done
                 </button>
@@ -314,42 +314,36 @@ export default function PlansPage() {
             ) : (
               <form onSubmit={handleConfirmPayment} className="space-y-4">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF8917]">
-                    Instant Plan Activation via UPI
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#C59B27]">
+                    Official UPI Payment
                   </span>
-                  <h3 className="font-cinzel text-xl font-bold text-white mt-0.5">
+                  <h3 className="font-cinzel text-xl font-bold text-[#2B1B17] mt-0.5">
                     Pay for {payPlan.name} ({payPlan.duration})
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-stone-300 mb-1">
-                      Full Name *
-                    </label>
+                    <label className="block text-[11px] font-bold text-[#2B1B17] mb-1">Full Name *</label>
                     <input
                       type="text"
                       required
                       placeholder="Your full name"
                       value={payerName}
                       onChange={(e) => setPayerName(e.target.value)}
-                      className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                      className="w-full bg-[#FFFDF9] border border-[#D8C3AE] rounded-xl px-3 py-2 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-stone-300 mb-1">
-                      Registered Mobile *
-                    </label>
+                    <label className="block text-[11px] font-bold text-[#2B1B17] mb-1">Registered Mobile *</label>
                     <input
                       type="tel"
                       required
                       maxLength={10}
                       placeholder="10-digit mobile"
                       value={payerPhone}
-                      onChange={(e) =>
-                        setPayerPhone(e.target.value.replace(/\D/g, ""))
-                      }
-                      className="w-full bg-[#2C0808] border border-[#FF8917]/35 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF8917]"
+                      onChange={(e) => setPayerPhone(e.target.value.replace(/\D/g, ""))}
+                      className="w-full bg-[#FFFDF9] border border-[#D8C3AE] rounded-xl px-3 py-2 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                     />
                   </div>
                 </div>
@@ -361,17 +355,17 @@ export default function PlansPage() {
                   onUtrChange={setUtr}
                 />
 
-                <p className="text-[11px] text-stone-400 leading-relaxed bg-[#1A0202] border border-[#FF8917]/20 rounded-xl p-2.5">
+                <p className="text-[11px] text-[#5C433B] leading-relaxed bg-[#F9F2E8] border border-[#E8D7C3] rounded-xl p-2.5">
                   By confirming payment, you agree to our{" "}
-                  <Link href="/refund-policy" className="text-[#FF8917] underline font-semibold">
+                  <Link href="/refund-policy" className="text-[#8B1E3F] underline font-semibold">
                     Refund &amp; Cancellation Policy
-                  </Link>{" "}
-                  (activation within 24 working hours; eligible refund within 7 days before any match unlock or consultation).
+                  </Link>
+                  .
                 </p>
 
                 <button
                   type="submit"
-                  className="smooth-btn w-full bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-3 rounded-xl text-sm shadow-md cursor-pointer transition"
+                  className="w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold py-3 rounded-xl text-sm shadow-sm cursor-pointer transition"
                 >
                   Confirm Payment (₹{payPlan.price.toLocaleString("en-IN")})
                 </button>

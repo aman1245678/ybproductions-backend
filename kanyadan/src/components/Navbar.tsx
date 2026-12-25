@@ -3,636 +3,379 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  Home,
-  User,
-  UserPlus,
   Menu,
   X,
-  Phone,
   Mail,
-  MapPin,
-  Smartphone,
   Headphones,
   ChevronDown,
-  ChevronRight,
+  User,
+  UserPlus,
+  Flag,
+  Shield,
+  Sparkles,
 } from "lucide-react";
-import { BROWSE_FILTER_MENU } from "@/lib/matches-data";
-
-type BrowseKey = keyof typeof BROWSE_FILTER_MENU;
-
-const BROWSE_PARAM_MAP: Record<BrowseKey, string> = {
-  "Mother Tongue": "motherTongue",
-  Caste: "caste",
-  Religion: "religion",
-  City: "city",
-  Occupation: "occupation",
-  State: "city",
-  NRI: "city",
-  College: "college",
-};
+import { WEDDING_MANAGEMENT_CATEGORIES } from "@/lib/plans-config";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileFindMatchesOpen, setMobileFindMatchesOpen] = useState(false);
-  const [mobileVenuesOpen, setMobileVenuesOpen] = useState(false);
-  const [mobileWeddingMgmtOpen, setMobileWeddingMgmtOpen] = useState(false);
-  const [mobileLoginOpen, setMobileLoginOpen] = useState(false);
-  const [desktopLoginOpen, setDesktopLoginOpen] = useState(false);
-  const [activeBrowseCat, setActiveBrowseCat] = useState<BrowseKey>("Caste");
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileWeddingOpen, setMobileWeddingOpen] = useState(false);
+  const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
+
+  const closeAllMobile = () => {
+    setMobileMenuOpen(false);
+    setMobileServicesOpen(false);
+    setMobileWeddingOpen(false);
+    setMobileCategoriesOpen(false);
+  };
 
   return (
-    <header className="nav-fade-down sticky top-0 z-50 w-full select-none shadow-[0_4px_24px_rgba(255,137,23,0.2)] bg-[#1A0202]">
-      {/* 1. TOP UTILITY BAR */}
-      <div className="bg-[#1A0202] text-stone-300 text-[11px] py-1.5 px-4 sm:px-6 lg:px-8 border-b border-[#FF8917]/25">
-        <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-2">
-          {/* Left: Phone | Email | Official Tagline */}
-          <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
-            <a
-              href="tel:+918368595223"
-              className="inline-flex items-center gap-1 text-stone-200 hover:text-[#FF8917] font-medium transition"
-            >
-              <Phone className="w-3 h-3 text-[#FF8917]" />
-              <span>+91 83685 95223</span>
-            </a>
-            <span className="text-[#FF8917]/50 hidden sm:inline">|</span>
-            <a
-              href="mailto:aashirwadmatrimonial76@gmail.com"
-              className="hidden sm:inline-flex items-center gap-1 text-stone-200 hover:text-[#FF8917] font-medium transition"
-            >
-              <Mail className="w-3 h-3 text-[#FF8917]" />
-              <span>aashirwadmatrimonial76@gmail.com</span>
-            </a>
-            <span className="text-[#FF8917]/50 hidden lg:inline">|</span>
-            <span className="hidden lg:inline-flex items-center gap-1 text-[#FF8917] font-semibold">
-              <MapPin className="w-3 h-3 text-[#FF8917]" />
-              <span>
-                Trusted Matchmaking &amp; Family Introductions
-              </span>
-            </span>
-          </div>
+    <header className="nav-fade-down sticky top-0 z-50 w-full select-none shadow-sm bg-[#FFFDF9] border-b border-[#E8D7C3]">
+      {/* 1. CLEAN LIGHT TOPBAR (No mobile number, no old tagline) */}
+      <div className="bg-[#8B1E3F] text-[#FFFDF9] text-[11px] py-1.5 px-3 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <a
+            href="mailto:aashirwadmatrimonial76@gmail.com"
+            className="inline-flex items-center gap-1.5 text-[#FFFDF9]/95 hover:text-[#F5D68E] font-medium transition truncate"
+          >
+            <Mail className="w-3.5 h-3.5 text-[#F5D68E] shrink-0" />
+            <span className="truncate">aashirwadmatrimonial76@gmail.com</span>
+          </a>
 
-          {/* Right: Speak to an Expert | Help & Support | Language */}
-          <div className="flex items-center gap-3 sm:gap-4 text-stone-300 font-medium shrink-0">
+          <div className="flex items-center gap-3 sm:gap-4 font-medium shrink-0">
             <Link
-              href="/personal-matchmaker"
-              className="inline-flex items-center gap-1 hover:text-[#FF8917] transition"
+              href="/help-support"
+              className="inline-flex items-center gap-1 hover:text-[#F5D68E] transition"
             >
-              <Phone className="w-3 h-3 text-[#FF8917]" />
-              <span>Speak to an Expert</span>
-            </Link>
-            <span className="text-[#FF8917]/50">|</span>
-            <Link
-              href="/business-inquiry"
-              className="inline-flex items-center gap-1 hover:text-[#FF8917] transition"
-            >
-              <Headphones className="w-3 h-3 text-[#FF8917]" />
+              <Headphones className="w-3.5 h-3.5 text-[#F5D68E]" />
               <span>Help &amp; Support</span>
             </Link>
-            <span className="text-[#FF8917]/50 hidden sm:inline">|</span>
-            <div className="hidden sm:inline-flex items-center gap-1 text-stone-300 cursor-pointer hover:text-[#FF8917]">
-              <span>English / हिंदी</span>
-              <ChevronDown className="w-3 h-3 text-stone-400" />
-            </div>
+            <span className="text-white/30 hidden sm:inline">|</span>
+            <Link
+              href="/report"
+              className="hidden sm:inline-flex items-center gap-1 hover:text-[#F5D68E] transition"
+            >
+              <Flag className="w-3 h-3 text-[#F5D68E]" />
+              <span>Report Incident</span>
+            </Link>
+            <span className="text-white/30 hidden md:inline">|</span>
+            <Link
+              href="/admin"
+              className="hidden md:inline-flex items-center gap-1 hover:text-[#F5D68E] transition"
+            >
+              <Shield className="w-3 h-3 text-[#F5D68E]" />
+              <span>Admin Panel</span>
+            </Link>
           </div>
         </div>
       </div>
 
       {/* 2. MAIN NAVIGATION ROW */}
-      <div className="bg-[#1A0202]/95 backdrop-blur-md border-b border-[#FF8917]/25 py-2 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-2 xl:gap-4">
-          {/* Brand Logo (Transparent Silver-White Directly on Dark #1A0202 Header) */}
-          <Link href="/" className="flex items-center shrink-0 group">
-            <img
-              src="/aashirwaad-matrimony/logo.png?v=7"
-              alt="AASHIRWAAD Matrimony"
-              className="h-11 sm:h-12 md:h-14 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.18)] transition duration-200 group-hover:scale-[1.03]"
-            />
+      <div className="bg-[#FFFDF9]/95 backdrop-blur-md py-2.5 px-3 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+          {/* Brand Logo */}
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+            <div className="bg-[#8B1E3F] rounded-xl px-2.5 py-1 shadow-xs">
+              <img
+                src="/aashirwaad-matrimony/logo.png?v=7"
+                alt="AASHIRWAAD Matrimony"
+                className="h-9 sm:h-10 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
+              />
+            </div>
           </Link>
 
-          {/* Desktop Nav Items */}
-          <nav className="hidden xl:flex items-center gap-4 2xl:gap-5 text-xs font-semibold text-stone-200 whitespace-nowrap">
-            {/* 1. Home */}
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#FF8917] to-[#E07107] hover:from-[#FFA03D] hover:to-[#FF8917] text-[#1A0202] font-extrabold px-3.5 py-1.5 rounded-full shadow-[0_0_16px_rgba(255,137,23,0.4)] transition shrink-0"
-            >
-              <Home className="w-3.5 h-3.5" />
-              <span>Home</span>
+          {/* Desktop Navigation */}
+          <nav className="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-[#2B1B17]">
+            <Link href="/" className="hover:text-[#8B1E3F] transition">
+              Home
             </Link>
 
-            {/* 2. FIND MATCHES (Zones + Jeevansathi-style Browse Profiles By Filter) */}
-            <div className="relative group">
-              <Link
-                href="/matches"
-                className="flex items-center gap-1 py-2 text-stone-200 hover:text-[#FF8917] transition font-semibold cursor-pointer"
-              >
-                <span>Find Matches</span>
-                <ChevronDown className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#FF8917] group-hover:rotate-180 transition-transform duration-200" />
-              </Link>
+            <Link href="/about" className="hover:text-[#8B1E3F] transition">
+              About Us
+            </Link>
 
-              {/* Mega Filter Panel (Zones + Browse Profiles By) */}
-              <div className="absolute top-full left-0 w-[620px] bg-[#240505] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] border border-[#FF8917]/40 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 transform group-hover:translate-y-0 translate-y-1 overflow-hidden">
-                {/* Top Zone Row */}
-                <div className="bg-[#1A0202] px-4 py-2.5 border-b border-[#FF8917]/25 flex items-center flex-wrap gap-2">
-                  <span className="text-[10px] uppercase tracking-wider font-bold text-stone-400 mr-1">
-                    Select Zone:
-                  </span>
+            <Link href="/how-it-works" className="hover:text-[#8B1E3F] transition">
+              How it Works
+            </Link>
+
+            {/* Our Services Dropdown (All 5 Core Services + 14 Wedding Mgmt Categories) */}
+            <div className="relative group">
+              <button
+                type="button"
+                className="flex items-center gap-1 py-2 hover:text-[#8B1E3F] transition cursor-pointer"
+              >
+                <span>Our Services</span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#8B1E3F] group-hover:rotate-180 transition-transform duration-200" />
+              </button>
+
+              <div className="absolute top-full left-0 w-[640px] bg-white rounded-2xl shadow-2xl border border-[#E8D7C3] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 p-5 grid grid-cols-12 gap-5">
+                {/* Left: 5 Core Services */}
+                <div className="col-span-5 space-y-1.5 border-r border-[#F0E4D6] pr-4">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#C59B27] mb-2">
+                    Core Services
+                  </p>
                   <Link
-                    href="/matches?zone=regular"
-                    className="px-3 py-1 rounded-full bg-[#FF8917]/15 border border-[#FF8917]/50 text-[#FF8917] hover:bg-[#FF8917] hover:text-[#1A0202] text-[11px] font-bold transition"
+                    href="/matches"
+                    className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] text-xs font-bold text-[#2B1B17] hover:text-[#8B1E3F] transition"
                   >
-                    Regular Zone
+                    Matrimonial Services
                   </Link>
                   <Link
-                    href="/matches?zone=vip"
-                    className="px-3 py-1 rounded-full bg-[#2C0808] border border-[#FF8917]/30 text-stone-200 hover:border-[#FF8917] hover:text-[#FF8917] text-[11px] font-semibold transition"
+                    href="/about#verification"
+                    className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] text-xs font-bold text-[#2B1B17] hover:text-[#8B1E3F] transition"
                   >
-                    Premium / VIP Zone
+                    Background Verification
                   </Link>
                   <Link
-                    href="/matches?zone=community-wedding"
-                    className="px-3 py-1 rounded-full bg-[#2C0808] border border-[#FF8917]/30 text-stone-200 hover:border-[#FF8917] hover:text-[#FF8917] text-[11px] font-semibold transition"
+                    href="/help-support?tab=matchmaking&service=AstroConnect"
+                    className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] text-xs font-bold text-[#2B1B17] hover:text-[#8B1E3F] transition"
                   >
-                    Community Wedding Zone
+                    AstroConnect
+                  </Link>
+                  <Link
+                    href="/venues"
+                    className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] text-xs font-bold text-[#8B1E3F] transition"
+                  >
+                    Wedding Management →
+                  </Link>
+                  <Link
+                    href="/help-support?tab=matchmaking&service=Marriage%20Counselling"
+                    className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] text-xs font-bold text-[#2B1B17] hover:text-[#8B1E3F] transition"
+                  >
+                    Marriage Counselling
                   </Link>
                 </div>
 
-                {/* Jeevansathi-Style 2-Column Browse Profiles By */}
-                <div className="grid grid-cols-12 min-h-[260px]">
-                  {/* Left Category Column */}
-                  <div className="col-span-4 bg-[#1D0303] border-r border-[#FF8917]/20 py-2">
-                    <div className="px-3.5 py-1 text-[10px] uppercase tracking-wider text-stone-500 font-bold">
-                      Browse Profiles By
-                    </div>
-                    {(Object.keys(BROWSE_FILTER_MENU) as BrowseKey[]).map(
-                      (catKey) => (
-                        <button
-                          key={catKey}
-                          type="button"
-                          onMouseEnter={() => setActiveBrowseCat(catKey)}
-                          onClick={() => setActiveBrowseCat(catKey)}
-                          className={`w-full flex items-center justify-between px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
-                            activeBrowseCat === catKey
-                              ? "bg-[#FF8917]/20 text-[#FF8917]"
-                              : "text-stone-300 hover:text-white hover:bg-[#FF8917]/10"
-                          }`}
-                        >
-                          <span>{catKey}</span>
-                          <ChevronRight className="w-3.5 h-3.5 opacity-70" />
-                        </button>
-                      )
-                    )}
-                  </div>
-
-                  {/* Right Values Grid */}
-                  <div className="col-span-8 p-4">
-                    <div className="text-[11px] uppercase tracking-wider font-bold text-[#FF8917] mb-2.5">
-                      Filter by {activeBrowseCat}
-                    </div>
-                    <div className="grid grid-cols-3 gap-x-3 gap-y-2">
-                      {BROWSE_FILTER_MENU[activeBrowseCat].map((val) => (
-                        <Link
-                          key={val}
-                          href={`/matches?${BROWSE_PARAM_MAP[activeBrowseCat]}=${encodeURIComponent(
-                            val
-                          )}`}
-                          className="text-xs text-stone-200 hover:text-[#FF8917] font-medium truncate transition"
-                        >
-                          {val}
-                        </Link>
-                      ))}
-                    </div>
-                    <div className="mt-4 pt-3 border-t border-[#FF8917]/20">
+                {/* Right: 14 Wedding Management Dropdown Items */}
+                <div className="col-span-7">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#C59B27] mb-2">
+                    Wedding Management Directory
+                  </p>
+                  <div className="grid grid-cols-2 gap-1">
+                    {WEDDING_MANAGEMENT_CATEGORIES.map((cat) => (
                       <Link
-                        href="/matches"
-                        className="text-xs font-bold text-[#FF8917] hover:underline"
+                        key={cat}
+                        href={`/venues?vendorType=${encodeURIComponent(cat)}`}
+                        className="px-2.5 py-1.5 rounded-lg hover:bg-[#F9F2E8] text-[11px] font-medium text-[#4A352E] hover:text-[#8B1E3F] transition truncate"
                       >
-                        Open Full Match Filters →
+                        {cat}
                       </Link>
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* 3. VENUES & VENDORS */}
+            {/* Categories / Classifications Dropdown */}
             <div className="relative group">
               <button
                 type="button"
-                className="flex items-center gap-1 py-2 text-stone-200 hover:text-[#FF8917] transition font-semibold cursor-pointer"
+                className="flex items-center gap-1 py-2 hover:text-[#8B1E3F] transition cursor-pointer"
               >
-                <span>Venues &amp; Vendors</span>
-                <ChevronDown className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#FF8917] group-hover:rotate-180 transition-transform duration-200" />
+                <span>Categories</span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#8B1E3F] group-hover:rotate-180 transition-transform duration-200" />
               </button>
 
-              <div className="absolute top-full left-0 w-56 bg-[#240505] rounded-xl shadow-[0_14px_36px_rgba(0,0,0,0.85)] border border-[#FF8917]/35 py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 transform group-hover:translate-y-0 translate-y-1">
+              <div className="absolute top-full left-0 w-64 bg-white rounded-2xl shadow-2xl border border-[#E8D7C3] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 p-3 space-y-1">
                 <Link
-                  href="/venues?category=WEDDING_VENUES"
-                  className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
+                  href="/matches?zone=regular"
+                  className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] transition"
                 >
-                  List of Wedding Venues
+                  <div className="text-xs font-bold text-[#2B1B17]">Regular Zone</div>
+                  <div className="text-[10px] text-[#6E544B]">Everyday family matchmaking</div>
                 </Link>
                 <Link
-                  href="/venues?category=PHOTOGRAPHERS"
-                  className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
+                  href="/matches?zone=vip"
+                  className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] transition"
                 >
-                  Wedding Photographers
+                  <div className="text-xs font-bold text-[#8B1E3F]">Premium Zone</div>
+                  <div className="text-[10px] text-[#6E544B]">Curated high-priority introductions</div>
                 </Link>
                 <Link
-                  href="/venues?category=MAKEUP_ARTISTS"
-                  className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
+                  href="/matches?zone=simple"
+                  className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] transition"
                 >
-                  Bridal Makeup Artists
-                </Link>
-                <Link
-                  href="/venues?category=DECORATORS"
-                  className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
-                >
-                  Wedding Decorators
-                </Link>
-                <Link
-                  href="/venues?category=CATERERS"
-                  className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
-                >
-                  Wedding Caterers
-                </Link>
-                <Link
-                  href="/venues?category=MEHENDI_ARTISTS"
-                  className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
-                >
-                  Mehendi Artists
-                </Link>
-                <Link
-                  href="/venues?category=ENTERTAINMENT"
-                  className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
-                >
-                  DJ, Music &amp; Entertainment
-                </Link>
-                <div className="my-1 border-t border-[#FF8917]/25" />
-                <Link
-                  href="/venues"
-                  className="block px-4 py-2 text-xs font-bold text-[#FF8917] hover:bg-[#FF8917]/20 transition"
-                >
-                  View All Venues &amp; Vendors
-                </Link>
-              </div>
-            </div>
-
-            {/* 4. WEDDING MANAGEMENT (Filter by Service & Budget) */}
-            <div className="relative group">
-              <button
-                type="button"
-                className="flex items-center gap-1 py-2 text-stone-200 hover:text-[#FF8917] transition font-semibold cursor-pointer"
-              >
-                <span>Wedding Management</span>
-                <ChevronDown className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#FF8917] group-hover:rotate-180 transition-transform duration-200" />
-              </button>
-
-              <div className="absolute top-full left-0 w-60 bg-[#240505] rounded-xl shadow-[0_14px_36px_rgba(0,0,0,0.85)] border border-[#FF8917]/35 py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 transform group-hover:translate-y-0 translate-y-1">
-                <Link
-                  href="/packages"
-                  className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
-                >
-                  Wedding Packages &amp; Budget Filter
-                </Link>
-                <Link
-                  href="/packages#wedding-filter"
-                  className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
-                >
-                  Find Services (Pandit, Pandal, Decor)
+                  <div className="text-xs font-bold text-[#2B1B17]">Simple Weddings</div>
+                  <div className="text-[10px] text-[#6E544B]">Graceful, minimalist ceremonies</div>
                 </Link>
                 <Link
                   href="/community-wedding"
-                  className="block px-4 py-2 text-xs font-bold text-[#FF8917] hover:bg-[#FF8917]/20 transition"
+                  className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] transition"
                 >
-                  Register for Community Wedding
-                </Link>
-                <Link
-                  href="/vendor-login"
-                  className="block px-4 py-2 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
-                >
-                  Vendor Partner Portal
+                  <div className="text-xs font-bold text-[#2B1B17]">Group / Community Weddings</div>
+                  <div className="text-[10px] text-[#6E544B]">Dignified Samuhik Vivah</div>
                 </Link>
               </div>
             </div>
 
-            {/* 5. BUSINESS & EVENT INQUIRY (Separate Top-Level Button) */}
-            <Link
-              href="/business-inquiry"
-              className="py-2 text-stone-200 hover:text-[#FF8917] transition font-semibold"
-            >
-              Business &amp; Event Inquiry
+            <Link href="/plans" className="hover:text-[#8B1E3F] transition">
+              Choose a Plan
             </Link>
 
-            {/* 6. CHOOSE A PLAN (Separate Subscription & Plans Link) */}
-            <Link
-              href="/plans"
-              className="py-2 text-[#FF8917] hover:text-white transition font-bold"
-            >
-              Choose a Plan
+            <Link href="/help-support" className="hover:text-[#8B1E3F] transition">
+              Speak to an Expert
             </Link>
           </nav>
 
-          {/* Right Action Buttons */}
-          <div className="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap">
-            {/* Login Dropdown (Click + Hover: Matrimonial Match / Vendor) */}
-            <div
-              className="relative group"
-              onMouseLeave={() => setDesktopLoginOpen(false)}
+          {/* Right Action Buttons (Desktop) */}
+          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+            <Link
+              href="/account"
+              className="inline-flex items-center gap-1.5 border border-[#8B1E3F]/30 hover:border-[#8B1E3F] bg-[#F9F2E8] text-[#8B1E3F] font-bold px-3.5 py-2 rounded-full text-xs transition"
             >
-              <button
-                type="button"
-                onClick={() => setDesktopLoginOpen((prev) => !prev)}
-                className="smooth-btn border border-[#FF8917]/70 hover:border-[#FF8917] bg-[#240505] hover:bg-[#FF8917]/15 text-stone-100 hover:text-white rounded-full px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
-              >
-                <User className="w-3.5 h-3.5 text-[#FF8917]" />
-                <span>Login</span>
-                <ChevronDown className={`w-3 h-3 text-stone-400 group-hover:text-[#FF8917] transition-transform ${desktopLoginOpen ? "rotate-180" : ""}`} />
-              </button>
-
-              <div
-                className={`absolute top-full right-0 mt-1 w-56 bg-[#240505] rounded-xl shadow-[0_14px_36px_rgba(0,0,0,0.9)] border border-[#FF8917]/45 py-1.5 z-50 transition-all duration-150 ${
-                  desktopLoginOpen
-                    ? "opacity-100 visible translate-y-0"
-                    : "opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0"
-                }`}
-              >
-                <Link
-                  href="/register"
-                  onClick={() => setDesktopLoginOpen(false)}
-                  className="block px-4 py-2.5 text-xs font-semibold text-stone-200 hover:text-white hover:bg-[#FF8917]/20 transition"
-                >
-                  <div>Matrimonial Match</div>
-                  <div className="text-[10px] text-stone-400 font-normal">Bride / Groom profile login</div>
-                </Link>
-                <div className="my-1 border-t border-[#FF8917]/20" />
-                <Link
-                  href="/vendor-login"
-                  onClick={() => setDesktopLoginOpen(false)}
-                  className="block px-4 py-2.5 text-xs font-bold text-[#FF8917] hover:bg-[#FF8917]/20 transition"
-                >
-                  <div>Vendor Login</div>
-                  <div className="text-[10px] text-stone-300 font-normal">Self-service partner listing portal</div>
-                </Link>
-              </div>
-            </div>
-
-            {/* Register Profile Button */}
+              <User className="w-3.5 h-3.5" />
+              <span>My Account</span>
+            </Link>
             <Link
               href="/register"
-              className="smooth-btn bg-gradient-to-r from-[#FF8917] to-[#E07107] hover:from-[#FFA03D] hover:to-[#FF8917] text-[#1A0202] font-extrabold rounded-full px-4 py-1.5 text-xs flex items-center gap-1.5 shadow-[0_0_18px_rgba(255,137,23,0.4)] transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-4 py-2 rounded-full text-xs shadow-sm transition"
             >
               <UserPlus className="w-3.5 h-3.5" />
-              <span>Register Profile</span>
+              <span>Login / Register</span>
             </Link>
           </div>
 
           {/* Mobile Hamburger Button */}
-          <div className="flex xl:hidden">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-stone-200 hover:bg-[#FF8917]/15 focus:outline-none"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6" />
-              )}
-            </button>
-          </div>
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="xl:hidden p-2 rounded-xl bg-[#F9F2E8] border border-[#E8D7C3] text-[#8B1E3F] hover:bg-[#8B1E3F] hover:text-white transition cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* 3. MOBILE RESPONSIVE DRAWER */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#1A0202] border-b border-[#FF8917]/30 px-5 pt-3 pb-6 space-y-2 text-sm text-stone-200 shadow-2xl max-h-[85vh] overflow-y-auto">
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg text-white font-bold bg-[#FF8917]/20 border border-[#FF8917]"
-          >
-            <Home className="w-4 h-4 text-[#FF8917]" />
-            <span>Home</span>
-          </Link>
-
-          {/* Find Matches */}
-          <div className="border border-[#FF8917]/25 rounded-xl overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setMobileFindMatchesOpen(!mobileFindMatchesOpen)}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-white bg-[#260606]"
+        <div className="xl:hidden bg-[#FFFDF9] border-t border-[#E8D7C3] shadow-xl max-h-[82vh] overflow-y-auto px-4 py-4 space-y-2">
+          <div className="grid grid-cols-2 gap-2 pb-3 border-b border-[#E8D7C3]">
+            <Link
+              href="/account"
+              onClick={closeAllMobile}
+              className="flex items-center justify-center gap-1.5 bg-[#F9F2E8] border border-[#8B1E3F]/30 text-[#8B1E3F] font-bold py-2.5 rounded-xl text-xs"
             >
-              <span>Find Matches (Zones &amp; Filters)</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 text-stone-400 transition-transform ${
-                  mobileFindMatchesOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-            {mobileFindMatchesOpen && (
-              <div className="p-1 space-y-0.5 bg-[#1A0202] text-xs">
-                <Link
-                  href="/matches?zone=regular"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-[#FF8917] font-bold"
-                >
-                  Regular Zone
-                </Link>
-                <Link
-                  href="/matches?zone=vip"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
-                >
-                  Premium / VIP Zone
-                </Link>
-                <Link
-                  href="/matches?zone=community-wedding"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
-                >
-                  Community Wedding Zone
-                </Link>
-                <Link
-                  href="/community-wedding"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-[#FF8917] font-bold"
-                >
-                  Register for Community Wedding
-                </Link>
-                <Link
-                  href="/matches"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-semibold border-t border-[#FF8917]/20"
-                >
-                  Browse Profiles by Caste / Religion / City
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* Venues & Vendors */}
-          <div className="border border-[#FF8917]/25 rounded-xl overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setMobileVenuesOpen(!mobileVenuesOpen)}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-white bg-[#260606]"
-            >
-              <span>Venues &amp; Vendors</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 text-stone-400 transition-transform ${
-                  mobileVenuesOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-            {mobileVenuesOpen && (
-              <div className="p-1 space-y-0.5 bg-[#1A0202] text-xs">
-                <Link
-                  href="/venues?category=WEDDING_VENUES"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
-                >
-                  List of Wedding Venues
-                </Link>
-                <Link
-                  href="/venues?category=PHOTOGRAPHERS"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
-                >
-                  Wedding Photographers
-                </Link>
-                <Link
-                  href="/venues?category=MAKEUP_ARTISTS"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
-                >
-                  Bridal Makeup Artists
-                </Link>
-                <Link
-                  href="/venues?category=DECORATORS"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
-                >
-                  Wedding Decorators
-                </Link>
-                <Link
-                  href="/venues?category=CATERERS"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
-                >
-                  Wedding Caterers
-                </Link>
-                <Link
-                  href="/venues"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-[#FF8917] font-bold border-t border-[#FF8917]/20"
-                >
-                  View All Venues &amp; Vendors
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* Wedding Management */}
-          <div className="border border-[#FF8917]/25 rounded-xl overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setMobileWeddingMgmtOpen(!mobileWeddingMgmtOpen)}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-white bg-[#260606]"
-            >
-              <span>Wedding Management</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 text-stone-400 transition-transform ${
-                  mobileWeddingMgmtOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-            {mobileWeddingMgmtOpen && (
-              <div className="p-1 space-y-0.5 bg-[#1A0202] text-xs">
-                <Link
-                  href="/packages"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
-                >
-                  Wedding Packages &amp; Budget Filter
-                </Link>
-                <Link
-                  href="/packages#wedding-filter"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
-                >
-                  Find Services (Pandit, Pandal, Decor)
-                </Link>
-                <Link
-                  href="/vendor-login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
-                >
-                  Vendor Partner Portal
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* Separate Mobile Links: Business Inquiry + Choose a Plan + Login */}
-          <Link
-            href="/business-inquiry"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3.5 py-2.5 rounded-xl border border-[#FF8917]/25 bg-[#260606] text-xs font-bold text-white"
-          >
-            Business &amp; Event Inquiry
-          </Link>
-
-          <Link
-            href="/plans"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3.5 py-2.5 rounded-xl border border-[#FF8917]/40 bg-[#260606] text-xs font-bold text-[#FF8917]"
-          >
-            Choose a Plan (Subscriptions)
-          </Link>
-
-          <div className="border border-[#FF8917]/25 rounded-xl overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setMobileLoginOpen(!mobileLoginOpen)}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-white bg-[#260606]"
-            >
-              <span>Login (Match / Vendor)</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 text-stone-400 transition-transform ${
-                  mobileLoginOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-            {mobileLoginOpen && (
-              <div className="p-1 space-y-0.5 bg-[#1A0202] text-xs">
-                <Link
-                  href="/register"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-stone-200 font-medium"
-                >
-                  Matrimonial Match Login
-                </Link>
-                <Link
-                  href="/vendor-login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-lg hover:bg-[#FF8917]/15 text-[#FF8917] font-bold"
-                >
-                  Vendor Partner Login
-                </Link>
-              </div>
-            )}
-          </div>
-
-          <div className="pt-2 flex flex-col gap-2">
+              <User className="w-3.5 h-3.5" />
+              <span>My Account</span>
+            </Link>
             <Link
               href="/register"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center bg-gradient-to-r from-[#FF8917] to-[#E07107] text-[#1A0202] font-extrabold py-2.5 rounded-full shadow-md text-xs"
+              onClick={closeAllMobile}
+              className="flex items-center justify-center gap-1.5 bg-[#8B1E3F] text-white font-bold py-2.5 rounded-xl text-xs"
             >
-              Register Profile
+              <UserPlus className="w-3.5 h-3.5" />
+              <span>Login / Register</span>
             </Link>
           </div>
+
+          <Link href="/" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#2B1B17] hover:bg-[#F9F2E8]">
+            Home
+          </Link>
+          <Link href="/about" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#2B1B17] hover:bg-[#F9F2E8]">
+            About Us
+          </Link>
+          <Link href="/how-it-works" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#2B1B17] hover:bg-[#F9F2E8]">
+            How it Works
+          </Link>
+
+          {/* Mobile Our Services Accordion */}
+          <div className="rounded-xl border border-[#E8D7C3] bg-[#F9F2E8]/60 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setMobileServicesOpen((v) => !v)}
+              className="w-full flex items-center justify-between py-2.5 px-3 text-sm font-bold text-[#8B1E3F] cursor-pointer"
+            >
+              <span>Our Services</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`} />
+            </button>
+            {mobileServicesOpen && (
+              <div className="px-3 pb-3 space-y-1 text-xs">
+                <Link href="/matches" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
+                  • Matrimonial Services
+                </Link>
+                <Link href="/about#verification" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
+                  • Background Verification
+                </Link>
+                <Link href="/help-support?tab=matchmaking&service=AstroConnect" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
+                  • AstroConnect
+                </Link>
+                <Link href="/help-support?tab=matchmaking&service=Marriage%20Counselling" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
+                  • Marriage Counselling
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setMobileWeddingOpen((v) => !v)}
+                  className="w-full flex items-center justify-between py-1.5 font-bold text-[#8B1E3F] cursor-pointer"
+                >
+                  <span>• Wedding Management (14 Categories)</span>
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${mobileWeddingOpen ? "rotate-180" : ""}`} />
+                </button>
+                {mobileWeddingOpen && (
+                  <div className="pl-3 space-y-1 border-l-2 border-[#C59B27]/50">
+                    {WEDDING_MANAGEMENT_CATEGORIES.map((cat) => (
+                      <Link
+                        key={cat}
+                        href={`/venues?vendorType=${encodeURIComponent(cat)}`}
+                        onClick={closeAllMobile}
+                        className="block py-1 text-[11px] text-[#5C433B]"
+                      >
+                        {cat}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Mobile Categories Accordion */}
+          <div className="rounded-xl border border-[#E8D7C3] bg-[#F9F2E8]/60 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setMobileCategoriesOpen((v) => !v)}
+              className="w-full flex items-center justify-between py-2.5 px-3 text-sm font-bold text-[#8B1E3F] cursor-pointer"
+            >
+              <span>Categories (Classifications)</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${mobileCategoriesOpen ? "rotate-180" : ""}`} />
+            </button>
+            {mobileCategoriesOpen && (
+              <div className="px-3 pb-3 space-y-1.5 text-xs">
+                <Link href="/matches?zone=regular" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
+                  • Regular Zone
+                </Link>
+                <Link href="/matches?zone=vip" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
+                  • Premium Zone
+                </Link>
+                <Link href="/matches?zone=simple" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
+                  • Simple Weddings
+                </Link>
+                <Link href="/community-wedding" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
+                  • Group / Community Weddings
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <Link href="/plans" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#2B1B17] hover:bg-[#F9F2E8]">
+            Choose a Plan
+          </Link>
+          <Link href="/help-support" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#2B1B17] hover:bg-[#F9F2E8]">
+            Help &amp; Support / Speak to an Expert
+          </Link>
+          <Link href="/donation" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#8B1E3F] hover:bg-[#F9F2E8]">
+            <span className="inline-flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-[#C59B27]" />
+              Community Wedding Donation
+            </span>
+          </Link>
+          <Link href="/report" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#5C433B] hover:bg-[#F9F2E8]">
+            Report a Profile or Incident
+          </Link>
+          <Link href="/admin" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#5C433B] hover:bg-[#F9F2E8]">
+            Admin Panel
+          </Link>
         </div>
       )}
     </header>

@@ -241,8 +241,33 @@ function RegisterContent() {
   // Handle Final Submit
   const handleFinalSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const generatedId = `AW-${Math.floor(100000 + Math.random() * 900000)}`;
+    const savedProfile = {
+      profileId: generatedId,
+      firstName: firstName || "Member",
+      lastName: lastName || "",
+      gender,
+      profileFor,
+      mobileNumber,
+      email,
+      religion,
+      motherTongue,
+      stateCity,
+      highestEducation,
+      workAs,
+      familyBackground,
+      partnerPreferences,
+      aboutMe,
+      familyPhotoConsentOnly: true,
+      screeningStatus: "Under Screening",
+      createdAt: new Date().toLocaleString("en-IN"),
+    };
     try {
       localStorage.removeItem("aashirwaad_register_draft");
+      localStorage.setItem("aashirwaad_my_profile", JSON.stringify(savedProfile));
+      const all = JSON.parse(localStorage.getItem("aashirwaad_all_profiles") || "[]");
+      all.unshift(savedProfile);
+      localStorage.setItem("aashirwaad_all_profiles", JSON.stringify(all));
     } catch {}
     setDraftSavedAt("");
     confetti({
@@ -336,12 +361,12 @@ function RegisterContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#1A0202] text-white font-sans flex flex-col justify-between">
+    <div className="min-h-screen bg-[#FFFDF9] text-white font-sans flex flex-col justify-between">
       
       {/* =========================================================================
           TOP PROGRESS BAR / HEADER
       ========================================================================== */}
-      <div className="bg-[#250606] border-b border-[#FF8917]/25 py-3.5 px-4 sm:px-8 sticky top-0 z-30 shadow-sm">
+      <div className="bg-white border-b border-[#E8D7C3] py-3.5 px-4 sm:px-8 sticky top-0 z-30 shadow-sm">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
             <img 
@@ -349,29 +374,29 @@ function RegisterContent() {
               alt="AASHIRWAAD Matrimony" 
               className="h-10 sm:h-11 w-auto object-contain"
             />
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#260606] text-[#FF8917] border border-[#FF8917]/35">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#F9F2E8] text-[#8B1E3F] border border-[#DFCBB5]">
               Registration Desk
             </span>
           </Link>
 
           {currentStep > 0 && currentStep < 7 && (
-            <div className="flex items-center gap-3 text-xs font-medium text-stone-400">
+            <div className="flex items-center gap-3 text-xs font-medium text-[#7A5E54]">
               {draftSavedAt && (
                 <button
                   type="button"
                   onClick={handleClearDraft}
                   title="Clear saved draft"
-                  className="hidden sm:inline-flex items-center gap-1 text-[11px] text-[#FF8917] bg-[#1A0202] border border-[#FF8917]/30 px-2.5 py-1 rounded-full hover:border-[#FF8917] transition cursor-pointer"
+                  className="hidden sm:inline-flex items-center gap-1 text-[11px] text-[#8B1E3F] bg-[#FFFDF9] border border-[#E8D7C3] px-2.5 py-1 rounded-full hover:border-[#8B1E3F] transition cursor-pointer"
                 >
                   <span>Draft Saved ({draftSavedAt})</span>
-                  <span className="text-stone-400">• Clear</span>
+                  <span className="text-[#7A5E54]">• Clear</span>
                 </button>
               )}
               <div className="flex items-center gap-2">
                 <span>Step {currentStep}/6 • {completenessPercent}%</span>
-                <div className="w-20 sm:w-28 h-2 bg-[#2C0808] rounded-full overflow-hidden border border-[#FF8917]/25">
+                <div className="w-20 sm:w-28 h-2 bg-[#F9F2E8] rounded-full overflow-hidden border border-[#E8D7C3]">
                   <div 
-                    className="h-full bg-[#FF8917] transition-all duration-300" 
+                    className="h-full bg-[#8B1E3F] transition-all duration-300" 
                     style={{ width: `${Math.max((currentStep / 6) * 100, completenessPercent)}%` }}
                   />
                 </div>
@@ -380,7 +405,7 @@ function RegisterContent() {
           )}
 
           {currentStep === 7 && (
-            <span className="text-xs font-bold text-[#FF8917] bg-[#260606] px-3 py-1 rounded-full border border-[#FF8917]/35">
+            <span className="text-xs font-bold text-[#8B1E3F] bg-[#F9F2E8] px-3 py-1 rounded-full border border-[#DFCBB5]">
               ✓ Registration Completed
             </span>
           )}
@@ -391,7 +416,7 @@ function RegisterContent() {
           MAIN CONTAINER (SHAADI.COM STEPPING FORM)
       ========================================================================== */}
       <main className="max-w-xl w-full mx-auto p-4 sm:p-6 my-auto">
-        <div className="hero-card-rise bg-[#250606] rounded-2xl shadow-xl border border-[#FF8917]/25 p-6 sm:p-8">
+        <div className="hero-card-rise bg-white rounded-2xl shadow-xl border border-[#E8D7C3] p-6 sm:p-8">
 
           {/* =====================================================================
               STEP 0: MOBILE NUMBER & VERIFICATION DISCLAIMER (DIRECT TO STEP 1)
@@ -399,24 +424,24 @@ function RegisterContent() {
           {currentStep === 0 && (
             <div className="space-y-6">
               <div className="text-center">
-                <div className="w-14 h-14 bg-[#260606] text-[#FF8917] rounded-full flex items-center justify-center mx-auto mb-3 border border-[#FF8917]/35">
+                <div className="w-14 h-14 bg-[#F9F2E8] text-[#8B1E3F] rounded-full flex items-center justify-center mx-auto mb-3 border border-[#DFCBB5]">
                   <Smartphone className="w-7 h-7" />
                 </div>
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-[#2B1B17]">
                   Enter Mobile Number
                 </h2>
-                <p className="text-xs sm:text-sm text-stone-400 mt-1">
+                <p className="text-xs sm:text-sm text-[#7A5E54] mt-1">
                   Enter your active mobile number to begin creating your matrimonial profile.
                 </p>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#5C433B] mb-1.5">
                     Mobile Number *
                   </label>
-                  <div className="flex rounded-xl border border-[#FF8917]/35 overflow-hidden focus-within:ring-2 focus-within:ring-[#FF8917]">
-                    <span className="bg-[#2C0808] px-3.5 py-3 text-sm font-semibold text-stone-200 border-r border-[#FF8917]/35 flex items-center">
+                  <div className="flex rounded-xl border border-[#DFCBB5] overflow-hidden focus-within:ring-2 focus-within:ring-[#FF8917]">
+                    <span className="bg-[#F9F2E8] px-3.5 py-3 text-sm font-semibold text-[#2B1B17] border-r border-[#DFCBB5] flex items-center">
                       +91 (India)
                     </span>
                     <input 
@@ -429,31 +454,31 @@ function RegisterContent() {
                     />
                   </div>
                   {otpError && (
-                    <p className="text-xs text-[#FF8917] mt-1.5 font-medium">{otpError}</p>
+                    <p className="text-xs text-[#8B1E3F] mt-1.5 font-medium">{otpError}</p>
                   )}
                 </div>
 
                 {/* Clear Profile Verification Disclaimer */}
-                <div className="bg-[#1A0202] border border-[#FF8917]/40 rounded-xl p-3.5 text-xs text-stone-200 flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#FF8917] shrink-0 mt-0.5" />
+                <div className="bg-[#FFFDF9] border border-[#E2CEB8] rounded-xl p-3.5 text-xs text-[#2B1B17] flex items-start gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-[#8B1E3F] shrink-0 mt-0.5" />
                   <p className="leading-relaxed text-[11px] sm:text-xs">
-                    <strong className="text-[#FF8917]">Verification Disclaimer:</strong> Your mobile number and submitted details will be verified by our Aashirwaad Matrimony screening desk. <strong>Your profile will be made public and visible to matches only after verification is completed.</strong>
+                    <strong className="text-[#8B1E3F]">Verification Disclaimer:</strong> Your mobile number and submitted details will be verified by our Aashirwaad Matrimony screening desk. <strong>Your profile will be made public and visible to matches only after verification is completed.</strong>
                   </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleContinueFromMobile}
-                  className="w-full bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Continue to Next Step</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="border-t border-[#FF8917]/20 pt-4 flex items-center justify-center gap-3 text-[11px] text-stone-400">
+              <div className="border-t border-[#E8D7C3] pt-4 flex items-center justify-center gap-3 text-[11px] text-[#7A5E54]">
                 <span className="flex items-center gap-1">
-                  <Lock className="w-3 h-3 text-[#FF8917]" /> End-to-end encrypted
+                  <Lock className="w-3 h-3 text-[#8B1E3F]" /> End-to-end encrypted
                 </span>
                 <span>•</span>
                 <span>Zero spam guarantee</span>
@@ -468,13 +493,13 @@ function RegisterContent() {
             <div className="space-y-6">
               
               <div className="text-center">
-                <div className="w-12 h-12 bg-[#260606] text-[#FF8917] rounded-full flex items-center justify-center mx-auto mb-2">
+                <div className="w-12 h-12 bg-[#F9F2E8] text-[#8B1E3F] rounded-full flex items-center justify-center mx-auto mb-2">
                   <User className="w-6 h-6" />
                 </div>
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-[#2B1B17]">
                   This Profile is for
                 </h2>
-                <p className="text-xs text-stone-400 mt-0.5">
+                <p className="text-xs text-[#7A5E54] mt-0.5">
                   Select who this matrimonial profile is being created for
                 </p>
               </div>
@@ -489,12 +514,12 @@ function RegisterContent() {
                   }}
                   className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
                     profileFor === "Myself"
-                      ? "bg-[#FF8917]/15 border-[#FF8917] text-white"
-                      : "bg-[#2C0808] border-[#FF8917]/25 text-stone-300 hover:border-[#FF8917]/60"
+                      ? "bg-[#F9F2E8] border-[#8B1E3F] text-white"
+                      : "bg-[#F9F2E8] border-[#E8D7C3] text-[#5C433B] hover:border-[#8B1E3F]/45"
                   }`}
                 >
-                  <p className="text-xs font-extrabold text-[#FF8917]">Self-Registration</p>
-                  <p className="text-[11px] text-stone-300 mt-0.5">
+                  <p className="text-xs font-extrabold text-[#8B1E3F]">Self-Registration</p>
+                  <p className="text-[11px] text-[#5C433B] mt-0.5">
                     Bride or groom creating their own profile
                   </p>
                 </button>
@@ -505,12 +530,12 @@ function RegisterContent() {
                   }}
                   className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
                     profileFor !== "Myself"
-                      ? "bg-[#FF8917]/15 border-[#FF8917] text-white"
-                      : "bg-[#2C0808] border-[#FF8917]/25 text-stone-300 hover:border-[#FF8917]/60"
+                      ? "bg-[#F9F2E8] border-[#8B1E3F] text-white"
+                      : "bg-[#F9F2E8] border-[#E8D7C3] text-[#5C433B] hover:border-[#8B1E3F]/45"
                   }`}
                 >
-                  <p className="text-xs font-extrabold text-[#FF8917]">Parent / Guardian</p>
-                  <p className="text-[11px] text-stone-300 mt-0.5">
+                  <p className="text-xs font-extrabold text-[#8B1E3F]">Parent / Guardian</p>
+                  <p className="text-[11px] text-[#5C433B] mt-0.5">
                     Created with the candidate&apos;s consent
                   </p>
                 </button>
@@ -529,8 +554,8 @@ function RegisterContent() {
                       }}
                       className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all border cursor-pointer ${
                         profileFor === opt
-                          ? "bg-[#FF8917] text-[#1A0202] border-[#FF8917] shadow-sm"
-                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:border-[#FF8917]/60"
+                          ? "bg-[#8B1E3F] text-white border-[#8B1E3F] shadow-sm"
+                          : "bg-[#F9F2E8] text-[#2B1B17] border-[#E8D7C3] hover:border-[#8B1E3F]/45"
                       }`}
                     >
                       {opt}
@@ -541,7 +566,7 @@ function RegisterContent() {
 
               {/* Mandatory Candidate Consent when Parent/Guardian registers */}
               {profileFor !== "Myself" && (
-                <div className="bg-[#1A0202] border border-[#FF8917]/40 rounded-xl p-3.5 space-y-1.5">
+                <div className="bg-[#FFFDF9] border border-[#E2CEB8] rounded-xl p-3.5 space-y-1.5">
                   <label className="flex items-start gap-2.5 cursor-pointer">
                     <input
                       type="checkbox"
@@ -550,9 +575,9 @@ function RegisterContent() {
                         setCandidateConsent(e.target.checked);
                         if (e.target.checked) setConsentError("");
                       }}
-                      className="mt-0.5 h-4 w-4 accent-[#FF8917] rounded"
+                      className="mt-0.5 h-4 w-4 accent-[#8B1E3F] rounded"
                     />
-                    <span className="text-xs text-stone-200 leading-relaxed">
+                    <span className="text-xs text-[#2B1B17] leading-relaxed">
                       <strong>Candidate Consent Required:</strong> I confirm that this profile is being created with the adult candidate&apos;s full knowledge and permission to publish their information.
                     </span>
                   </label>
@@ -566,7 +591,7 @@ function RegisterContent() {
 
               {/* Gender Section */}
               <div className="pt-2">
-                <label className="block text-center text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">
+                <label className="block text-center text-xs font-bold uppercase tracking-wider text-[#7A5E54] mb-2">
                   Gender
                 </label>
                 <div className="flex gap-4 justify-center">
@@ -577,8 +602,8 @@ function RegisterContent() {
                       onClick={() => setGender(g)}
                       className={`px-8 py-2.5 rounded-full text-sm font-semibold transition-all border cursor-pointer ${
                         gender === g
-                          ? "bg-[#FF8917] text-[#1A0202] border-[#FF8917] shadow-sm"
-                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:border-[#FF8917]/60"
+                          ? "bg-[#8B1E3F] text-white border-[#8B1E3F] shadow-sm"
+                          : "bg-[#F9F2E8] text-[#2B1B17] border-[#E8D7C3] hover:border-[#8B1E3F]/45"
                       }`}
                     >
                       {g}
@@ -605,7 +630,7 @@ function RegisterContent() {
                   }
                   setCurrentStep(2);
                 }}
-                className="w-full bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Continue to Step 2</span>
                 <ArrowRight className="w-4 h-4" />
@@ -621,17 +646,17 @@ function RegisterContent() {
             <div className="space-y-5">
               
               <div className="text-center">
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-[#2B1B17]">
                   Basic Information
                 </h2>
-                <p className="text-xs text-stone-400 mt-1">
+                <p className="text-xs text-[#7A5E54] mt-1">
                   Tell us who is seeking a life partner
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-stone-200 mb-1">
+                  <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                     First Name *
                   </label>
                   <input
@@ -640,11 +665,11 @@ function RegisterContent() {
                     placeholder="e.g. Rahul"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-stone-200 mb-1">
+                  <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                     Last Name *
                   </label>
                   <input
@@ -653,21 +678,21 @@ function RegisterContent() {
                     placeholder="e.g. Sharma"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Date of Birth Dropdowns */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Date of Birth *
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   <select
                     value={dobDay}
                     onChange={(e) => setDobDay(e.target.value)}
-                    className="px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    className="px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   >
                     {Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, "0")).map((d) => (
                       <option key={d} value={d}>Day: {d}</option>
@@ -677,7 +702,7 @@ function RegisterContent() {
                   <select
                     value={dobMonth}
                     onChange={(e) => setDobMonth(e.target.value)}
-                    className="px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    className="px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   >
                     {[
                       { val: "01", name: "Jan" }, { val: "02", name: "Feb" }, { val: "03", name: "Mar" },
@@ -692,7 +717,7 @@ function RegisterContent() {
                   <select
                     value={dobYear}
                     onChange={(e) => setDobYear(e.target.value)}
-                    className="px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    className="px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   >
                     {Array.from({ length: 45 }, (_, i) => String(2005 - i)).map((y) => (
                       <option key={y} value={y}>{y}</option>
@@ -703,7 +728,7 @@ function RegisterContent() {
 
               {/* Email Address */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Email Address *
                 </label>
                 <input
@@ -712,7 +737,7 @@ function RegisterContent() {
                   placeholder="name@domain.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                 />
               </div>
 
@@ -721,14 +746,14 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(1)}
-                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-1/3 border border-[#DFCBB5] hover:bg-[#F9F2E8] text-[#2B1B17] font-semibold py-3 rounded-xl text-sm transition"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setCurrentStep(3)}
-                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
+                  className="w-2/3 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
                 >
                   <span>Continue to Step 3</span>
                   <ArrowRight className="w-4 h-4" />
@@ -745,23 +770,23 @@ function RegisterContent() {
             <div className="space-y-5">
               
               <div className="text-center">
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-[#2B1B17]">
                   Religion &amp; Location
                 </h2>
-                <p className="text-xs text-stone-400 mt-1">
+                <p className="text-xs text-[#7A5E54] mt-1">
                   Helps prospective matches find you by culture and city
                 </p>
               </div>
 
               {/* Religion Dropdown */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Religion *
                 </label>
                 <select
                   value={religion}
                   onChange={(e) => setReligion(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                 >
                   <option value="Hindu">Hindu</option>
                   <option value="Muslim">Muslim</option>
@@ -777,13 +802,13 @@ function RegisterContent() {
 
               {/* Mother Tongue / Community */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Mother Tongue / Community *
                 </label>
                 <select
                   value={motherTongue}
                   onChange={(e) => setMotherTongue(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                 >
                   <option value="Hindi">Hindi</option>
                   <option value="Punjabi">Punjabi</option>
@@ -805,7 +830,7 @@ function RegisterContent() {
 
               {/* Caste / Subcaste (Optional) */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Sub-caste / Gotra (Optional)
                 </label>
                 <input
@@ -813,20 +838,20 @@ function RegisterContent() {
                   placeholder="e.g. Brahmin, Rajput, Kayastha, etc."
                   value={caste}
                   onChange={(e) => setCaste(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                 />
               </div>
 
               {/* Living In */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-stone-200 mb-1">
+                  <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                     Country Living In *
                   </label>
                   <select
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   >
                     <option value="India">India</option>
                     <option value="United States">United States</option>
@@ -838,7 +863,7 @@ function RegisterContent() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-stone-200 mb-1">
+                  <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                     City / State *
                   </label>
                   <input
@@ -847,7 +872,7 @@ function RegisterContent() {
                     placeholder="e.g. Delhi NCR, Patna, Mumbai"
                     value={stateCity}
                     onChange={(e) => setStateCity(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   />
                 </div>
               </div>
@@ -857,14 +882,14 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(2)}
-                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-1/3 border border-[#DFCBB5] hover:bg-[#F9F2E8] text-[#2B1B17] font-semibold py-3 rounded-xl text-sm transition"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setCurrentStep(4)}
-                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
+                  className="w-2/3 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
                 >
                   <span>Continue to Step 4</span>
                   <ArrowRight className="w-4 h-4" />
@@ -881,17 +906,17 @@ function RegisterContent() {
             <div className="space-y-5">
               
               <div className="text-center">
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-[#2B1B17]">
                   Lifestyle &amp; Physical Info
                 </h2>
-                <p className="text-xs text-stone-400 mt-1">
+                <p className="text-xs text-[#7A5E54] mt-1">
                   Preferences that help match compatible habits
                 </p>
               </div>
 
               {/* Marital Status */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-2">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-2">
                   Marital Status *
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -902,8 +927,8 @@ function RegisterContent() {
                       onClick={() => setMaritalStatus(status)}
                       className={`px-3.5 py-2 rounded-full text-xs font-semibold transition border ${
                         maritalStatus === status
-                          ? "bg-[#FF8917] text-white border-[#FF8917] shadow-sm"
-                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:bg-[#2C0808]"
+                          ? "bg-[#8B1E3F] text-white border-[#8B1E3F] shadow-sm"
+                          : "bg-[#F9F2E8] text-[#2B1B17] border-[#E8D7C3] hover:bg-[#F9F2E8]"
                       }`}
                     >
                       {status}
@@ -914,13 +939,13 @@ function RegisterContent() {
 
               {/* Height Selection */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Height *
                 </label>
                 <select
                   value={height}
                   onChange={(e) => setHeight(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                 >
                   <option value="4' 10&quot; (147 cm)">4&apos; 10&quot; (147 cm)</option>
                   <option value="5' 0&quot; (152 cm)">5&apos; 0&quot; (152 cm)</option>
@@ -937,7 +962,7 @@ function RegisterContent() {
 
               {/* Diet Pills */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-2">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-2">
                   Diet Preference *
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -948,8 +973,8 @@ function RegisterContent() {
                       onClick={() => setDiet(d)}
                       className={`px-3.5 py-2 rounded-full text-xs font-semibold transition border ${
                         diet === d
-                          ? "bg-[#FF8917] text-white border-[#FF8917] shadow-sm"
-                          : "bg-[#2C0808] text-stone-200 border-[#FF8917]/25 hover:bg-[#2C0808]"
+                          ? "bg-[#8B1E3F] text-white border-[#8B1E3F] shadow-sm"
+                          : "bg-[#F9F2E8] text-[#2B1B17] border-[#E8D7C3] hover:bg-[#F9F2E8]"
                       }`}
                     >
                       {d}
@@ -963,14 +988,14 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(3)}
-                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-1/3 border border-[#DFCBB5] hover:bg-[#F9F2E8] text-[#2B1B17] font-semibold py-3 rounded-xl text-sm transition"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setCurrentStep(5)}
-                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
+                  className="w-2/3 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
                 >
                   <span>Continue to Step 5</span>
                   <ArrowRight className="w-4 h-4" />
@@ -987,23 +1012,23 @@ function RegisterContent() {
             <div className="space-y-5">
               
               <div className="text-center">
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-[#2B1B17]">
                   Education Details
                 </h2>
-                <p className="text-xs text-stone-400 mt-1">
+                <p className="text-xs text-[#7A5E54] mt-1">
                   Add highest degree and institution details
                 </p>
               </div>
 
               {/* Highest Qualification */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Highest Qualification *
                 </label>
                 <select
                   value={highestEducation}
                   onChange={(e) => setHighestEducation(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                 >
                   <option value="B.Tech / B.E.">B.Tech / B.E. / Engineering</option>
                   <option value="MBA / PGDM">MBA / PGDM / Management</option>
@@ -1021,7 +1046,7 @@ function RegisterContent() {
 
               {/* College / University Name */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   College / University Name *
                 </label>
                 <input
@@ -1030,7 +1055,7 @@ function RegisterContent() {
                   placeholder="e.g. Delhi University, IIT, NIT, BIT, etc."
                   value={collegeName}
                   onChange={(e) => setCollegeName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                 />
               </div>
 
@@ -1039,14 +1064,14 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(4)}
-                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-1/3 border border-[#DFCBB5] hover:bg-[#F9F2E8] text-[#2B1B17] font-semibold py-3 rounded-xl text-sm transition"
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => setCurrentStep(6)}
-                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
+                  className="w-2/3 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5"
                 >
                   <span>Continue to Step 6</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1063,23 +1088,23 @@ function RegisterContent() {
             <form onSubmit={handleFinalSubmit} className="space-y-5">
               
               <div className="text-center">
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-[#2B1B17]">
                   Career &amp; Income
                 </h2>
-                <p className="text-xs text-stone-400 mt-1">
+                <p className="text-xs text-[#7A5E54] mt-1">
                   Final step: Share professional background &amp; confirm pledge
                 </p>
               </div>
 
               {/* Working With */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Working With *
                 </label>
                 <select
                   value={workWith}
                   onChange={(e) => setWorkWith(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                 >
                   <option value="Private Sector">Private Company / Corporate</option>
                   <option value="Government / PSU">Government / Public Sector (PSU)</option>
@@ -1091,7 +1116,7 @@ function RegisterContent() {
 
               {/* Working As / Profession */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Working As *
                 </label>
                 <input
@@ -1100,13 +1125,13 @@ function RegisterContent() {
                   placeholder="e.g. Senior Software Engineer, Bank Manager, Architect"
                   value={workAs}
                   onChange={(e) => setWorkAs(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                 />
               </div>
 
               {/* Company Name */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Company Name (Kept Confidential)
                 </label>
                 <input
@@ -1114,22 +1139,22 @@ function RegisterContent() {
                   placeholder="e.g. Infosys, TCS, HDFC, Govt of India, etc."
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                 />
               </div>
 
               {/* Annual Income Range (Min & Max Boxes) */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold text-stone-200">
+                  <label className="text-xs font-bold text-[#2B1B17]">
                     Annual Income Range (Min – Max) *
                   </label>
-                  <div className="flex items-center text-[11px] bg-[#2C0808] p-0.5 rounded-lg border border-[#FF8917]/25">
+                  <div className="flex items-center text-[11px] bg-[#F9F2E8] p-0.5 rounded-lg border border-[#E8D7C3]">
                     <button
                       type="button"
                       onClick={() => setIncomeType("Yearly")}
                       className={`px-2 py-0.5 rounded-md font-semibold transition ${
-                        incomeType === "Yearly" ? "bg-[#250606] text-[#FF8917] shadow-xs" : "text-stone-400"
+                        incomeType === "Yearly" ? "bg-white text-[#8B1E3F] shadow-xs" : "text-[#7A5E54]"
                       }`}
                     >
                       Yearly
@@ -1138,7 +1163,7 @@ function RegisterContent() {
                       type="button"
                       onClick={() => setIncomeType("Monthly")}
                       className={`px-2 py-0.5 rounded-md font-semibold transition ${
-                        incomeType === "Monthly" ? "bg-[#250606] text-[#FF8917] shadow-xs" : "text-stone-400"
+                        incomeType === "Monthly" ? "bg-white text-[#8B1E3F] shadow-xs" : "text-[#7A5E54]"
                       }`}
                     >
                       Monthly
@@ -1148,13 +1173,13 @@ function RegisterContent() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <span className="block text-[10px] uppercase tracking-wider text-stone-400 mb-1">
+                    <span className="block text-[10px] uppercase tracking-wider text-[#7A5E54] mb-1">
                       Minimum Range
                     </span>
                     <select
                       value={incomeMin}
                       onChange={(e) => setIncomeMin(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                     >
                       {incomeMinOptions.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -1162,13 +1187,13 @@ function RegisterContent() {
                     </select>
                   </div>
                   <div>
-                    <span className="block text-[10px] uppercase tracking-wider text-stone-400 mb-1">
+                    <span className="block text-[10px] uppercase tracking-wider text-[#7A5E54] mb-1">
                       Maximum Range
                     </span>
                     <select
                       value={incomeMax}
                       onChange={(e) => setIncomeMax(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                     >
                       {incomeMaxOptions.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -1180,18 +1205,18 @@ function RegisterContent() {
 
               {/* What is your Wedding Budget? (Min Lakhs – Max Lakhs) */}
               <div>
-                <label className="block text-xs font-bold text-stone-200 mb-1.5">
+                <label className="block text-xs font-bold text-[#2B1B17] mb-1.5">
                   What is your Wedding Budget? (Min – Max Lakhs) *
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <span className="block text-[10px] uppercase tracking-wider text-stone-400 mb-1">
+                    <span className="block text-[10px] uppercase tracking-wider text-[#7A5E54] mb-1">
                       Minimum Budget
                     </span>
                     <select
                       value={weddingBudgetMin}
                       onChange={(e) => setWeddingBudgetMin(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                     >
                       {weddingBudgetMinOptions.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -1199,13 +1224,13 @@ function RegisterContent() {
                     </select>
                   </div>
                   <div>
-                    <span className="block text-[10px] uppercase tracking-wider text-stone-400 mb-1">
+                    <span className="block text-[10px] uppercase tracking-wider text-[#7A5E54] mb-1">
                       Maximum Budget
                     </span>
                     <select
                       value={weddingBudgetMax}
                       onChange={(e) => setWeddingBudgetMax(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#FF8917]/35 text-sm bg-[#250606] text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                     >
                       {weddingBudgetMaxOptions.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -1218,7 +1243,7 @@ function RegisterContent() {
               {/* Family Background, Partner Preferences & About Me */}
               <div className="space-y-3 pt-1">
                 <div>
-                  <label className="block text-xs font-bold text-stone-200 mb-1">
+                  <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                     Family Background (Parents, Siblings &amp; Values)
                   </label>
                   <input
@@ -1226,11 +1251,11 @@ function RegisterContent() {
                     placeholder="e.g. Father (Govt Officer), Mother (Homemaker), 1 Younger Sister"
                     value={familyBackground}
                     onChange={(e) => setFamilyBackground(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#2C0808] border border-[#FF8917]/35 text-sm text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F2E8] border border-[#DFCBB5] text-sm text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-stone-200 mb-1">
+                  <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                     Partner Preferences (Age, Education, Profession, City)
                   </label>
                   <input
@@ -1238,11 +1263,11 @@ function RegisterContent() {
                     placeholder="e.g. Well-educated, family-oriented professional in Delhi NCR"
                     value={partnerPreferences}
                     onChange={(e) => setPartnerPreferences(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#2C0808] border border-[#FF8917]/35 text-sm text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F2E8] border border-[#DFCBB5] text-sm text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-stone-200 mb-1">
+                  <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                     About Me (Short Personal Introduction)
                   </label>
                   <textarea
@@ -1250,25 +1275,25 @@ function RegisterContent() {
                     placeholder="Share a brief introduction about personality, interests, and marriage outlook..."
                     value={aboutMe}
                     onChange={(e) => setAboutMe(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#2C0808] border border-[#FF8917]/35 text-sm text-white focus:ring-2 focus:ring-[#FF8917] focus:outline-none"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#F9F2E8] border border-[#DFCBB5] text-sm text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* OPTIONAL Dignity & Equality Pledge Checkbox */}
-              <div className="bg-[#FF8917]/15 border border-[#FF8917]/40 rounded-xl p-3.5 space-y-2">
+              <div className="bg-[#F9F2E8] border border-[#E2CEB8] rounded-xl p-3.5 space-y-2">
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={dignityConsent}
                     onChange={(e) => setDignityConsent(e.target.checked)}
-                    className="mt-1 h-4 w-4 accent-[#FF8917] rounded border-[#FF8917]/40 focus:ring-[#FF8917]"
+                    className="mt-1 h-4 w-4 accent-[#8B1E3F] rounded border-[#E2CEB8] focus:ring-[#8B1E3F]"
                   />
-                  <span className="text-xs text-stone-200 leading-relaxed">
+                  <span className="text-xs text-[#2B1B17] leading-relaxed">
                     <strong>Dignity &amp; Equality Pledge (Optional):</strong> I commit to honoring mutual dignity, equality, and transparent family values.
                   </span>
                 </label>
-                <p className="text-[11px] text-[#FF8917] pl-6 leading-snug">
+                <p className="text-[11px] text-[#8B1E3F] pl-6 leading-snug">
                   ✨ Spotlight Benefit: Profiles opting for the Dignity Pledge are featured at the top of our platform every week!
                 </p>
               </div>
@@ -1278,13 +1303,13 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(5)}
-                  className="w-1/3 border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition cursor-pointer"
+                  className="w-1/3 border border-[#DFCBB5] hover:bg-[#F9F2E8] text-[#2B1B17] font-semibold py-3 rounded-xl text-sm transition cursor-pointer"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
-                  className="w-2/3 bg-[#FF8917] hover:bg-[#E07107] text-[#1A0202] font-extrabold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-2/3 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Complete Registration</span>
@@ -1308,56 +1333,56 @@ function RegisterContent() {
                 <span className="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full mb-2">
                   Profile Under Screening
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#2B1B17]">
                   Thank you for registering with us!
                 </h2>
-                <p className="text-xs sm:text-sm text-stone-300 mt-2 max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5C433B] mt-2 max-w-md mx-auto leading-relaxed">
                   Your profile has been created successfully. Our verification desk is screening the credentials to ensure community safety. You will receive an SMS confirmation once approved.
                 </p>
               </div>
 
               {/* Summary Card */}
-              <div className="bg-[#2C0808] border border-[#FF8917]/25 rounded-xl p-4 text-left space-y-2 text-xs">
-                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                  <span className="text-stone-400 font-medium">Profile ID</span>
+              <div className="bg-[#F9F2E8] border border-[#E8D7C3] rounded-xl p-4 text-left space-y-2 text-xs">
+                <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
+                  <span className="text-[#7A5E54] font-medium">Profile ID</span>
                   <span className="font-bold text-white">AW-{Math.floor(100000 + Math.random() * 900000)}</span>
                 </div>
-                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                  <span className="text-stone-400 font-medium">Candidate Name</span>
+                <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
+                  <span className="text-[#7A5E54] font-medium">Candidate Name</span>
                   <span className="font-bold text-white">{firstName || "Aman"} {lastName || "Kumar"} ({gender})</span>
                 </div>
-                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                  <span className="text-stone-400 font-medium">Profile Created For</span>
-                  <span className="font-semibold text-stone-100">{profileFor}</span>
+                <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
+                  <span className="text-[#7A5E54] font-medium">Profile Created For</span>
+                  <span className="font-semibold text-[#2B1B17]">{profileFor}</span>
                 </div>
-                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                  <span className="text-stone-400 font-medium">Religion &amp; Community</span>
-                  <span className="font-semibold text-stone-100">{religion} ({motherTongue})</span>
+                <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
+                  <span className="text-[#7A5E54] font-medium">Religion &amp; Community</span>
+                  <span className="font-semibold text-[#2B1B17]">{religion} ({motherTongue})</span>
                 </div>
-                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                  <span className="text-stone-400 font-medium">Location</span>
-                  <span className="font-semibold text-stone-100">{stateCity}, {country}</span>
+                <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
+                  <span className="text-[#7A5E54] font-medium">Location</span>
+                  <span className="font-semibold text-[#2B1B17]">{stateCity}, {country}</span>
                 </div>
-                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                  <span className="text-stone-400 font-medium">Education &amp; Profession</span>
-                  <span className="font-semibold text-stone-100">{highestEducation} • {workAs}</span>
+                <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
+                  <span className="text-[#7A5E54] font-medium">Education &amp; Profession</span>
+                  <span className="font-semibold text-[#2B1B17]">{highestEducation} • {workAs}</span>
                 </div>
-                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                  <span className="text-stone-400 font-medium">Annual Income Range</span>
-                  <span className="font-semibold text-stone-100">{incomeMin} – {incomeMax}</span>
+                <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
+                  <span className="text-[#7A5E54] font-medium">Annual Income Range</span>
+                  <span className="font-semibold text-[#2B1B17]">{incomeMin} – {incomeMax}</span>
                 </div>
-                <div className="flex justify-between border-b border-[#FF8917]/25 pb-2">
-                  <span className="text-stone-400 font-medium">Wedding Budget</span>
-                  <span className="font-semibold text-stone-100">{weddingBudgetMin} – {weddingBudgetMax}</span>
+                <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
+                  <span className="text-[#7A5E54] font-medium">Wedding Budget</span>
+                  <span className="font-semibold text-[#2B1B17]">{weddingBudgetMin} – {weddingBudgetMax}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-400 font-medium">Dignity Pledge Status</span>
+                  <span className="text-[#7A5E54] font-medium">Dignity Pledge Status</span>
                   {dignityConsent ? (
-                    <span className="font-bold text-[#FF8917] flex items-center gap-1">
+                    <span className="font-bold text-[#8B1E3F] flex items-center gap-1">
                       <Check className="w-3.5 h-3.5" /> Active (Weekly Featured Eligible)
                     </span>
                   ) : (
-                    <span className="text-stone-500">—</span>
+                    <span className="text-[#7A5E54]">—</span>
                   )}
                 </div>
               </div>
@@ -1365,16 +1390,24 @@ function RegisterContent() {
               {/* Next Steps CTA */}
               <div className="space-y-3 pt-2">
                 <Link
-                  href="/plans"
-                  className="w-full bg-[#FF8917] hover:bg-[#E07107] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2"
+                  href="/account"
+                  className="w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2"
                 >
-                  <span>Explore Matrimonial Assistance Plans</span>
+                  <span>Go to My Account Dashboard (Upload Family Photo &amp; Matches)</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+
+                <Link
+                  href="/plans"
+                  className="w-full bg-[#C59B27] hover:bg-[#B2891E] text-[#2B1B17] font-extrabold py-3 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2"
+                >
+                  <span>Choose Membership Plan</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
                 <Link
                   href="/"
-                  className="w-full block border border-[#FF8917]/35 hover:bg-[#2C0808] text-stone-200 font-semibold py-3 rounded-xl text-sm transition"
+                  className="w-full block border border-[#8B1E3F]/35 hover:bg-[#F9F2E8] text-[#2B1B17] font-semibold py-3 rounded-xl text-sm transition"
                 >
                   Return to Home Page
                 </Link>
@@ -1389,43 +1422,43 @@ function RegisterContent() {
       {/* =========================================================================
           FOOTER TRUST BADGES (MATCHES SHAADI.COM FOOTER IN SCREENSHOT)
       ========================================================================== */}
-      <footer className="py-6 border-t border-[#FF8917]/25 bg-[#250606]">
+      <footer className="py-6 border-t border-[#E8D7C3] bg-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <p className="text-xs font-bold text-stone-200 mb-3 uppercase tracking-wider">
+          <p className="text-xs font-bold text-[#2B1B17] mb-3 uppercase tracking-wider">
             Why register on Aashirwaad Matrimony?
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             
             <div className="flex flex-col items-center">
-              <div className="w-8 h-8 rounded-full bg-[#260606] text-[#FF8917] flex items-center justify-center mb-1">
+              <div className="w-8 h-8 rounded-full bg-[#F9F2E8] text-[#8B1E3F] flex items-center justify-center mb-1">
                 <ShieldCheck className="w-4 h-4" />
               </div>
-              <span className="text-[11px] font-bold text-stone-100">Screened Profiles</span>
-              <span className="text-[10px] text-stone-400">Multi-step trust checks</span>
+              <span className="text-[11px] font-bold text-[#2B1B17]">Screened Profiles</span>
+              <span className="text-[10px] text-[#7A5E54]">Multi-step trust checks</span>
             </div>
 
             <div className="flex flex-col items-center">
               <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center mb-1">
                 <Heart className="w-4 h-4" />
               </div>
-              <span className="text-[11px] font-bold text-stone-100">Mutual Dignity</span>
-              <span className="text-[10px] text-stone-400">Mutual equality pledge</span>
+              <span className="text-[11px] font-bold text-[#2B1B17]">Mutual Dignity</span>
+              <span className="text-[10px] text-[#7A5E54]">Mutual equality pledge</span>
             </div>
 
             <div className="flex flex-col items-center">
               <div className="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mb-1">
                 <Lock className="w-4 h-4" />
               </div>
-              <span className="text-[11px] font-bold text-stone-100">100% Privacy</span>
-              <span className="text-[10px] text-stone-400">Full control over details</span>
+              <span className="text-[11px] font-bold text-[#2B1B17]">100% Privacy</span>
+              <span className="text-[10px] text-[#7A5E54]">Full control over details</span>
             </div>
 
             <div className="flex flex-col items-center">
               <div className="w-8 h-8 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center mb-1">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
-              <span className="text-[11px] font-bold text-stone-100">Screened Profiles</span>
-              <span className="text-[10px] text-stone-400">No marriage brokers</span>
+              <span className="text-[11px] font-bold text-[#2B1B17]">Screened Profiles</span>
+              <span className="text-[10px] text-[#7A5E54]">No marriage brokers</span>
             </div>
 
           </div>
@@ -1439,7 +1472,7 @@ function RegisterContent() {
 export default function RegisterPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#1A0202] flex items-center justify-center text-stone-300 text-sm">
+      <div className="min-h-screen bg-[#FFFDF9] flex items-center justify-center text-[#5C433B] text-sm">
         Loading Registration Desk...
       </div>
     }>
