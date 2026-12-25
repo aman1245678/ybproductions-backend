@@ -124,7 +124,7 @@ export default function RoyalEntrance3D() {
 
             <div className="relative z-10 w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-[#FFFDF9] border-2 border-[#C59B27]/70 shadow-[0_12px_40px_rgba(139,30,63,0.18)] flex items-center justify-center p-4 overflow-hidden">
               <img
-                src="/aashirwaad-matrimony/logo-royal.svg"
+                src="/aashirwaad-matrimony/logo-royal.svg?v=2"
                 alt="AASHIRWAAD Matrimony"
                 className="w-full h-full object-contain"
               />

@@ -83,9 +83,9 @@ export default function Navbar() {
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0 group">
             <img
-              src="/aashirwaad-matrimony/logo-royal.svg"
+              src="/aashirwaad-matrimony/logo-royal.svg?v=2"
               alt="AASHIRWAAD Matrimony"
-              className="h-11 sm:h-12 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
+              className="h-12 sm:h-14 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
             />
           </Link>
 

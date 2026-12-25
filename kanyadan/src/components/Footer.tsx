@@ -10,9 +10,9 @@ export default function Footer() {
           <div className="space-y-4">
             <Link href="/" className="inline-block">
               <img
-                src="/aashirwaad-matrimony/logo-royal.svg"
+                src="/aashirwaad-matrimony/logo-royal.svg?v=2"
                 alt="AASHIRWAAD Matrimony"
-                className="h-14 w-auto object-contain"
+                className="h-16 w-auto object-contain"
               />
             </Link>
             <p className="text-xs text-[#8B1E3F] font-bold tracking-wide">
