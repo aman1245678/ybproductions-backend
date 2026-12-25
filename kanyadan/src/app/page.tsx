@@ -127,22 +127,26 @@ export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#FFFDF9] text-[#2B1B17] font-sans">
       {/* =====================================================================
-          1. HERO SECTION (Light Royal Maroon & Ivory Elegance)
+          1. HERO SECTION (Clean Full-Bleed Couple Image)
       ====================================================================== */}
-      <section className="relative w-full min-h-[560px] sm:min-h-[640px] flex items-end justify-center pt-28 sm:pt-40 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <section className="relative w-full min-h-[440px] sm:min-h-[560px] lg:min-h-[620px] overflow-hidden">
         <img
           src="/aashirwaad-matrimony/herosection.jpg?v=3"
           alt="Aashirwaad Matrimony Royal Indian Wedding Couple"
-          className="absolute inset-0 w-full h-full object-cover object-[center_20%]"
+          className="absolute inset-0 w-full h-full object-cover object-[center_18%]"
         />
-        {/* Clear Royal Maroon Bottom Vignette so couple photo stays bright & vivid */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/90 via-[#5E142B]/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/70 via-transparent to-transparent" />
+      </section>
 
-        <div className="relative z-10 w-full max-w-5xl mx-auto text-center space-y-4">
+      {/* =====================================================================
+          1B. SEARCH BAR & CTA STRIP (Cleanly Anchored at Bottom Line)
+      ====================================================================== */}
+      <section className="relative z-20 -mt-10 sm:-mt-12 px-4 sm:px-6 lg:px-8 pb-6 bg-gradient-to-b from-transparent via-[#F9F2E8]/60 to-[#F9F2E8]">
+        <div className="w-full max-w-5xl mx-auto text-center space-y-4">
           {/* Search Form Widget (Light Ivory Card) */}
           <form
             onSubmit={handleSearch}
-            className="bg-[#FFFDF9]/98 backdrop-blur-md rounded-2xl shadow-2xl p-4 sm:p-5 border border-[#C59B27]/50 text-left"
+            className="bg-[#FFFDF9] rounded-2xl shadow-xl p-4 sm:p-5 border border-[#C59B27]/50 text-left"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
               <div className="lg:col-span-2">
@@ -242,20 +246,20 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
             <Link
               href="/register"
-              className="bg-[#C59B27] hover:bg-[#B2891E] text-[#2B1B17] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md transition inline-flex items-center gap-1.5"
+              className="bg-[#C59B27] hover:bg-[#B2891E] text-[#2B1B17] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition inline-flex items-center gap-1.5"
             >
               <span>Register Free</span>
               <ChevronRight className="w-4 h-4" />
             </Link>
             <Link
               href="/plans"
-              className="bg-white/95 hover:bg-white text-[#8B1E3F] font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md transition"
+              className="bg-white hover:bg-[#FFFDF9] border border-[#8B1E3F]/25 text-[#8B1E3F] font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition"
             >
               Choose a Plan
             </Link>
             <Link
               href="/help-support"
-              className="bg-[#8B1E3F]/90 hover:bg-[#8B1E3F] border border-[#F5D68E]/60 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md transition inline-flex items-center gap-1.5"
+              className="bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition inline-flex items-center gap-1.5"
             >
               <PhoneCall className="w-3.5 h-3.5 text-[#F5D68E]" />
               <span>Speak to an Expert</span>
