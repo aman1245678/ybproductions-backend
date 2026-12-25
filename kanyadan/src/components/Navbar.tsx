@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Menu,
   X,
@@ -21,6 +21,13 @@ export default function Navbar() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileWeddingOpen, setMobileWeddingOpen] = useState(false);
   const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    try {
+      setIsLoggedIn(Boolean(localStorage.getItem("aashirwaad_my_profile")));
+    } catch {}
+  }, []);
 
   const closeAllMobile = () => {
     setMobileMenuOpen(false);
@@ -217,13 +224,15 @@ export default function Navbar() {
 
           {/* Right Action Buttons (Desktop) */}
           <div className="hidden sm:flex items-center gap-2.5 shrink-0">
-            <Link
-              href="/account"
-              className="inline-flex items-center gap-1.5 border border-[#8B1E3F]/30 hover:border-[#8B1E3F] bg-[#F9F2E8] text-[#8B1E3F] font-bold px-3.5 py-2 rounded-full text-xs transition"
-            >
-              <User className="w-3.5 h-3.5" />
-              <span>My Account</span>
-            </Link>
+            {isLoggedIn && (
+              <Link
+                href="/account"
+                className="inline-flex items-center gap-1.5 border border-[#8B1E3F]/30 hover:border-[#8B1E3F] bg-[#F9F2E8] text-[#8B1E3F] font-bold px-3.5 py-2 rounded-full text-xs transition"
+              >
+                <User className="w-3.5 h-3.5" />
+                <span>My Account</span>
+              </Link>
+            )}
             <Link
               href="/register"
               className="inline-flex items-center gap-1.5 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-4 py-2 rounded-full text-xs shadow-sm transition"
@@ -248,15 +257,17 @@ export default function Navbar() {
       {/* 3. MOBILE RESPONSIVE DRAWER */}
       {mobileMenuOpen && (
         <div className="xl:hidden bg-[#FFFDF9] border-t border-[#E8D7C3] shadow-xl max-h-[82vh] overflow-y-auto px-4 py-4 space-y-2">
-          <div className="grid grid-cols-2 gap-2 pb-3 border-b border-[#E8D7C3]">
-            <Link
-              href="/account"
-              onClick={closeAllMobile}
-              className="flex items-center justify-center gap-1.5 bg-[#F9F2E8] border border-[#8B1E3F]/30 text-[#8B1E3F] font-bold py-2.5 rounded-xl text-xs"
-            >
-              <User className="w-3.5 h-3.5" />
-              <span>My Account</span>
-            </Link>
+          <div className="grid grid-cols-1 gap-2 pb-3 border-b border-[#E8D7C3]">
+            {isLoggedIn && (
+              <Link
+                href="/account"
+                onClick={closeAllMobile}
+                className="flex items-center justify-center gap-1.5 bg-[#F9F2E8] border border-[#8B1E3F]/30 text-[#8B1E3F] font-bold py-2.5 rounded-xl text-xs"
+              >
+                <User className="w-3.5 h-3.5" />
+                <span>My Account</span>
+              </Link>
+            )}
             <Link
               href="/register"
               onClick={closeAllMobile}

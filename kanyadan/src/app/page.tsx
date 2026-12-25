@@ -138,21 +138,7 @@ export default function HomePage() {
         {/* Clear Royal Maroon Bottom Vignette so couple photo stays bright & vivid */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/90 via-[#5E142B]/30 to-transparent" />
 
-        <div className="relative z-10 w-full max-w-5xl mx-auto text-center space-y-5">
-          <div className="space-y-2.5 max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 bg-white/95 text-[#8B1E3F] text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
-              Aashirwaad Matrimony
-            </span>
-            <h1 className="font-playfair text-3xl sm:text-5xl md:text-[54px] font-bold text-white leading-tight drop-shadow-md">
-              Not Just a Match.{" "}
-              <span className="text-[#F5D68E]">A Relationship That Matters.</span>
-            </h1>
-            <p className="text-sm sm:text-base text-[#FFFDF9]/90 font-normal max-w-2xl mx-auto">
-              Where genuine people meet, families connect with privacy and consent, and lifelong relationships begin.
-            </p>
-          </div>
-
+        <div className="relative z-10 w-full max-w-5xl mx-auto text-center space-y-4">
           {/* Search Form Widget (Light Ivory Card) */}
           <form
             onSubmit={handleSearch}
@@ -292,7 +278,7 @@ export default function HomePage() {
             { label: "Featured Stories", href: "#featured" },
             { label: "Upcoming Meetups", href: "#events" },
             { label: "Speak to an Expert", href: "/help-support" },
-            { label: "My Account", href: "/account" },
+            { label: "Login / Register", href: "/register" },
             { label: "Report an Incident", href: "/report" },
           ].map((btn) => (
             <Link
