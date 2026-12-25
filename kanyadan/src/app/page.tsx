@@ -129,15 +129,14 @@ export default function HomePage() {
       {/* =====================================================================
           1. HERO SECTION (Light Royal Maroon & Ivory Elegance)
       ====================================================================== */}
-      <section className="relative w-full min-h-[540px] sm:min-h-[600px] flex items-end justify-center pt-16 sm:pt-24 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-no-repeat bg-[center_20%]"
-          style={{
-            backgroundImage: "url('/aashirwaad-matrimony/hero-wedding.jpg?v=5')",
-          }}
+      <section className="relative w-full min-h-[560px] sm:min-h-[640px] flex items-end justify-center pt-28 sm:pt-40 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <img
+          src="/aashirwaad-matrimony/herosection.jpg?v=3"
+          alt="Aashirwaad Matrimony Royal Indian Wedding Couple"
+          className="absolute inset-0 w-full h-full object-cover object-[center_20%]"
         />
-        {/* Warm Royal Maroon-Ivory Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#3D0D1C]/92 via-[#5E142B]/55 to-[#2B1B17]/35" />
+        {/* Clear Royal Maroon Bottom Vignette so couple photo stays bright & vivid */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/90 via-[#5E142B]/30 to-transparent" />
 
         <div className="relative z-10 w-full max-w-5xl mx-auto text-center space-y-5">
           <div className="space-y-2.5 max-w-3xl mx-auto">
