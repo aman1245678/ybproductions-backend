@@ -50,6 +50,23 @@ function RegisterContent() {
   const [partnerPreferences, setPartnerPreferences] = useState("");
   const [aboutMe, setAboutMe] = useState("");
 
+  // Photos + Identity Verification (Aadhaar / Govt ID)
+  const [uploadedPhotos, setUploadedPhotos] = useState<string[]>([]);
+  const [idProofType, setIdProofType] = useState("Aadhaar Card");
+  const [idProofNumber, setIdProofNumber] = useState("");
+  const [idProofFileName, setIdProofFileName] = useState("");
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []).slice(0, 3 - uploadedPhotos.length);
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setUploadedPhotos((prev) => [...prev, String(reader.result || "")].slice(0, 3));
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
   // Step 2: Name, DOB, Email
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -258,6 +275,10 @@ function RegisterContent() {
       familyBackground,
       partnerPreferences,
       aboutMe,
+      uploadedPhotosCount: uploadedPhotos.length,
+      idProofType,
+      idProofNumber,
+      idProofFileName,
       familyPhotoConsentOnly: true,
       screeningStatus: "Under Screening",
       createdAt: new Date().toLocaleString("en-IN"),
@@ -446,11 +467,12 @@ function RegisterContent() {
                     </span>
                     <input 
                       type="tel"
+                      inputMode="numeric"
                       maxLength={10}
                       placeholder="Enter 10-digit mobile number"
                       value={mobileNumber}
                       onChange={(e) => setMobileNumber(e.target.value.replace(/\D/g, ""))}
-                      className="w-full px-4 py-3 text-base text-white bg-transparent focus:outline-none"
+                      className="w-full px-4 py-3 text-base font-semibold text-[#2B1B17] bg-white placeholder:text-[#9A8178] focus:outline-none"
                     />
                   </div>
                   {otpError && (
@@ -497,29 +519,31 @@ function RegisterContent() {
                   <User className="w-6 h-6" />
                 </div>
                 <h2 className="text-2xl font-bold text-[#2B1B17]">
-                  This Profile is for
+                  Create Profile
                 </h2>
                 <p className="text-xs text-[#7A5E54] mt-0.5">
-                  Select who this matrimonial profile is being created for
+                  Choose whether you are creating your own profile or creating it for someone else
                 </p>
               </div>
 
-              {/* Two Explicit Registration Routes: Self vs Parent/Guardian */}
-              <div className="grid grid-cols-2 gap-3">
+              {/* Two Clean Registration Routes: Self-Registration vs Created by Someone Else */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     setProfileFor("Myself");
                     setConsentError("");
                   }}
-                  className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
+                  className={`p-4 rounded-2xl border-2 text-left transition cursor-pointer ${
                     profileFor === "Myself"
-                      ? "bg-[#F9F2E8] border-[#8B1E3F] text-white"
-                      : "bg-[#F9F2E8] border-[#E8D7C3] text-[#5C433B] hover:border-[#8B1E3F]/45"
+                      ? "bg-[#8B1E3F] border-[#8B1E3F] text-white shadow-md"
+                      : "bg-[#F9F2E8] border-[#E8D7C3] text-[#2B1B17] hover:border-[#8B1E3F]/60"
                   }`}
                 >
-                  <p className="text-xs font-extrabold text-[#8B1E3F]">Self-Registration</p>
-                  <p className="text-[11px] text-[#5C433B] mt-0.5">
+                  <p className={`text-sm font-extrabold ${profileFor === "Myself" ? "text-[#F5D68E]" : "text-[#8B1E3F]"}`}>
+                    Self-Registration
+                  </p>
+                  <p className={`text-[11px] mt-0.5 ${profileFor === "Myself" ? "text-white/90" : "text-[#5C433B]"}`}>
                     Bride or groom creating their own profile
                   </p>
                 </button>
@@ -528,41 +552,45 @@ function RegisterContent() {
                   onClick={() => {
                     if (profileFor === "Myself") setProfileFor("My Son");
                   }}
-                  className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
+                  className={`p-4 rounded-2xl border-2 text-left transition cursor-pointer ${
                     profileFor !== "Myself"
-                      ? "bg-[#F9F2E8] border-[#8B1E3F] text-white"
-                      : "bg-[#F9F2E8] border-[#E8D7C3] text-[#5C433B] hover:border-[#8B1E3F]/45"
+                      ? "bg-[#8B1E3F] border-[#8B1E3F] text-white shadow-md"
+                      : "bg-[#F9F2E8] border-[#E8D7C3] text-[#2B1B17] hover:border-[#8B1E3F]/60"
                   }`}
                 >
-                  <p className="text-xs font-extrabold text-[#8B1E3F]">Parent / Guardian</p>
-                  <p className="text-[11px] text-[#5C433B] mt-0.5">
-                    Created with the candidate&apos;s consent
+                  <p className={`text-sm font-extrabold ${profileFor !== "Myself" ? "text-[#F5D68E]" : "text-[#8B1E3F]"}`}>
+                    Created by Someone Else
+                  </p>
+                  <p className={`text-[11px] mt-0.5 ${profileFor !== "Myself" ? "text-white/90" : "text-[#5C433B]"}`}>
+                    Parent, sibling, friend, or relative (with consent)
                   </p>
                 </button>
               </div>
 
-              {/* Profile For Pills */}
-              <div>
-                <div className="flex flex-wrap gap-2 justify-center">
-                  {profileForOptions.map((opt) => (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => {
-                        setProfileFor(opt);
-                        if (opt === "Myself") setConsentError("");
-                      }}
-                      className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all border cursor-pointer ${
-                        profileFor === opt
-                          ? "bg-[#8B1E3F] text-white border-[#8B1E3F] shadow-sm"
-                          : "bg-[#F9F2E8] text-[#2B1B17] border-[#E8D7C3] hover:border-[#8B1E3F]/45"
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  ))}
+              {/* Relationship Pills — Shown cleanly when Created by Someone Else */}
+              {profileFor !== "Myself" && (
+                <div className="space-y-2">
+                  <label className="block text-center text-[11px] font-bold uppercase tracking-wider text-[#7A5E54]">
+                    Select Relationship to Candidate
+                  </label>
+                  <div className="flex flex-wrap gap-2 justify-center">
+                    {profileForOptions.filter((opt) => opt !== "Myself").map((opt) => (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => setProfileFor(opt)}
+                        className={`px-4 py-2 rounded-full text-xs font-semibold transition-all border cursor-pointer ${
+                          profileFor === opt
+                            ? "bg-[#8B1E3F] text-white border-[#8B1E3F] shadow-sm"
+                            : "bg-[#F9F2E8] text-[#2B1B17] border-[#E8D7C3] hover:border-[#8B1E3F]/50"
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Mandatory Candidate Consent when Parent/Guardian registers */}
               {profileFor !== "Myself" && (
@@ -1096,7 +1124,7 @@ function RegisterContent() {
                 </p>
               </div>
 
-              {/* Working With */}
+              {/* Working With (Dropdown) */}
               <div>
                 <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Working With *
@@ -1104,29 +1132,45 @@ function RegisterContent() {
                 <select
                   value={workWith}
                   onChange={(e) => setWorkWith(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm text-[#2B1B17] bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                 >
                   <option value="Private Sector">Private Company / Corporate</option>
                   <option value="Government / PSU">Government / Public Sector (PSU)</option>
                   <option value="Civil Services / Defense">Civil Services / Defense Forces</option>
                   <option value="Business / Entrepreneur">Business Owner / Self-Employed</option>
-                  <option value="Not Working">Not Working / Preparing for exams</option>
+                  <option value="Healthcare / Medical">Healthcare / Hospital / Clinic</option>
+                  <option value="Education / Academia">School / College / University</option>
+                  <option value="Banking & Finance">Banking / Financial Services</option>
+                  <option value="NGO / Social Sector">NGO / Non-Profit</option>
+                  <option value="Not Working">Not Working / Homemaker / Preparing for Exams</option>
                 </select>
               </div>
 
-              {/* Working As / Profession */}
+              {/* Working As / Profession (Dropdown) */}
               <div>
                 <label className="block text-xs font-bold text-[#2B1B17] mb-1">
                   Working As *
                 </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Senior Software Engineer, Bank Manager, Architect"
+                <select
                   value={workAs}
                   onChange={(e) => setWorkAs(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
-                />
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFCBB5] text-sm text-[#2B1B17] bg-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
+                >
+                  <option value="Software Professional">Software / IT Professional</option>
+                  <option value="Doctor / Medical Professional">Doctor / Medical Professional</option>
+                  <option value="Engineer">Engineer (Civil / Mechanical / Electrical)</option>
+                  <option value="Chartered Accountant / Finance">CA / CS / Finance &amp; Banking</option>
+                  <option value="Manager / Corporate Executive">Manager / Corporate Executive</option>
+                  <option value="Business Owner / Entrepreneur">Business Owner / Entrepreneur</option>
+                  <option value="Government Officer">Government Officer / IAS / IPS / PCS</option>
+                  <option value="Lawyer / Legal">Lawyer / Legal Advisor</option>
+                  <option value="Teacher / Professor">Teacher / Professor / Academic</option>
+                  <option value="Architect / Designer">Architect / Interior / Creative Designer</option>
+                  <option value="Marketing / Media">Marketing / Media / PR Professional</option>
+                  <option value="Defence Personnel">Defence / Armed Forces</option>
+                  <option value="Homemaker / Student">Homemaker / Pursuing Higher Studies</option>
+                  <option value="Other">Other Profession</option>
+                </select>
               </div>
 
               {/* Company Name */}
@@ -1179,7 +1223,7 @@ function RegisterContent() {
                     <select
                       value={incomeMin}
                       onChange={(e) => setIncomeMin(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-[#2B1B17] focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                     >
                       {incomeMinOptions.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -1193,7 +1237,7 @@ function RegisterContent() {
                     <select
                       value={incomeMax}
                       onChange={(e) => setIncomeMax(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-[#2B1B17] focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                     >
                       {incomeMaxOptions.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -1216,7 +1260,7 @@ function RegisterContent() {
                     <select
                       value={weddingBudgetMin}
                       onChange={(e) => setWeddingBudgetMin(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-[#2B1B17] focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                     >
                       {weddingBudgetMinOptions.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -1230,7 +1274,7 @@ function RegisterContent() {
                     <select
                       value={weddingBudgetMax}
                       onChange={(e) => setWeddingBudgetMax(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] text-sm bg-white text-[#2B1B17] focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                     >
                       {weddingBudgetMaxOptions.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -1251,7 +1295,7 @@ function RegisterContent() {
                     placeholder="e.g. Father (Govt Officer), Mother (Homemaker), 1 Younger Sister"
                     value={familyBackground}
                     onChange={(e) => setFamilyBackground(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F2E8] border border-[#DFCBB5] text-sm text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F2E8] border border-[#DFCBB5] text-sm text-[#2B1B17] focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1263,7 +1307,7 @@ function RegisterContent() {
                     placeholder="e.g. Well-educated, family-oriented professional in Delhi NCR"
                     value={partnerPreferences}
                     onChange={(e) => setPartnerPreferences(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F2E8] border border-[#DFCBB5] text-sm text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F9F2E8] border border-[#DFCBB5] text-sm text-[#2B1B17] focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1277,6 +1321,125 @@ function RegisterContent() {
                     onChange={(e) => setAboutMe(e.target.value)}
                     className="w-full px-3.5 py-2 rounded-xl bg-[#F9F2E8] border border-[#DFCBB5] text-sm text-white focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
                   />
+                </div>
+              </div>
+
+              {/* UPLOAD PHOTOS + TEAM-RESERVED CROSSED SQUARE */}
+              <div className="bg-[#FFFDF9] border border-[#E8D7C3] rounded-2xl p-4 space-y-3">
+                <div>
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#8B1E3F]">
+                    Upload Candidate &amp; Family Photos
+                  </h3>
+                  <p className="text-[11px] text-[#5C433B] mt-0.5">
+                    Upload up to 3 photos. The crossed square on the right is reserved for <strong>1 photo uploaded by our Aashirwaad Screening Team</strong>.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {[0, 1, 2].map((slot) => (
+                    <div
+                      key={slot}
+                      className="aspect-square rounded-xl border-2 border-dashed border-[#DFCBB5] bg-[#F9F2E8] flex items-center justify-center overflow-hidden relative"
+                    >
+                      {uploadedPhotos[slot] ? (
+                        <img
+                          src={uploadedPhotos[slot]}
+                          alt={`Uploaded photo ${slot + 1}`}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <label className="w-full h-full flex flex-col items-center justify-center text-center p-2 cursor-pointer hover:bg-[#F3E6D6] transition">
+                          <span className="text-lg font-bold text-[#8B1E3F]">+</span>
+                          <span className="text-[10px] font-semibold text-[#5C433B]">
+                            Photo {slot + 1}
+                          </span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handlePhotoUpload}
+                            className="hidden"
+                          />
+                        </label>
+                      )}
+                    </div>
+                  ))}
+
+                  {/* BLANK SQUARE WITH DIAGONAL CROSS — RESERVED FOR AASHIRWAAD TEAM */}
+                  <div
+                    title="Reserved for photo uploaded by Aashirwaad Screening Team"
+                    className="aspect-square rounded-xl border-2 border-[#8B1E3F]/50 bg-white relative flex flex-col items-center justify-center p-2 text-center overflow-hidden"
+                  >
+                    <svg
+                      viewBox="0 0 100 100"
+                      preserveAspectRatio="none"
+                      className="absolute inset-0 w-full h-full text-[#8B1E3F]/25 pointer-events-none"
+                    >
+                      <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" strokeWidth="2.5" />
+                      <line x1="100" y1="0" x2="0" y2="100" stroke="currentColor" strokeWidth="2.5" />
+                    </svg>
+                    <span className="relative z-10 bg-white/90 px-1.5 py-0.5 rounded text-[9px] font-extrabold text-[#8B1E3F] leading-tight">
+                      Team Photo Slot
+                    </span>
+                    <span className="relative z-10 bg-white/85 px-1 rounded text-[8px] text-[#5C433B] mt-0.5 leading-tight">
+                      Uploaded by our team
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* IDENTITY PROOF (AADHAAR / GOVERNMENT ID) */}
+              <div className="bg-[#FFFDF9] border border-[#E8D7C3] rounded-2xl p-4 space-y-3">
+                <div>
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#8B1E3F]">
+                    Identity Proof (Aadhaar / Government ID) *
+                  </h3>
+                  <p className="text-[11px] text-[#5C433B] mt-0.5">
+                    Required to keep Aashirwaad Matrimony genuine &amp; safe. Kept strictly confidential — never shown publicly.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#2B1B17] mb-1">ID Document Type *</label>
+                    <select
+                      value={idProofType}
+                      onChange={(e) => setIdProofType(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] bg-white text-xs font-semibold text-[#2B1B17] focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
+                    >
+                      <option value="Aadhaar Card">Aadhaar Card</option>
+                      <option value="PAN Card">PAN Card</option>
+                      <option value="Passport">Passport</option>
+                      <option value="Driving Licence">Driving Licence</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#2B1B17] mb-1">
+                      {idProofType} Number (or Last 4 Digits) *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. XXXX-XXXX-4821"
+                      value={idProofNumber}
+                      onChange={(e) => setIdProofNumber(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#DFCBB5] bg-white text-xs font-semibold text-[#2B1B17] focus:ring-2 focus:ring-[#8B1E3F] focus:outline-none"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-[#2B1B17] mb-1">
+                    Upload {idProofType} Copy (Image / PDF)
+                  </label>
+                  <input
+                    type="file"
+                    accept="image/*,.pdf"
+                    onChange={(e) => setIdProofFileName(e.target.files?.[0]?.name || "")}
+                    className="w-full text-xs text-[#5C433B] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#8B1E3F] file:text-white file:font-bold file:cursor-pointer bg-white border border-[#DFCBB5] rounded-xl p-1.5"
+                  />
+                  {idProofFileName && (
+                    <p className="text-[10px] text-emerald-700 font-semibold mt-1">
+                      ✓ Attached: {idProofFileName}
+                    </p>
+                  )}
                 </div>
               </div>
 

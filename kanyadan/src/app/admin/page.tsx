@@ -25,6 +25,7 @@ export default function AdminDashboardPage() {
   const [messages, setMessages] = useState<any[]>([]);
   const [bizQueries, setBizQueries] = useState<any[]>([]);
   const [matQueries, setMatQueries] = useState<any[]>([]);
+  const [partners, setPartners] = useState<any[]>([]);
   const [payments, setPayments] = useState<any[]>([]);
   const [donations, setDonations] = useState<any[]>([]);
   const [reports, setReports] = useState<any[]>([]);
@@ -42,6 +43,7 @@ export default function AdminDashboardPage() {
       setMessages(JSON.parse(localStorage.getItem("aashirwaad_admin_messages") || "[]"));
       setBizQueries(JSON.parse(localStorage.getItem("aashirwaad_business_queries") || "[]"));
       setMatQueries(JSON.parse(localStorage.getItem("aashirwaad_matchmaking_queries") || "[]"));
+      setPartners(JSON.parse(localStorage.getItem("aashirwaad_partner_registrations") || "[]"));
       setPayments(JSON.parse(localStorage.getItem("aashirwaad_plan_payments") || "[]"));
       setDonations(JSON.parse(localStorage.getItem("aashirwaad_donations") || "[]"));
       setReports(JSON.parse(localStorage.getItem("aashirwaad_incident_reports") || "[]"));
@@ -293,6 +295,24 @@ export default function AdminDashboardPage() {
                     <div className="text-[#5C433B]">{q.message}</div>
                   </div>
                 ))
+              )}
+            </div>
+            <div className="bg-white border border-[#E8D7C3] rounded-3xl p-6 space-y-3 lg:col-span-2">
+              <h2 className="font-cinzel text-lg font-bold text-[#8B1E3F]">
+                Vendor / Pandit / Counsellor Registrations ({partners.length})
+              </h2>
+              {partners.length === 0 ? (
+                <p className="text-xs text-[#7A5E54]">No partner applications submitted yet.</p>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {partners.map((p) => (
+                    <div key={p.id} className="bg-[#FFFDF9] border border-[#E8D7C3] rounded-xl p-3.5 text-xs space-y-1">
+                      <div className="font-bold text-[#8B1E3F]">{p.id} • {p.role}</div>
+                      <div><strong>{p.fullName}</strong> {p.orgName ? `(${p.orgName})` : ""} • {p.phone} • {p.city}</div>
+                      <div className="text-[#5C433B]">{p.detail} • ID: {p.idType}</div>
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
           </div>

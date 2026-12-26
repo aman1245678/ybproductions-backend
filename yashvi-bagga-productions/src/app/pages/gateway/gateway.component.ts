@@ -75,19 +75,19 @@ import { SeoService } from '../../core/services/seo.service';
       <!-- 2. MATRIMONIAL SERVICES -->
       <a
         href="/aashirwaad-matrimony/"
-        class="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#FF8917]/70 bg-gradient-to-b from-[#2B0606]/95 via-[#1A0202]/95 to-[#100101] p-4 shadow-[0_14px_45px_rgba(255,137,23,0.2)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#FF8917] hover:shadow-[0_24px_65px_rgba(255,137,23,0.38)]"
+        class="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-brand-gold/40 bg-gradient-to-b from-[#1A130B]/95 via-[#110C07]/95 to-[#090604] p-4 shadow-[0_14px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-gold hover:shadow-[0_22px_60px_rgba(212,175,55,0.28)]"
       >
         <!-- Top Heading + Action Button -->
         <div class="relative z-10 space-y-2.5 mb-3.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-poppins text-[9px] font-bold uppercase tracking-[0.2em] text-[#FF8917]">
+            <span class="font-poppins text-[9px] font-bold uppercase tracking-[0.2em] text-brand-gold/80">
               02 · Aashirwaad
             </span>
           </div>
-          <h2 class="font-playfair text-lg sm:text-xl font-bold text-white group-hover:text-[#FF8917] transition-colors leading-snug">
+          <h2 class="font-playfair text-lg sm:text-xl font-bold text-white group-hover:text-brand-gold transition-colors leading-snug">
             Matrimonial Services
           </h2>
-          <div class="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#FF8917] to-[#E07107] px-4 py-2 font-poppins text-[11px] font-extrabold text-[#1A0202] shadow-[0_4px_18px_rgba(255,137,23,0.4)] transition-all duration-300 group-hover:from-[#FFA23E] group-hover:to-[#FF8917]">
+          <div class="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand-gold px-4 py-2 font-poppins text-[11px] font-extrabold text-brand-black shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all duration-300 group-hover:bg-white">
             <span>Begin Your Journey</span>
             <svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -96,15 +96,15 @@ import { SeoService } from '../../core/services/seo.service';
         </div>
 
         <!-- Bottom Image -->
-        <div class="relative overflow-hidden rounded-2xl border border-[#FF8917]/40 h-40 sm:h-44 bg-black/60">
+        <div class="relative overflow-hidden rounded-2xl border border-brand-gold/30 h-40 sm:h-44 bg-black/60">
           <img
             src="/aashirwaad-matrimony/herosection.jpg?v=3"
             alt="Matrimonial Services"
             class="h-full w-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#1A0202]/85 via-transparent to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
           <p class="absolute bottom-2.5 left-3 right-3 font-poppins text-[10px] text-white/85 leading-snug">
-            Verified Matches · Community Weddings · Venues
+            Curated Matches · Community Weddings · Venues
           </p>
         </div>
       </a>

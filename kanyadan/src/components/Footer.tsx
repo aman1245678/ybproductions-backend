@@ -80,6 +80,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/partner-register" className="hover:text-[#8B1E3F] font-bold text-[#8B1E3F] transition">
+                  Register as Vendor / Pandit / Counsellor
+                </Link>
+              </li>
+              <li>
                 <Link href="/community-wedding" className="hover:text-[#8B1E3F] font-medium transition">
                   Group / Community Weddings
                 </Link>

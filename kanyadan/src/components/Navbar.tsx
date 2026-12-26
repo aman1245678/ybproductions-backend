@@ -38,16 +38,16 @@ export default function Navbar() {
 
   return (
     <header className="nav-fade-down sticky top-0 z-50 w-full select-none shadow-sm bg-[#FFFDF9] border-b border-[#E8D7C3]">
-      {/* 1. CLEAN LIGHT TOPBAR (No mobile number, no old tagline) */}
+      {/* 1. CLEAN LIGHT TOPBAR (No mobile number, no email, no Admin Panel) */}
       <div className="bg-[#8B1E3F] text-[#FFFDF9] text-[11px] py-1.5 px-3 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-          <a
-            href="mailto:aashirwadmatrimonial76@gmail.com"
-            className="inline-flex items-center gap-1.5 text-[#FFFDF9]/95 hover:text-[#F5D68E] font-medium transition truncate"
+          <Link
+            href="/partner-register"
+            className="inline-flex items-center gap-1.5 text-[#F5D68E] hover:text-white font-semibold transition truncate"
           >
-            <Mail className="w-3.5 h-3.5 text-[#F5D68E] shrink-0" />
-            <span className="truncate">aashirwadmatrimonial76@gmail.com</span>
-          </a>
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Register as Vendor, Pandit / Astrologer or Counsellor</span>
+          </Link>
 
           <div className="flex items-center gap-3 sm:gap-4 font-medium shrink-0">
             <Link
@@ -64,14 +64,6 @@ export default function Navbar() {
             >
               <Flag className="w-3 h-3 text-[#F5D68E]" />
               <span>Report Incident</span>
-            </Link>
-            <span className="text-white/30 hidden md:inline">|</span>
-            <Link
-              href="/admin"
-              className="hidden md:inline-flex items-center gap-1 hover:text-[#F5D68E] transition"
-            >
-              <Shield className="w-3 h-3 text-[#F5D68E]" />
-              <span>Admin Panel</span>
             </Link>
           </div>
         </div>
@@ -149,6 +141,14 @@ export default function Navbar() {
                   >
                     Marriage Counselling
                   </Link>
+                  <div className="pt-2 mt-2 border-t border-[#F0E4D6]">
+                    <Link
+                      href="/partner-register"
+                      className="block px-3 py-2 rounded-xl bg-[#F9F2E8] hover:bg-[#8B1E3F] text-xs font-extrabold text-[#8B1E3F] hover:text-white transition"
+                    >
+                      + Register as Vendor / Pandit / Counsellor
+                    </Link>
+                  </div>
                 </div>
 
                 {/* Right: 14 Wedding Management Dropdown Items */}
@@ -379,11 +379,11 @@ export default function Navbar() {
               Community Wedding Donation
             </span>
           </Link>
+          <Link href="/partner-register" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-bold text-sm text-[#8B1E3F] hover:bg-[#F9F2E8]">
+            Register as Vendor / Pandit / Counsellor
+          </Link>
           <Link href="/report" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#5C433B] hover:bg-[#F9F2E8]">
             Report a Profile or Incident
-          </Link>
-          <Link href="/admin" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#5C433B] hover:bg-[#F9F2E8]">
-            Admin Panel
           </Link>
         </div>
       )}

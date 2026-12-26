@@ -95,24 +95,73 @@ export default function PlansPage() {
           </div>
         </div>
 
-        {/* Plans Grid */}
+        {/* Plans Grid — Distinct Royal Color Theme for Every Tier */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 mb-12">
-          {SUBSCRIPTION_PLANS.map((plan) => (
+          {SUBSCRIPTION_PLANS.map((plan) => {
+            const isGold = plan.id === "plan-gold";
+            const isSilver = plan.id === "plan-silver";
+            const isDiamond = plan.id === "plan-diamond";
+            const isMeetup = plan.id === "plan-meetup-ticket";
+            const isDarkCard = isGold || isDiamond || isMeetup;
+
+            const cardStyle = isGold
+              ? "bg-gradient-to-b from-[#8B1E3F] to-[#65132C] text-white shadow-xl ring-2 ring-[#C59B27]"
+              : isDiamond
+              ? "bg-gradient-to-b from-[#1B365D] via-[#13294B] to-[#0D1B33] text-white shadow-xl ring-2 ring-[#7DD3FC]/70"
+              : isMeetup
+              ? "bg-gradient-to-b from-[#115E59] to-[#0B3B38] text-white shadow-xl ring-2 ring-[#C59B27]/70"
+              : isSilver
+              ? "bg-gradient-to-b from-[#F4F6F9] via-[#E5E9F0] to-[#D5DDE8] text-[#1E293B] border-2 border-[#94A3B8] shadow-md"
+              : "bg-gradient-to-b from-[#FFFDF9] to-[#F7EAE2] text-[#2B1B17] border-2 border-[#DFC2B0] shadow-xs";
+
+            const badgeStyle = isGold
+              ? "bg-[#C59B27] text-[#2B1B17]"
+              : isDiamond
+              ? "bg-[#7DD3FC] text-[#0D1B33]"
+              : isMeetup
+              ? "bg-[#F5D68E] text-[#0B3B38]"
+              : isSilver
+              ? "bg-[#334155] text-white"
+              : "bg-[#8B1E3F] text-white";
+
+            const headingColor = isGold
+              ? "text-[#F5D68E]"
+              : isDiamond
+              ? "text-[#7DD3FC]"
+              : isMeetup
+              ? "text-[#F5D68E]"
+              : isSilver
+              ? "text-[#334155]"
+              : "text-[#8B1E3F]";
+
+            const subAccent = isGold
+              ? "text-[#F5D68E]"
+              : isDiamond
+              ? "text-[#BAE6FD]"
+              : isMeetup
+              ? "text-[#F5D68E]"
+              : isSilver
+              ? "text-[#334155]"
+              : "text-[#8B1E3F]";
+
+            const btnStyle = isGold
+              ? "bg-[#C59B27] hover:bg-[#B2891E] text-[#2B1B17]"
+              : isDiamond
+              ? "bg-[#7DD3FC] hover:bg-[#38BDF8] text-[#0D1B33]"
+              : isMeetup
+              ? "bg-[#F5D68E] hover:bg-[#E5C26B] text-[#0B3B38]"
+              : isSilver
+              ? "bg-[#334155] hover:bg-[#1E293B] text-white"
+              : "bg-[#8B1E3F] hover:bg-[#6E1530] text-white";
+
+            return (
             <div
               key={plan.id}
-              className={`rounded-3xl p-5 sm:p-6 flex flex-col justify-between relative transition hover:shadow-lg ${
-                plan.popular
-                  ? "bg-gradient-to-b from-[#8B1E3F] to-[#65132C] text-white shadow-xl ring-2 ring-[#C59B27]"
-                  : "bg-white text-[#2B1B17] border border-[#E8D7C3] shadow-xs"
-              }`}
+              className={`rounded-3xl p-5 sm:p-6 flex flex-col justify-between relative transition hover:shadow-xl ${cardStyle}`}
             >
               {plan.badge && (
                 <span
-                  className={`absolute -top-3 left-5 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow-xs ${
-                    plan.popular
-                      ? "bg-[#C59B27] text-[#2B1B17]"
-                      : "bg-[#F9F2E8] text-[#8B1E3F] border border-[#C59B27]/50"
-                  }`}
+                  className={`absolute -top-3 left-5 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow-xs ${badgeStyle}`}
                 >
                   {plan.badge}
                 </span>
@@ -120,26 +169,26 @@ export default function PlansPage() {
 
               <div>
                 <div className="flex justify-between items-baseline gap-2 mb-2 mt-1">
-                  <h3 className={`font-cinzel font-bold text-base ${plan.popular ? "text-white" : "text-[#8B1E3F]"}`}>
+                  <h3 className={`font-cinzel font-bold text-base ${headingColor}`}>
                     {plan.name}
                   </h3>
-                  <span className={`text-[11px] font-semibold ${plan.popular ? "text-[#F5D68E]" : "text-[#7A5E54]"}`}>
+                  <span className={`text-[11px] font-semibold ${isDarkCard ? "text-white/80" : "text-[#5C433B]"}`}>
                     {plan.duration}
                   </span>
                 </div>
 
-                <div className={`my-3 pb-3 border-b ${plan.popular ? "border-white/20" : "border-[#F0E4D6]"}`}>
+                <div className={`my-3 pb-3 border-b ${isDarkCard ? "border-white/20" : "border-black/10"}`}>
                   <div className="flex items-baseline gap-1 flex-wrap">
-                    <span className={`font-cinzel text-2xl sm:text-3xl font-black ${plan.popular ? "text-white" : "text-[#2B1B17]"}`}>
+                    <span className={`font-cinzel text-2xl sm:text-3xl font-black ${isDarkCard ? "text-white" : "text-[#1E1B18]"}`}>
                       {plan.price === 0 ? "FREE" : `₹${plan.price.toLocaleString("en-IN")}`}
                     </span>
                     {plan.price > 0 && (
-                      <span className={`text-[11px] ${plan.popular ? "text-white/80" : "text-[#7A5E54]"}`}>
+                      <span className={`text-[11px] ${isDarkCard ? "text-white/80" : "text-[#475569]"}`}>
                         {plan.priceUnit || "/-"}
                       </span>
                     )}
                   </div>
-                  <span className={`text-[11px] block mt-1 font-bold ${plan.popular ? "text-[#F5D68E]" : "text-[#8B1E3F]"}`}>
+                  <span className={`text-[11px] block mt-1 font-bold ${subAccent}`}>
                     {plan.matches}
                   </span>
                 </div>
@@ -147,9 +196,9 @@ export default function PlansPage() {
                 {plan.vendorDiscount && (
                   <div
                     className={`mb-3 p-2.5 rounded-xl text-[11px] font-bold ${
-                      plan.popular
-                        ? "bg-white/15 border border-[#F5D68E]/40 text-[#F5D68E]"
-                        : "bg-[#F9F2E8] border border-[#C59B27]/40 text-[#8B1E3F]"
+                      isDarkCard
+                        ? "bg-white/15 border border-white/25 text-white"
+                        : "bg-white/80 border border-[#C59B27]/40 text-[#8B1E3F]"
                     }`}
                   >
                     ✨ {plan.vendorDiscount}
@@ -159,8 +208,8 @@ export default function PlansPage() {
                 <ul className="space-y-2 text-xs">
                   {plan.features.map((feat, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <Check className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${plan.popular ? "text-[#F5D68E]" : "text-[#8B1E3F]"}`} />
-                      <span className={plan.popular ? "text-white/90" : "text-[#5C433B]"}>
+                      <Check className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${subAccent}`} />
+                      <span className={isDarkCard ? "text-white/90" : "text-[#334155]"}>
                         {feat}
                       </span>
                     </li>
@@ -168,11 +217,11 @@ export default function PlansPage() {
                 </ul>
               </div>
 
-              <div className={`pt-5 mt-5 border-t ${plan.popular ? "border-white/20" : "border-[#F0E4D6]"}`}>
+              <div className={`pt-5 mt-5 border-t ${isDarkCard ? "border-white/20" : "border-black/10"}`}>
                 {plan.price === 0 ? (
                   <Link
                     href="/register?plan=plan-free"
-                    className="w-full py-2.5 rounded-full font-extrabold text-xs text-center block transition bg-[#8B1E3F] hover:bg-[#6E1530] text-white"
+                    className={`w-full py-2.5 rounded-full font-extrabold text-xs text-center block transition ${btnStyle}`}
                   >
                     Register Free
                   </Link>
@@ -183,11 +232,7 @@ export default function PlansPage() {
                       setPayPlan(plan);
                       setPaymentReceipt(null);
                     }}
-                    className={`w-full py-2.5 rounded-full font-extrabold text-xs text-center flex items-center justify-center gap-1.5 transition cursor-pointer ${
-                      plan.popular
-                        ? "bg-[#C59B27] hover:bg-[#B2891E] text-[#2B1B17]"
-                        : "bg-[#8B1E3F] hover:bg-[#6E1530] text-white"
-                    }`}
+                    className={`w-full py-2.5 rounded-full font-extrabold text-xs text-center flex items-center justify-center gap-1.5 transition cursor-pointer ${btnStyle}`}
                   >
                     <QrCode className="w-3.5 h-3.5" />
                     <span>
@@ -197,7 +242,8 @@ export default function PlansPage() {
                 )}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Individual AstroConnect & Marriage Counselling Note */}
