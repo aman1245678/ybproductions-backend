@@ -14,7 +14,7 @@ export interface SubscriptionPlan {
 }
 
 export const AUTHENTICATION_FEE_NOTICE =
-  "A nominal charge of ₹100/- towards first bank details / debit card verification solely for the purpose of authentication will apply for all kinds of REGISTRATION.";
+  "A nominal payment of ₹100/- (Rupees One Hundred Only) towards UPI / bank-account linkage authentication applies to all registrations. Importantly, the entire ₹100 amount will be adjusted against your first paid subscription.";
 
 export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
   {

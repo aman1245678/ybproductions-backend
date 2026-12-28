@@ -44,36 +44,98 @@ export default function HomePage() {
 
   const classifications = [
     {
-      title: "REGULAR ZONE",
-      subtitle: "Thoughtful Everyday Family Matchmaking",
-      desc: "Designed for genuine individuals and families looking for compatible matches based on education, career, values, and location.",
-      cta: "Explore Regular Zone",
+      title: "1. REGULAR WEDDING",
+      subtitle: "Traditional & Conventional Celebrations",
+      desc: "A traditional wedding celebration with customary ceremonies, rituals and a comfortable gathering of family members, relatives and friends. Ideal for those who prefer a conventional wedding with all the usual celebrations and arrangements.",
+      cta: "Explore Regular Wedding",
       href: "/matches?zone=regular",
-      badge: "Most Active",
+      badge: "Regular",
+      image: "/aashirwaad-matrimony/cat-regular.jpg",
     },
     {
-      title: "PREMIUM ZONE",
-      subtitle: "Curated & Priority Introductions",
-      desc: "Higher-touch matchmaking with expanded connection limits, AstroConnect sessions, online events, and relationship manager guidance.",
-      cta: "Explore Premium Zone",
+      title: "2. PREMIUM WEDDING",
+      subtitle: "Exclusive, Lavish & Sophisticated",
+      desc: "An exclusive, lavish and sophisticated wedding experience for families who aspire to celebrate in an elaborate style. Suitable for those who prefer VIP or elite arrangements, premium venues, luxurious hospitality and grand celebrations.",
+      cta: "Explore Premium Wedding",
       href: "/matches?zone=vip",
-      badge: "Priority",
+      badge: "Premium / VIP",
+      image: "/aashirwaad-matrimony/cat-premium.jpg",
     },
     {
-      title: "SIMPLE WEDDINGS",
-      subtitle: "Graceful, Minimalist Celebrations",
-      desc: "For families who value meaningful rituals, intimacy, and dignified celebrations without unnecessary extravagance.",
-      cta: "Explore Simple Weddings",
+      title: "3. SIMPLE WEDDING",
+      subtitle: "Modest & Dignified Union",
+      desc: "A modest and dignified wedding focused on the sacred bond of marriage rather than extravagant expenditure. Particularly suitable for individuals and families who believe in keeping wedding expenses to an absolute minimum, firmly without any expectation of dowry or extravagant gifts.",
+      cta: "Explore Simple Wedding",
       href: "/matches?zone=simple",
-      badge: "Dignified",
+      badge: "Simple & Dignified",
+      image: "/aashirwaad-matrimony/cat-simple.jpg",
     },
     {
-      title: "GROUP / COMMUNITY WEDDINGS",
-      subtitle: "Samuhik Vivah with Full Respect",
-      desc: "Well-organized community wedding ceremonies bringing families together with shared hospitality, transparency, and joy.",
-      cta: "Join Community Weddings",
+      title: "4. COMMUNITY / GROUP WEDDING",
+      subtitle: "Inclusive & Economical Samuhik Vivah",
+      desc: "An inclusive and economical wedding concept for like-minded couples and families who prefer an intimate celebration with only immediate family members and close relatives. Participating couples may mutually agree to solemnise their marriages on the same day and at the same venue, sharing the overall arrangements while retaining their individual wedding ceremonies. An ideal choice for those who value simplicity, togetherness and sensible expenditure.",
+      cta: "Join Community Wedding",
       href: "/community-wedding",
-      badge: "Samuhik Vivah",
+      badge: "Community / Group",
+      image: "/aashirwaad-matrimony/cat-community.jpg",
+    },
+  ];
+
+  const howWeAreDifferent = [
+    {
+      num: "01",
+      title: "MULTI-LEVEL VERIFICATION",
+      desc: "From OTP-based mobile and email authentication at registration to mandatory identity documents, live-photo capture through video conferencing and final profile approval by our team, we follow multiple verification checkpoints to discourage fake profiles and identity misrepresentation.",
+    },
+    {
+      num: "02",
+      title: "PRIVACY THROUGH MUTUAL CONSENT",
+      desc: "No unsolicited chatting! Direct communication is enabled only when BOTH prospective candidates independently express their willingness by clicking the CONSENT button.",
+    },
+    {
+      num: "03",
+      title: "FINANCIAL AUTHENTICATION",
+      desc: "A nominal online payment of ₹100 towards UPI/bank-account linkage authentication adds another layer of accountability to our registration process (and is adjusted against your first subscription).",
+    },
+    {
+      num: "04",
+      title: "KNOW WHO IS SHOWING INTEREST",
+      desc: "Receive notifications about how many members have shortlisted your profile, giving you a useful indication of the interest your profile is attracting.",
+    },
+    {
+      num: "05",
+      title: "SMART REMINDERS – DON'T MISS A POTENTIAL MATCH",
+      desc: "Shortlisted a profile but haven't taken the next step? Our reminder mechanism encourages timely action so that promising matrimonial opportunities are not overlooked.",
+    },
+    {
+      num: "06",
+      title: "INSTANT COMPATIBILITY METER",
+      desc: "Get an indicative assessment of probable compatibility based on questionnaire responses, helping you evaluate prospective matches beyond conventional profile details.",
+    },
+    {
+      num: "07",
+      title: "WEDDING CATEGORIES & BUDGET FILTERS",
+      desc: "Choose from REGULAR, PREMIUM, SIMPLE and COMMUNITY/GROUP WEDDING preferences, with estimated wedding-budget filters to help identify families with similar expectations.",
+    },
+    {
+      num: "08",
+      title: "ASTROLOGY & MARRIAGE COUNSELLING",
+      desc: "Access pre-scheduled astrology consultations and professional marriage counselling services to support informed matrimonial decisions.",
+    },
+    {
+      num: "09",
+      title: "END-TO-END WEDDING MANAGEMENT",
+      desc: "Explore wedding planners, makeup artists, decorators, music bands, photographers, caterers and other wedding professionals through convenient service and estimated-price filters.",
+    },
+    {
+      num: "10",
+      title: "VERIFIED WEDDING SERVICE PROVIDERS",
+      desc: "Individuals and businesses offering wedding-related services undergo an application and verification process before being approved and showcased on our platform.",
+    },
+    {
+      num: "11",
+      title: "RECONNECT WITH OLD ASSOCIATIONS",
+      desc: "We encourage candidates to mention the names of their schools, colleges, universities and professional institutions in their profiles. Who knows? Your life partner could be someone from your own alma mater or an old circle of acquaintance!",
     },
   ];
 
@@ -297,50 +359,124 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          3. CLASSIFICATIONS (With Explanation & Click Button — PDF Page 1)
+          3. CHOOSE YOUR PREFERRED WEDDING CATEGORY (4 Exact Photos + Important Notice)
       ====================================================================== */}
       <section id="classifications" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="text-xs uppercase tracking-widest text-[#C59B27] font-extrabold">
-            Classifications
+            Wedding Categories
           </span>
           <h2 className="font-cinzel text-2xl sm:text-4xl font-bold text-[#8B1E3F] mt-1">
-            Choose Your Wedding &amp; Matchmaking Zone
+            CHOOSE YOUR PREFERRED WEDDING CATEGORY
           </h2>
           <p className="text-sm text-[#5C433B] mt-2">
-            Every family has a unique vision — select the category that matches your values and preferences.
+            Every family has its own preferences, traditions and expectations when it comes to celebrating a wedding. At Aashirwaad Matrimony, we have introduced four distinct wedding categories to help candidates find prospective matches whose wedding preferences and outlook are broadly aligned.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {classifications.map((c) => (
             <div
               key={c.title}
-              className="bg-white border border-[#E8D7C3] hover:border-[#8B1E3F] rounded-2xl p-6 flex flex-col justify-between shadow-xs hover:shadow-lg transition"
+              className="bg-white border border-[#E8D7C3] hover:border-[#8B1E3F] rounded-3xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition group"
             >
               <div>
-                <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-[#F9F2E8] text-[#8B1E3F] border border-[#C59B27]/40 px-2.5 py-0.5 rounded-full mb-3">
-                  {c.badge}
-                </span>
-                <h3 className="font-cinzel text-lg font-extrabold text-[#8B1E3F]">
-                  {c.title}
-                </h3>
-                <p className="text-xs font-bold text-[#C59B27] mt-0.5 mb-2.5">
-                  {c.subtitle}
-                </p>
-                <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
-                  {c.desc}
-                </p>
+                <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-[#F9F2E8]">
+                  <img
+                    src={c.image}
+                    alt={c.title}
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span className="absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wider bg-white/95 text-[#8B1E3F] border border-[#C59B27]/50 px-3 py-1 rounded-full shadow-xs">
+                    {c.badge}
+                  </span>
+                </div>
+                <div className="p-5 sm:p-6">
+                  <h3 className="font-cinzel text-lg sm:text-xl font-extrabold text-[#8B1E3F]">
+                    {c.title}
+                  </h3>
+                  <p className="text-xs font-bold text-[#C59B27] mt-0.5 mb-2">
+                    {c.subtitle}
+                  </p>
+                  <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
+                    {c.desc}
+                  </p>
+                </div>
               </div>
-              <Link
-                href={c.href}
-                className="mt-5 w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold py-2.5 px-4 rounded-xl text-xs inline-flex items-center justify-center gap-1.5 transition"
-              >
-                <span>{c.cta}</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="px-5 sm:px-6 pb-5 sm:pb-6">
+                <Link
+                  href={c.href}
+                  className="w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition"
+                >
+                  <span>{c.cta}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
           ))}
+        </div>
+
+        {/* Exact IMPORTANT Statement from Document Page 8 */}
+        <div className="mt-8 bg-[#F9F2E8] border-l-4 border-[#8B1E3F] rounded-2xl p-5 sm:p-6 shadow-2xs">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#8B1E3F] mb-1.5">
+            IMPORTANT
+          </p>
+          <p className="text-sm sm:text-base font-semibold text-[#2B1B17] leading-relaxed">
+            &ldquo;Aashirwaad Matrimony does not promote or encourage dowry in any form. Our wedding categories are intended solely to help candidates identify families with similar preferences regarding the scale, style and estimated expenditure of wedding celebrations. The sanctity of marriage and compatibility between two individuals remain our foremost considerations.&rdquo;
+          </p>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          3B. HOW WE ARE DIFFERENT (Exact 11 Points from Document Pages 9-10)
+      ====================================================================== */}
+      <section id="how-we-are-different" className="py-14 sm:py-16 bg-[#F9F2E8] border-y border-[#E8D7C3] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="text-center max-w-3xl mx-auto space-y-2">
+            <span className="text-xs uppercase tracking-widest text-[#C59B27] font-extrabold">
+              How We Are Different
+            </span>
+            <h2 className="font-cinzel text-2xl sm:text-4xl font-bold text-[#8B1E3F]">
+              Not Just Another Matrimonial Platform – A Smarter, Safer &amp; More Meaningful Way to Find Your Life Partner
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
+              At Aashirwaad Matrimony, we believe that trust, privacy and genuine participation are the foundations of successful matchmaking.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {howWeAreDifferent.map((item) => (
+              <div
+                key={item.num}
+                className="bg-white border border-[#E8D7C3] hover:border-[#8B1E3F] rounded-2xl p-5 shadow-2xs space-y-2 transition"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="w-8 h-8 rounded-lg bg-[#8B1E3F] text-[#F5D68E] font-cinzel font-black text-xs flex items-center justify-center shrink-0">
+                    {item.num}
+                  </span>
+                  <h3 className="font-bold text-xs sm:text-sm text-[#8B1E3F] leading-snug">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#5C433B] leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* OUR PROMISE Box */}
+          <div className="bg-gradient-to-r from-[#8B1E3F] to-[#65132C] text-white rounded-3xl p-6 sm:p-8 text-center space-y-2 shadow-md">
+            <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#F5D68E]">
+              Our Promise
+            </span>
+            <p className="text-sm sm:text-base text-white/90 max-w-3xl mx-auto leading-relaxed">
+              We are not merely bringing matrimonial profiles together. We are building an integrated ecosystem that combines verified identities, intelligent matchmaking, mutual consent, privacy protection and comprehensive wedding solutions.
+            </p>
+            <p className="font-cinzel text-sm sm:text-lg font-extrabold text-[#F5D68E] pt-1">
+              AASHIRWAAD MATRIMONY – WHERE TRUST MEETS COMPATIBILITY, AND RELATIONSHIPS LEAD TO CELEBRATIONS!
+            </p>
+          </div>
         </div>
       </section>
 
