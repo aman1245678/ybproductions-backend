@@ -67,6 +67,21 @@ html {
   color-scheme: light;
 }
 
+/* Hide default Google Translate top banner & tooltips so our custom EN / हिंदी toggle stays clean */
+.goog-te-banner-frame.skiptranslate,
+iframe.skiptranslate,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body {
+  top: 0px !important;
+}
+
 @keyframes hero-rise {
   from {
     opacity: 0;

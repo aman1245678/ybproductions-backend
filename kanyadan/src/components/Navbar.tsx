@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { WEDDING_MANAGEMENT_CATEGORIES } from "@/lib/plans-config";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,6 +66,8 @@ export default function Navbar() {
               <Flag className="w-3 h-3 text-[#F5D68E]" />
               <span>Report Incident</span>
             </Link>
+            <span className="text-white/30">|</span>
+            <LanguageSwitcher />
           </div>
         </div>
       </div>
