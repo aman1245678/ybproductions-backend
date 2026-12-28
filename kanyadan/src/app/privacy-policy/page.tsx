@@ -66,7 +66,7 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <p className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-[#8B1E3F]" />
-                  <span>+91 83685 95223 (Mon–Sat, 10 AM – 7 PM IST)</span>
+                  <span>via Help & Support Form (Mon–Sat, 10 AM – 7 PM IST)</span>
                 </p>
               </div>
             </section>

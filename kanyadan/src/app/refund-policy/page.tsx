@@ -1,69 +1,215 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { ShieldCheck, FileText, ChevronRight } from "lucide-react";
+import { ShieldCheck, CheckCircle2, ArrowLeft, Send } from "lucide-react";
+import { postMatrimonyApi } from "@/lib/api-client";
 
 export default function RefundPolicyPage() {
+  const [fullName, setFullName] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [receiptNo, setReceiptNo] = useState("");
+  const [requestType, setRequestType] = useState("Refund / Cancellation Request");
+  const [details, setDetails] = useState("");
+  const [submittedRef, setSubmittedRef] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const refId = `AW-SUP-${Math.floor(100000 + Math.random() * 900000)}`;
+    const record = {
+      id: refId,
+      type: requestType,
+      name: fullName,
+      phone: mobile,
+      company: receiptNo || "Membership / Support",
+      category: requestType,
+      city: "Online Desk",
+      message: `Receipt/UTR: ${receiptNo || "N/A"} | ${details}`,
+      status: "New",
+      createdAt: new Date().toLocaleString("en-IN"),
+    };
+    try {
+      const list = JSON.parse(localStorage.getItem("aashirwaad_business_queries") || "[]");
+      list.unshift(record);
+      localStorage.setItem("aashirwaad_business_queries", JSON.stringify(list));
+    } catch {}
+    void postMatrimonyApi("/inquiries", {
+      inquiryType: requestType,
+      fullName,
+      phone: mobile,
+      details: { receiptNo, message: details },
+    });
+    setSubmittedRef(refId);
+  };
+
   return (
-    <div className="min-h-screen bg-[#FFFDF9] text-white py-12 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center gap-2 text-xs text-[#7A5E54] mb-6">
-          <Link href="/" className="hover:text-[#8B1E3F] transition">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#8B1E3F] font-semibold">Refund &amp; Cancellation Policy</span>
+    <div className="min-h-screen bg-[#FFFDF9] text-[#2B1B17] py-12 px-4 sm:px-6 lg:px-8 font-sans">
+      <div className="max-w-4xl mx-auto space-y-8">
+        <div>
+          <Link
+            href="/plans"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8B1E3F] hover:underline mb-4"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Back to Membership Plans
+          </Link>
+          <div className="flex items-center gap-2 text-[#8B1E3F] mb-2">
+            <ShieldCheck className="w-6 h-6" />
+            <span className="text-xs font-extrabold uppercase tracking-widest">
+              Transparent Pre-Payment Terms
+            </span>
+          </div>
+          <h1 className="font-cinzel text-3xl sm:text-4xl font-extrabold text-[#8B1E3F]">
+            Refund, Cancellation &amp; Service SLA Policy
+          </h1>
+          <p className="text-xs sm:text-sm text-[#5C433B] mt-2">
+            Clear service standards, ₹100 verification adjustment terms, and refund guidelines for Aashirwaad Matrimony (Operated by YB Productions).
+          </p>
         </div>
 
-        <div className="bg-white border border-[#DFCBB5] rounded-3xl p-7 sm:p-10 shadow-xl space-y-6">
-          <div>
-            <div className="inline-flex items-center gap-2 bg-[#FFFDF9] border border-[#E2CEB8] text-[#8B1E3F] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
-              <FileText className="w-3.5 h-3.5" />
-              Transparent Membership Terms
-            </div>
-            <h1 className="font-cinzel text-3xl sm:text-4xl font-bold text-[#2B1B17]">
-              Refund, Cancellation &amp; Service SLA
-            </h1>
-            <p className="text-xs text-[#7A5E54] mt-1">
-              Last Updated: {new Date().getFullYear()} • Aashirwaad Matrimony (Yashvi Bagga Productions)
+        <div className="space-y-4">
+          <section className="bg-white border border-[#E8D7C3] rounded-2xl p-6 space-y-2">
+            <h2 className="font-cinzel font-bold text-lg text-[#8B1E3F]">
+              1. Activation Timeline &amp; Support Hours (Service SLA)
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
+              Membership plans activated via official UPI payment are verified and activated within <strong>24 working hours</strong> of UTR submission. Our support desk operates <strong>Monday to Saturday, 10:00 AM – 7:00 PM IST</strong>.
             </p>
-          </div>
+          </section>
 
-          <div className="space-y-5 text-sm text-[#5C433B] leading-relaxed">
-            <section>
-              <h2 className="text-base font-bold text-[#8B1E3F] mb-1.5">1. Measurable Service Standards</h2>
-              <p>
-                All paid memberships are activated within <strong>24 business hours</strong> of payment verification. Dedicated Relationship Manager support operates <strong>Monday to Saturday, 10:00 AM – 7:00 PM IST</strong>. Only mutually accepted or contact-unlocked introductions count towards a plan&apos;s match quota — unanswered or declined initial requests do not reduce your quota.
+          <section className="bg-white border border-[#E8D7C3] rounded-2xl p-6 space-y-2">
+            <h2 className="font-cinzel font-bold text-lg text-[#8B1E3F]">
+              2. ₹100 Verification Payment Adjustment
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
+              The nominal ₹100/- payment collected during registration for UPI/bank-account linkage authentication is <strong>adjusted in full against the candidate&apos;s first paid subscription plan</strong>. It is an advance adjustment and not an extra fee over your first subscription.
+            </p>
+          </section>
+
+          <section className="bg-white border border-[#E8D7C3] rounded-2xl p-6 space-y-2">
+            <h2 className="font-cinzel font-bold text-lg text-[#8B1E3F]">
+              3. Membership Cancellation &amp; Refund Eligibility
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
+              Members may request cancellation and a refund within <strong>7 days of payment</strong> provided that no profile connection has been unlocked, no AstroConnect / counselling session has been availed, and no personal matchmaking consultation has been conducted. Once membership services are utilised, fees are non-refundable except in cases of duplicate payment or verified technical billing error.
+            </p>
+          </section>
+
+          <section className="bg-white border border-[#E8D7C3] rounded-2xl p-6 space-y-2">
+            <h2 className="font-cinzel font-bold text-lg text-[#8B1E3F]">
+              4. Ticket to Meetup Policy (Subscribed Members Only)
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
+              Curated offline Meetup Tickets (₹3,000/- per person, exclusively for subscribed members) may be rescheduled to the next available meetup if requested at least <strong>72 hours prior</strong> to the scheduled event date.
+            </p>
+          </section>
+
+          {/* Direct Automated Form — NO phone number, NO exposed email ID */}
+          <section className="bg-[#F9F2E8] border border-[#C59B27]/50 rounded-3xl p-6 sm:p-8 space-y-4">
+            <div>
+              <h2 className="font-cinzel font-bold text-xl text-[#8B1E3F]">
+                5. How to Request Support or Refund
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5C433B] mt-1">
+                Submit your support or refund request using the form below. Your submission is automatically routed to our official support desk for resolution within 24–48 working hours.
               </p>
-            </section>
-
-            <section>
-              <h2 className="text-base font-bold text-[#8B1E3F] mb-1.5">2. Membership Cancellation &amp; Refunds</h2>
-              <p>
-                Membership fees cover human verification, matchmaking curation, and platform access. If you request cancellation within <strong>7 days of payment</strong> and before any contact details or personalized introductions have been unlocked, you are eligible for a full refund (minus payment gateway charges, if applicable). Once contact details or relationship-manager introductions have been delivered, membership fees are non-refundable.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-base font-bold text-[#8B1E3F] mb-1.5">3. Offline Event Pass Policy</h2>
-              <p>
-                Direct Event Passes (₹10,000 / person / event) may be rescheduled to a future meetup date if requested at least <strong>72 hours prior</strong> to the scheduled event. No-shows or cancellations within 72 hours of the event are non-refundable due to venue and hospitality commitments.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-base font-bold text-[#8B1E3F] mb-1.5">4. How to Request Support or Refund</h2>
-              <p>
-                Email <strong>aashirwadmatrimonial76@gmail.com</strong> or call <strong>+91 83685 95223</strong> with your Receipt ID and registered mobile number. Eligible refunds are processed to the original payment source within 7–10 business days.
-              </p>
-            </section>
-          </div>
-
-          <div className="pt-4 border-t border-[#E8D7C3] flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs text-[#7A5E54]">
-              <ShieldCheck className="w-4 h-4 text-[#8B1E3F]" />
-              <span>Transparent billing with zero hidden charges</span>
             </div>
-            <Link href="/plans" className="bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-5 py-2.5 rounded-xl text-xs transition">
-              View Membership Plans
-            </Link>
-          </div>
+
+            {submittedRef ? (
+              <div className="bg-white border border-[#E8D7C3] rounded-2xl p-6 text-center space-y-3">
+                <CheckCircle2 className="w-11 h-11 text-[#8B1E3F] mx-auto" />
+                <h3 className="font-cinzel text-xl font-bold text-[#2B1B17]">
+                  Support Request Received
+                </h3>
+                <p className="text-xs sm:text-sm text-[#5C433B]">
+                  Reference ID: <strong className="font-mono text-[#8B1E3F]">{submittedRef}</strong>. Your request has been routed automatically to our official desk.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmittedRef("");
+                    setFullName("");
+                    setMobile("");
+                    setReceiptNo("");
+                    setDetails("");
+                  }}
+                  className="bg-[#8B1E3F] text-white font-bold px-5 py-2 rounded-xl text-xs cursor-pointer"
+                >
+                  Submit Another Request
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-3.5 bg-white border border-[#E8D7C3] rounded-2xl p-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label className="block text-xs font-bold mb-1">Full Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Your full name"
+                      className="w-full bg-[#FFFDF9] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold mb-1">Registered Mobile Number *</label>
+                    <input
+                      type="tel"
+                      required
+                      maxLength={10}
+                      value={mobile}
+                      onChange={(e) => setMobile(e.target.value.replace(/\D/g, ""))}
+                      placeholder="10-digit mobile"
+                      className="w-full bg-[#FFFDF9] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold mb-1">Request Type *</label>
+                    <select
+                      value={requestType}
+                      onChange={(e) => setRequestType(e.target.value)}
+                      className="w-full bg-[#FFFDF9] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                    >
+                      <option>Refund / Cancellation Request</option>
+                      <option>Membership Activation Support</option>
+                      <option>₹100 Verification Adjustment Query</option>
+                      <option>Meetup Ticket Reschedule</option>
+                      <option>Billing / Duplicate Payment</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold mb-1">Receipt ID / UPI UTR Number</label>
+                    <input
+                      type="text"
+                      value={receiptNo}
+                      onChange={(e) => setReceiptNo(e.target.value)}
+                      placeholder="e.g. AW-PAY-123456 or UTR"
+                      className="w-full bg-[#FFFDF9] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold mb-1">Details of Your Request *</label>
+                  <textarea
+                    rows={3}
+                    required
+                    value={details}
+                    onChange={(e) => setDetails(e.target.value)}
+                    placeholder="Please explain your request clearly..."
+                    className="w-full bg-[#FFFDF9] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer transition"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  <span>Submit Support / Refund Request</span>
+                </button>
+              </form>
+            )}
+          </section>
         </div>
       </div>
     </div>

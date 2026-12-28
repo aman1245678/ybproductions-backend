@@ -85,7 +85,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-[#2B1B17]">
+          <nav className="hidden xl:flex items-center gap-4 text-[13px] font-semibold text-[#2B1B17]">
             <Link href="/" className="hover:text-[#8B1E3F] transition">
               Home
             </Link>
@@ -98,7 +98,11 @@ export default function Navbar() {
               How it Works
             </Link>
 
-            {/* Our Services Dropdown (All 5 Core Services + 14 Wedding Mgmt Categories) */}
+            <Link href="/our-differentiator" className="hover:text-[#8B1E3F] transition">
+              Our Differentiator
+            </Link>
+
+            {/* Our Services Dropdown (No "Core Services" label; links to pure description pages) */}
             <div className="relative group">
               <button
                 type="button"
@@ -109,25 +113,22 @@ export default function Navbar() {
               </button>
 
               <div className="absolute top-full left-0 w-[640px] bg-white rounded-2xl shadow-2xl border border-[#E8D7C3] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 p-5 grid grid-cols-12 gap-5">
-                {/* Left: 5 Core Services */}
+                {/* Left: Service Descriptions */}
                 <div className="col-span-5 space-y-1.5 border-r border-[#F0E4D6] pr-4">
-                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#C59B27] mb-2">
-                    Core Services
-                  </p>
                   <Link
-                    href="/matches"
+                    href="/services?type=matrimonial"
                     className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] text-xs font-bold text-[#2B1B17] hover:text-[#8B1E3F] transition"
                   >
                     Matrimonial Services
                   </Link>
                   <Link
-                    href="/about#verification"
+                    href="/services?type=verification"
                     className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] text-xs font-bold text-[#2B1B17] hover:text-[#8B1E3F] transition"
                   >
                     Background Verification
                   </Link>
                   <Link
-                    href="/help-support?tab=matchmaking&service=AstroConnect"
+                    href="/services?type=astroconnect"
                     className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] text-xs font-bold text-[#2B1B17] hover:text-[#8B1E3F] transition"
                   >
                     AstroConnect
@@ -139,7 +140,7 @@ export default function Navbar() {
                     Wedding Management →
                   </Link>
                   <Link
-                    href="/help-support?tab=matchmaking&service=Marriage%20Counselling"
+                    href="/services?type=counselling"
                     className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] text-xs font-bold text-[#2B1B17] hover:text-[#8B1E3F] transition"
                   >
                     Marriage Counselling
@@ -178,32 +179,32 @@ export default function Navbar() {
 
               <div className="absolute top-full left-0 w-64 bg-white rounded-2xl shadow-2xl border border-[#E8D7C3] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 p-3 space-y-1">
                 <Link
-                  href="/matches?zone=regular"
+                  href="/categories?type=regular"
                   className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] transition"
                 >
-                  <div className="text-xs font-bold text-[#2B1B17]">Regular Zone</div>
-                  <div className="text-[10px] text-[#6E544B]">Everyday family matchmaking</div>
+                  <div className="text-xs font-bold text-[#2B1B17]">1. Regular Wedding</div>
+                  <div className="text-[10px] text-[#6E544B]">Traditional ceremonies &amp; gatherings</div>
                 </Link>
                 <Link
-                  href="/matches?zone=vip"
+                  href="/categories?type=premium"
                   className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] transition"
                 >
-                  <div className="text-xs font-bold text-[#8B1E3F]">Premium Zone</div>
-                  <div className="text-[10px] text-[#6E544B]">Curated high-priority introductions</div>
+                  <div className="text-xs font-bold text-[#8B1E3F]">2. Premium Wedding</div>
+                  <div className="text-[10px] text-[#6E544B]">Exclusive, lavish VIP celebrations</div>
                 </Link>
                 <Link
-                  href="/matches?zone=simple"
+                  href="/categories?type=simple"
                   className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] transition"
                 >
-                  <div className="text-xs font-bold text-[#2B1B17]">Simple Weddings</div>
-                  <div className="text-[10px] text-[#6E544B]">Graceful, minimalist ceremonies</div>
+                  <div className="text-xs font-bold text-[#2B1B17]">3. Simple Wedding</div>
+                  <div className="text-[10px] text-[#6E544B]">Modest &amp; dignified union</div>
                 </Link>
                 <Link
-                  href="/community-wedding"
+                  href="/categories?type=community"
                   className="block px-3 py-2 rounded-xl hover:bg-[#F9F2E8] transition"
                 >
-                  <div className="text-xs font-bold text-[#2B1B17]">Group / Community Weddings</div>
-                  <div className="text-[10px] text-[#6E544B]">Dignified Samuhik Vivah</div>
+                  <div className="text-xs font-bold text-[#2B1B17]">4. Community / Group Wedding</div>
+                  <div className="text-[10px] text-[#6E544B]">Inclusive &amp; economical celebrations</div>
                 </Link>
               </div>
             </div>
@@ -282,6 +283,9 @@ export default function Navbar() {
           <Link href="/how-it-works" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#2B1B17] hover:bg-[#F9F2E8]">
             How it Works
           </Link>
+          <Link href="/our-differentiator" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#2B1B17] hover:bg-[#F9F2E8]">
+            Our Differentiator
+          </Link>
 
           {/* Mobile Our Services Accordion */}
           <div className="rounded-xl border border-[#E8D7C3] bg-[#F9F2E8]/60 overflow-hidden">
@@ -295,16 +299,16 @@ export default function Navbar() {
             </button>
             {mobileServicesOpen && (
               <div className="px-3 pb-3 space-y-1 text-xs">
-                <Link href="/matches" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
+                <Link href="/services?type=matrimonial" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
                   • Matrimonial Services
                 </Link>
-                <Link href="/about#verification" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
+                <Link href="/services?type=verification" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
                   • Background Verification
                 </Link>
-                <Link href="/help-support?tab=matchmaking&service=AstroConnect" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
+                <Link href="/services?type=astroconnect" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
                   • AstroConnect
                 </Link>
-                <Link href="/help-support?tab=matchmaking&service=Marriage%20Counselling" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
+                <Link href="/services?type=counselling" onClick={closeAllMobile} className="block py-1.5 text-[#2B1B17] font-semibold">
                   • Marriage Counselling
                 </Link>
 
@@ -346,17 +350,17 @@ export default function Navbar() {
             </button>
             {mobileCategoriesOpen && (
               <div className="px-3 pb-3 space-y-1.5 text-xs">
-                <Link href="/matches?zone=regular" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
-                  • Regular Zone
+                <Link href="/categories?type=regular" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
+                  • 1. Regular Wedding
                 </Link>
-                <Link href="/matches?zone=vip" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
-                  • Premium Zone
+                <Link href="/categories?type=premium" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
+                  • 2. Premium Wedding
                 </Link>
-                <Link href="/matches?zone=simple" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
-                  • Simple Weddings
+                <Link href="/categories?type=simple" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
+                  • 3. Simple Wedding
                 </Link>
-                <Link href="/community-wedding" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
-                  • Group / Community Weddings
+                <Link href="/categories?type=community" onClick={closeAllMobile} className="block py-1 text-[#2B1B17] font-semibold">
+                  • 4. Community / Group Wedding
                 </Link>
               </div>
             )}

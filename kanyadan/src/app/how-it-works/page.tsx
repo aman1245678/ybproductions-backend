@@ -102,87 +102,26 @@ export default function HowItWorksPage() {
           </div>
         </section>
 
-        {/* PART B – INTELLIGENT MATCHMAKING & UNIQUE PLATFORM FEATURES */}
-        <section className="space-y-5">
-          <div className="border-b border-[#E8D7C3] pb-3">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#C59B27]">
-              Part B
-            </span>
-            <h2 className="font-cinzel text-2xl sm:text-3xl font-bold text-[#8B1E3F]">
-              Intelligent Matchmaking &amp; Unique Platform Features
-            </h2>
-            <p className="text-xs sm:text-sm text-[#5C433B] mt-1">
-              At Aashirwaad Matrimony, we understand that compatibility extends beyond personal preferences. Social background, family expectations, lifestyle and financial considerations can also play an important role in matrimonial decisions.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <div className="bg-white border border-[#E8D7C3] rounded-2xl p-6 space-y-2">
-              <h3 className="font-bold text-base text-[#8B1E3F]">
-                1. Wedding Categories &amp; Budget-Based Match Filters
-              </h3>
-              <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
-                We have classified weddings into four distinct categories, along with an estimated wedding-budget filter. This enables candidates and their families to explore matrimonial profiles that are more aligned with their social preferences, lifestyle expectations and anticipated wedding expenditure. Our objective is to make the search process more relevant, practical and comfortable for both families.
-              </p>
-            </div>
-
-            <div className="bg-[#F9F2E8] border border-[#C59B27]/50 rounded-2xl p-6 space-y-2">
-              <h3 className="font-bold text-base text-[#8B1E3F] flex items-center gap-2">
-                <Gauge className="w-5 h-5 text-[#C59B27]" />
-                <span>2. INSTANT COMPATIBILITY METER – A Distinctive Feature</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-[#2B1B17] leading-relaxed">
-                One of the most distinctive features of Aashirwaad Matrimony is our <strong>INSTANT COMPATIBILITY METER</strong>. Based on the responses submitted by candidates in a structured questionnaire, the platform generates an indicative compatibility assessment to help individuals understand their probable areas of compatibility. This feature serves as an additional reference point while evaluating prospective matches and encourages more informed matrimonial decisions. It is intended as a guidance tool and not as a guarantee of marital compatibility.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-white border border-[#E8D7C3] rounded-2xl p-6 space-y-2">
-                <h3 className="font-bold text-base text-[#8B1E3F]">
-                  3. Pre-Scheduled Astrology Consultation
-                </h3>
-                <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
-                  For individuals and families who value astrological guidance while making matrimonial decisions, we provide the facility of pre-scheduled astrology consultations.
-                </p>
-              </div>
-
-              <div className="bg-white border border-[#E8D7C3] rounded-2xl p-6 space-y-2">
-                <h3 className="font-bold text-base text-[#8B1E3F]">
-                  4. Professional Marriage Counselling
-                </h3>
-                <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
-                  Recognising that a successful marriage requires understanding, communication and mutual adjustment, Aashirwaad Matrimony also offers access to marriage counselling services to help prospective couples and families navigate important aspects of married life.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white border border-[#E8D7C3] rounded-2xl p-6 space-y-3">
-              <h3 className="font-bold text-base text-[#8B1E3F]">
-                5. End-to-End Wedding Management Services
-              </h3>
-              <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
-                Our vision extends beyond matchmaking. Aashirwaad Matrimony also aims to simplify the wedding planning journey by providing access to an integrated wedding services platform. Members can explore and connect with wedding-related service providers through convenient filters based on estimated pricing and service requirements, including:
-              </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-[#2B1B17]">
-                {[
-                  "Wedding and event planners.",
-                  "Bridal and groom makeup artists.",
-                  "Music bands, DJs and entertainment providers.",
-                  "Wedding decorators and designers.",
-                  "Photography and videography professionals.",
-                  "Caterers and other wedding-related service providers.",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#8B1E3F] shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-xs text-[#5C433B]">
-                This integrated approach enables families to explore suitable service providers and plan their celebrations under one platform.
+        {/* Link to Dedicated Our Differentiator Page */}
+        <section className="bg-[#F9F2E8] border border-[#C59B27]/50 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <Gauge className="w-6 h-6 text-[#8B1E3F] shrink-0 mt-0.5" />
+            <div>
+              <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-[#8B1E3F]">
+                Our Differentiator — Intelligent Matchmaking &amp; Unique Features
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5C433B] mt-1">
+                Explore all 11 ways Aashirwaad Matrimony stands apart, including our Instant Compatibility Meter, Mutual Consent Privacy, Wedding Categories, Astrology, and Marriage Counselling.
               </p>
             </div>
           </div>
+          <Link
+            href="/our-differentiator"
+            className="shrink-0 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-1.5 transition"
+          >
+            <span>Explore Our Differentiator</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </section>
 
         {/* PART C – SECURITY, PRIVACY & FINANCIAL AUTHENTICATION */}

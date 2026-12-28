@@ -1,0 +1,194 @@
+"use client";
+
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import {
+  HeartHandshake,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  CheckCircle2,
+  ArrowRight,
+} from "lucide-react";
+
+type ServiceKey = "matrimonial" | "verification" | "astroconnect" | "counselling";
+
+const SERVICE_DESCRIPTIONS: Record<
+  ServiceKey,
+  {
+    badge: string;
+    title: string;
+    subtitle: string;
+    paragraphs: string[];
+    highlights: string[];
+  }
+> = {
+  matrimonial: {
+    badge: "Matrimonial Services",
+    title: "Matrimonial Services",
+    subtitle: "Thoughtful, Consent-First Matchmaking for Individuals & Families",
+    paragraphs: [
+      "Aashirwaad Matrimony goes beyond conventional listing portals by combining structured profile creation, multi-level verification, wedding category preferences, and mutual-consent privacy controls.",
+      "Members can discover compatible matches across four distinct wedding categories (Regular, Premium, Simple, and Community/Group Weddings) and evaluate compatibility using our Instant Compatibility Meter, shortlist wishlist, and admin-moderated communication tools.",
+    ],
+    highlights: [
+      "Four clear wedding categories aligned with family expectations and budgets.",
+      "Consent-gated family photograph visibility and direct ChatBox.",
+      "Shortlist notifications & smart reminders so promising matches are never missed.",
+      "Alumni & educational institution fields to reconnect with old associations.",
+    ],
+  },
+  verification: {
+    badge: "Background Verification",
+    title: "Background Verification",
+    subtitle: "Multi-Level Verification Built for Authenticity & Trust",
+    paragraphs: [
+      "Every candidate registering on Aashirwaad Matrimony passes through our structured verification framework designed to discourage fake profiles, misleading photographs, and identity misrepresentation.",
+      "Our verification checkpoints include OTP-based mobile and email confirmation, confidential identity document review (such as Aadhaar — never shown publicly), a scheduled video conference with live photograph capture by our authorised representative, and nominal ₹100 UPI/bank-account linkage authentication.",
+    ],
+    highlights: [
+      "OTP confirmation of mobile number and email address.",
+      "Mandatory identity document review kept strictly confidential.",
+      "Video conference screening with live photograph authentication.",
+      "Verified Stamp awarded only after verification team approval.",
+    ],
+  },
+  astroconnect: {
+    badge: "AstroConnect",
+    title: "AstroConnect — Pre-Scheduled Astrology Consultation",
+    subtitle: "Traditional Vedic Guidance & Horoscope Insights for Informed Decisions",
+    paragraphs: [
+      "For individuals and families who value astrological guidance while making matrimonial decisions, Aashirwaad Matrimony offers pre-scheduled AstroConnect consultations with experienced, vetted astrologers.",
+      "Complimentary AstroConnect sessions are included in our Gold (2 sessions) and Diamond (5 sessions) membership plans, and individual consultation packages are also available on request.",
+    ],
+    highlights: [
+      "Pre-scheduled private consultations for Kundali Milan & compatibility guidance.",
+      "2 free sessions included in Gold Plan & 5 free sessions in Diamond Plan.",
+      "Individual standalone AstroConnect packages also available.",
+      "Offered as guidance and support alongside personal judgement.",
+    ],
+  },
+  counselling: {
+    badge: "Marriage Counselling",
+    title: "Professional Marriage Counselling",
+    subtitle: "Pre-Marital & Family Guidance for Lifelong Harmony",
+    paragraphs: [
+      "Recognising that a successful marriage requires understanding, open communication, and mutual adjustment, Aashirwaad Matrimony provides access to professional marriage counselling services.",
+      "Our counselling sessions help prospective couples and families navigate expectations, lifestyle alignment, and important conversations before and after marriage in a confidential, supportive environment.",
+    ],
+    highlights: [
+      "Confidential pre-marital counselling for prospective brides and grooms.",
+      "Family expectation alignment and communication guidance.",
+      "Available as individual standalone packages on request.",
+      "Conducted by qualified, experienced relationship & family counsellors.",
+    ],
+  },
+};
+
+function ServicesContent() {
+  const searchParams = useSearchParams();
+  const rawType = (searchParams.get("type") || "matrimonial").toLowerCase();
+  const activeKey: ServiceKey =
+    rawType === "verification" ||
+    rawType === "astroconnect" ||
+    rawType === "counselling"
+      ? (rawType as ServiceKey)
+      : "matrimonial";
+
+  const active = SERVICE_DESCRIPTIONS[activeKey];
+
+  return (
+    <div className="min-h-screen bg-[#FFFDF9] text-[#2B1B17] py-12 px-4 sm:px-6 lg:px-8 font-sans">
+      <div className="max-w-4xl mx-auto space-y-8">
+        {/* Service Switcher Tabs */}
+        <div className="flex flex-wrap justify-center gap-2">
+          {[
+            { key: "matrimonial", label: "Matrimonial Services", icon: HeartHandshake },
+            { key: "verification", label: "Background Verification", icon: ShieldCheck },
+            { key: "astroconnect", label: "AstroConnect", icon: Sparkles },
+            { key: "counselling", label: "Marriage Counselling", icon: Users },
+          ].map((tab) => (
+            <Link
+              key={tab.key}
+              href={`/services?type=${tab.key}`}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition ${
+                activeKey === tab.key
+                  ? "bg-[#8B1E3F] text-white shadow-sm"
+                  : "bg-white border border-[#E8D7C3] text-[#5C433B] hover:border-[#8B1E3F] hover:text-[#8B1E3F]"
+              }`}
+            >
+              <tab.icon className="w-3.5 h-3.5" />
+              <span>{tab.label}</span>
+            </Link>
+          ))}
+        </div>
+
+        {/* Clean Description Card (NO Search Form, NO Enquiry Form Clutter) */}
+        <article className="bg-white border border-[#E8D7C3] rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
+          <div className="space-y-2 border-b border-[#F0E4D6] pb-5">
+            <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-[#F9F2E8] text-[#8B1E3F] border border-[#C59B27]/40 px-3 py-1 rounded-full">
+              {active.badge}
+            </span>
+            <h1 className="font-cinzel text-3xl sm:text-4xl font-extrabold text-[#8B1E3F]">
+              {active.title}
+            </h1>
+            <p className="text-sm sm:text-base font-semibold text-[#C59B27]">
+              {active.subtitle}
+            </p>
+          </div>
+
+          <div className="space-y-4 text-sm sm:text-base text-[#2B1B17] leading-relaxed">
+            {active.paragraphs.map((p, idx) => (
+              <p key={idx}>{p}</p>
+            ))}
+          </div>
+
+          <div className="bg-[#F9F2E8] border border-[#E8D7C3] rounded-2xl p-5 space-y-3">
+            <h2 className="font-cinzel text-sm font-extrabold uppercase tracking-wider text-[#8B1E3F]">
+              Key Highlights
+            </h2>
+            <ul className="space-y-2 text-xs sm:text-sm text-[#2B1B17]">
+              {active.highlights.map((h) => (
+                <li key={h} className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#8B1E3F] shrink-0 mt-0.5" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="pt-2 flex flex-wrap gap-3">
+            <Link
+              href="/plans"
+              className="bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-5 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5 transition"
+            >
+              <span>View Membership Plans</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              href="/how-it-works"
+              className="border border-[#8B1E3F]/35 hover:border-[#8B1E3F] text-[#8B1E3F] font-bold px-5 py-2.5 rounded-xl text-xs transition"
+            >
+              Read How It Works
+            </Link>
+          </div>
+        </article>
+      </div>
+    </div>
+  );
+}
+
+export default function ServicesPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#FFFDF9] py-16 text-center text-sm text-[#5C433B]">
+          Loading service details...
+        </div>
+      }
+    >
+      <ServicesContent />
+    </Suspense>
+  );
+}
