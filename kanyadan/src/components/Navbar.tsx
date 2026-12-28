@@ -144,14 +144,6 @@ export default function Navbar() {
                   >
                     Marriage Counselling
                   </Link>
-                  <div className="pt-2 mt-2 border-t border-[#F0E4D6]">
-                    <Link
-                      href="/partner-register"
-                      className="block px-3 py-2 rounded-xl bg-[#F9F2E8] hover:bg-[#8B1E3F] text-xs font-extrabold text-[#8B1E3F] hover:text-white transition"
-                    >
-                      + Register as Vendor / Pandit / Counsellor
-                    </Link>
-                  </div>
                 </div>
 
                 {/* Right: 14 Wedding Management Dropdown Items */}
