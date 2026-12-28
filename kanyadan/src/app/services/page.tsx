@@ -20,6 +20,7 @@ const SERVICE_DESCRIPTIONS: Record<
     badge: string;
     title: string;
     subtitle: string;
+    image: string;
     paragraphs: string[];
     highlights: string[];
   }
@@ -28,6 +29,7 @@ const SERVICE_DESCRIPTIONS: Record<
     badge: "Matrimonial Services",
     title: "Matrimonial Services",
     subtitle: "Thoughtful, Consent-First Matchmaking for Individuals & Families",
+    image: "/aashirwaad-matrimony/herosection.jpg?v=3",
     paragraphs: [
       "Aashirwaad Matrimony goes beyond conventional listing portals by combining structured profile creation, multi-level verification, wedding category preferences, and mutual-consent privacy controls.",
       "Members can discover compatible matches across four distinct wedding categories (Regular, Premium, Simple, and Community/Group Weddings) and evaluate compatibility using our Instant Compatibility Meter, shortlist wishlist, and admin-moderated communication tools.",
@@ -43,6 +45,7 @@ const SERVICE_DESCRIPTIONS: Record<
     badge: "Background Verification",
     title: "Background Verification",
     subtitle: "Multi-Level Verification Built for Authenticity & Trust",
+    image: "/aashirwaad-matrimony/cat-regular.jpg",
     paragraphs: [
       "Every candidate registering on Aashirwaad Matrimony passes through our structured verification framework designed to discourage fake profiles, misleading photographs, and identity misrepresentation.",
       "Our verification checkpoints include OTP-based mobile and email confirmation, confidential identity document review (such as Aadhaar — never shown publicly), a scheduled video conference with live photograph capture by our authorised representative, and nominal ₹100 UPI/bank-account linkage authentication.",
@@ -58,6 +61,7 @@ const SERVICE_DESCRIPTIONS: Record<
     badge: "AstroConnect",
     title: "AstroConnect — Pre-Scheduled Astrology Consultation",
     subtitle: "Traditional Vedic Guidance & Horoscope Insights for Informed Decisions",
+    image: "/aashirwaad-matrimony/cat-simple.jpg",
     paragraphs: [
       "For individuals and families who value astrological guidance while making matrimonial decisions, Aashirwaad Matrimony offers pre-scheduled AstroConnect consultations with experienced, vetted astrologers.",
       "Complimentary AstroConnect sessions are included in our Gold (2 sessions) and Diamond (5 sessions) membership plans, and individual consultation packages are also available on request.",
@@ -73,6 +77,7 @@ const SERVICE_DESCRIPTIONS: Record<
     badge: "Marriage Counselling",
     title: "Professional Marriage Counselling",
     subtitle: "Pre-Marital & Family Guidance for Lifelong Harmony",
+    image: "/aashirwaad-matrimony/cat-community.jpg",
     paragraphs: [
       "Recognising that a successful marriage requires understanding, open communication, and mutual adjustment, Aashirwaad Matrimony provides access to professional marriage counselling services.",
       "Our counselling sessions help prospective couples and families navigate expectations, lifestyle alignment, and important conversations before and after marriage in a confidential, supportive environment.",
@@ -124,19 +129,28 @@ function ServicesContent() {
           ))}
         </div>
 
-        {/* Clean Description Card (NO Search Form, NO Enquiry Form Clutter) */}
-        <article className="bg-white border border-[#E8D7C3] rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
-          <div className="space-y-2 border-b border-[#F0E4D6] pb-5">
-            <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-[#F9F2E8] text-[#8B1E3F] border border-[#C59B27]/40 px-3 py-1 rounded-full">
-              {active.badge}
-            </span>
-            <h1 className="font-cinzel text-3xl sm:text-4xl font-extrabold text-[#8B1E3F]">
-              {active.title}
-            </h1>
-            <p className="text-sm sm:text-base font-semibold text-[#C59B27]">
-              {active.subtitle}
-            </p>
+        {/* Clean Description Card with Rich Wedding Photograph */}
+        <article className="bg-white border border-[#E8D7C3] rounded-3xl overflow-hidden shadow-sm">
+          <div className="relative h-56 sm:h-72 w-full bg-[#F9F2E8]">
+            <img
+              src={active.image}
+              alt={active.title}
+              className="w-full h-full object-cover object-[center_25%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/85 via-[#5E142B]/30 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
+              <span className="inline-block w-fit text-[10px] font-extrabold uppercase tracking-widest bg-white/95 text-[#8B1E3F] px-3 py-1 rounded-full mb-2">
+                {active.badge}
+              </span>
+              <h1 className="font-cinzel text-2xl sm:text-4xl font-extrabold">
+                {active.title}
+              </h1>
+              <p className="text-xs sm:text-sm font-semibold text-[#F5D68E] mt-1">
+                {active.subtitle}
+              </p>
+            </div>
           </div>
+
+          <div className="p-6 sm:p-10 space-y-6">
 
           <div className="space-y-4 text-sm sm:text-base text-[#2B1B17] leading-relaxed">
             {active.paragraphs.map((p, idx) => (
@@ -172,6 +186,7 @@ function ServicesContent() {
             >
               Read How It Works
             </Link>
+          </div>
           </div>
         </article>
       </div>

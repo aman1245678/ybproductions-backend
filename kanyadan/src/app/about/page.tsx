@@ -5,18 +5,25 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#FFFDF9] text-[#2B1B17] py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-5xl mx-auto space-y-10">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="inline-flex items-center gap-1.5 bg-[#F9F2E8] border border-[#C59B27]/40 text-[#8B1E3F] text-xs font-extrabold uppercase tracking-wider px-4 py-1 rounded-full">
-            <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
-            About Aashirwaad Matrimony
-          </span>
-          <h1 className="font-cinzel text-3xl sm:text-5xl font-extrabold text-[#8B1E3F]">
-            Not Just a Match. A Relationship That Matters.
-          </h1>
-          <p className="text-sm sm:text-base text-[#5C433B] leading-relaxed">
-            An initiative of <strong>Yashvi Bagga Productions</strong>, Aashirwaad Matrimony brings together genuine prospective brides, grooms, and families through thoughtful matchmaking, consent-first privacy, and complete wedding management.
-          </p>
+        {/* Visual Wedding Banner */}
+        <div className="relative rounded-3xl overflow-hidden border border-[#E8D7C3] shadow-sm">
+          <img
+            src="/aashirwaad-matrimony/real_indian_couple_hero.jpg"
+            alt="Aashirwaad Matrimony — Genuine Indian Matrimonial Unions"
+            className="w-full h-56 sm:h-72 object-cover object-[center_25%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/85 via-[#5E142B]/35 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
+            <span className="inline-flex items-center gap-1.5 w-fit bg-white/95 text-[#8B1E3F] text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
+              About Aashirwaad Matrimony
+            </span>
+            <h1 className="font-cinzel text-2xl sm:text-4xl font-extrabold">
+              Not Just a Match. A Relationship That Matters.
+            </h1>
+            <p className="text-xs sm:text-sm text-white/90 mt-1.5 max-w-2xl leading-relaxed">
+              An initiative of <strong>YB Productions</strong>, bringing together genuine prospective brides, grooms, and families through thoughtful matchmaking, consent-first privacy, and complete wedding management.
+            </p>
+          </div>
         </div>
 
         {/* 3 Pillars */}

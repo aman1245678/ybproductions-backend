@@ -63,19 +63,27 @@ export default function OurDifferentiatorPage() {
   return (
     <div className="min-h-screen bg-[#FFFDF9] text-[#2B1B17] py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-6xl mx-auto space-y-10">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="inline-flex items-center gap-1.5 bg-[#F9F2E8] border border-[#C59B27]/45 text-[#8B1E3F] text-xs font-extrabold uppercase tracking-wider px-4 py-1 rounded-full">
-            <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
-            Our Differentiator — How We Are Different
-          </span>
-          <h1 className="font-cinzel text-3xl sm:text-5xl font-extrabold text-[#8B1E3F] leading-tight">
-            Not Just Another Matrimonial Platform – A Smarter, Safer &amp; More Meaningful Way to Find Your Life Partner
-          </h1>
-          <p className="text-sm sm:text-base text-[#5C433B] leading-relaxed">
-            At Aashirwaad Matrimony, we believe that trust, privacy and genuine participation are the foundations of successful matchmaking. Here is how our intelligent matchmaking and integrated platform stand apart.
-          </p>
+        {/* Visual Banner */}
+        <div className="relative rounded-3xl overflow-hidden border border-[#E8D7C3] shadow-sm">
+          <img
+            src="/aashirwaad-matrimony/hero_mandap_clean.jpg"
+            alt="How Aashirwaad Matrimony is Different"
+            className="w-full h-56 sm:h-72 object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/90 via-[#5E142B]/50 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
+            <span className="inline-flex items-center gap-1.5 w-fit bg-white/95 text-[#8B1E3F] text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
+              Our Differentiator — How We Are Different
+            </span>
+            <h1 className="font-cinzel text-2xl sm:text-4xl font-extrabold leading-tight">
+              Not Just Another Matrimonial Platform – A Smarter, Safer &amp; More Meaningful Way to Find Your Life Partner
+            </h1>
+          </div>
         </div>
+
+        <p className="text-center max-w-3xl mx-auto text-sm sm:text-base text-[#5C433B] leading-relaxed">
+          At Aashirwaad Matrimony, we believe that trust, privacy and genuine participation are the foundations of successful matchmaking. Here is how our intelligent matchmaking and integrated platform stand apart.
+        </p>
 
         {/* Highlight Box: Instant Compatibility Meter */}
         <div className="bg-[#F9F2E8] border border-[#C59B27]/50 rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row items-start gap-4">

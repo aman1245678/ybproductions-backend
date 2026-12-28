@@ -39,7 +39,7 @@ export default function Navbar() {
 
   return (
     <header className="nav-fade-down sticky top-0 z-50 w-full select-none shadow-sm bg-[#FFFDF9] border-b border-[#E8D7C3]">
-      {/* 1. CLEAN LIGHT TOPBAR (No mobile number, no email, no Admin Panel) */}
+      {/* 1. CLEAN LIGHT TOPBAR */}
       <div className="bg-[#8B1E3F] text-[#FFFDF9] text-[11px] py-1.5 px-3 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           <Link
@@ -47,7 +47,7 @@ export default function Navbar() {
             className="inline-flex items-center gap-1.5 text-[#F5D68E] hover:text-white font-semibold transition truncate"
           >
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Register as Vendor, Pandit / Astrologer or Counsellor</span>
+            <span className="truncate">Register as Business Partner / Business Vendor</span>
           </Link>
 
           <div className="flex items-center gap-3 sm:gap-4 font-medium shrink-0">
@@ -64,7 +64,7 @@ export default function Navbar() {
               className="hidden sm:inline-flex items-center gap-1 hover:text-[#F5D68E] transition"
             >
               <Flag className="w-3 h-3 text-[#F5D68E]" />
-              <span>Report Incident</span>
+              <span>Report Profile or Incident</span>
             </Link>
             <span className="text-white/30">|</span>
             <LanguageSwitcher />
@@ -218,7 +218,7 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* Right Action Buttons (Desktop) */}
+          {/* Right Action Buttons (Desktop) — Login / Register 2-Option Dropdown */}
           <div className="hidden sm:flex items-center gap-2.5 shrink-0">
             {isLoggedIn && (
               <Link
@@ -229,13 +229,32 @@ export default function Navbar() {
                 <span>My Account</span>
               </Link>
             )}
-            <Link
-              href="/register"
-              className="inline-flex items-center gap-1.5 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-4 py-2 rounded-full text-xs shadow-sm transition"
-            >
-              <UserPlus className="w-3.5 h-3.5" />
-              <span>Login / Register</span>
-            </Link>
+            <div className="relative group">
+              <button
+                type="button"
+                className="inline-flex items-center gap-1.5 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-4 py-2 rounded-full text-xs shadow-sm transition cursor-pointer"
+              >
+                <UserPlus className="w-3.5 h-3.5" />
+                <span>Login / Register</span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#F5D68E] group-hover:rotate-180 transition-transform duration-200" />
+              </button>
+              <div className="absolute right-0 top-full mt-1.5 w-60 bg-white rounded-2xl shadow-2xl border border-[#E8D7C3] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 p-2 space-y-1">
+                <Link
+                  href="/register"
+                  className="block px-3.5 py-2.5 rounded-xl hover:bg-[#F9F2E8] transition"
+                >
+                  <div className="text-xs font-extrabold text-[#8B1E3F]">Prospective Candidate</div>
+                  <div className="text-[10px] text-[#5C433B]">Matrimonial profile registration</div>
+                </Link>
+                <Link
+                  href="/partner-register"
+                  className="block px-3.5 py-2.5 rounded-xl hover:bg-[#F9F2E8] transition"
+                >
+                  <div className="text-xs font-extrabold text-[#2B1B17]">Business Partner / Vendor</div>
+                  <div className="text-[10px] text-[#5C433B]">Venues, vendors, pandits &amp; experts</div>
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Mobile Hamburger Button */}
@@ -270,7 +289,15 @@ export default function Navbar() {
               className="flex items-center justify-center gap-1.5 bg-[#8B1E3F] text-white font-bold py-2.5 rounded-xl text-xs"
             >
               <UserPlus className="w-3.5 h-3.5" />
-              <span>Login / Register</span>
+              <span>Register — Prospective Candidate</span>
+            </Link>
+            <Link
+              href="/partner-register"
+              onClick={closeAllMobile}
+              className="flex items-center justify-center gap-1.5 bg-[#C59B27] text-[#2B1B17] font-extrabold py-2.5 rounded-xl text-xs"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Register — Business Partner / Vendor</span>
             </Link>
           </div>
 
@@ -379,10 +406,10 @@ export default function Navbar() {
             </span>
           </Link>
           <Link href="/partner-register" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-bold text-sm text-[#8B1E3F] hover:bg-[#F9F2E8]">
-            Register as Vendor / Pandit / Counsellor
+            Register as Business Partner / Business Vendor
           </Link>
           <Link href="/report" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#5C433B] hover:bg-[#F9F2E8]">
-            Report a Profile or Incident
+            Report Profile or Incident
           </Link>
         </div>
       )}

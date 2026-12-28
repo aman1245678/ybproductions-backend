@@ -15,15 +15,25 @@ export default function HowItWorksPage() {
   return (
     <div className="min-h-screen bg-[#FFFDF9] text-[#2B1B17] py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-5xl mx-auto space-y-12">
-        {/* Top Hero Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="inline-flex items-center gap-1.5 bg-[#F9F2E8] border border-[#C59B27]/45 text-[#8B1E3F] text-xs font-extrabold uppercase tracking-wider px-4 py-1 rounded-full">
-            <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
-            How It Works
-          </span>
-          <h1 className="font-cinzel text-3xl sm:text-5xl font-extrabold text-[#8B1E3F] leading-tight">
-            A Trusted Journey Towards Finding Your Perfect Life Partner
-          </h1>
+        {/* Top Visual Hero Banner */}
+        <div className="relative rounded-3xl overflow-hidden border border-[#E8D7C3] shadow-sm">
+          <img
+            src="/aashirwaad-matrimony/cat-regular.jpg"
+            alt="How Aashirwaad Matrimony Works"
+            className="w-full h-56 sm:h-72 object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/90 via-[#5E142B]/45 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
+            <span className="inline-flex items-center gap-1.5 w-fit bg-white/95 text-[#8B1E3F] text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
+              How It Works
+            </span>
+            <h1 className="font-cinzel text-2xl sm:text-4xl font-extrabold leading-tight">
+              A Trusted Journey Towards Finding Your Perfect Life Partner
+            </h1>
+          </div>
+        </div>
+
+        <div className="text-center max-w-3xl mx-auto space-y-2">
           <p className="text-sm sm:text-base text-[#5C433B] leading-relaxed">
             At <strong>Aashirwaad Matrimony</strong>, we believe that finding a life partner is one of the most important decisions of one&apos;s life. Our endeavour is to make this journey more secure, transparent, meaningful and convenient through a carefully designed matrimonial platform that goes beyond conventional matchmaking.
           </p>
