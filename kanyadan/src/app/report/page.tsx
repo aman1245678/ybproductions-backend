@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Flag, CheckCircle2, ShieldAlert } from "lucide-react";
+import { postMatrimonyApi } from "@/lib/api-client";
 
 export default function ReportPage() {
   const [profileCode, setProfileCode] = useState("");
@@ -29,6 +30,11 @@ export default function ReportPage() {
       list.unshift(report);
       localStorage.setItem("aashirwaad_incident_reports", JSON.stringify(list));
     } catch {}
+    void postMatrimonyApi("/reports", {
+      reporterMobile: reporterContact,
+      targetProfileCode: profileCode || "Not Specified",
+      reason: `[${incidentType}] ${details} (Reporter: ${reporterName})`,
+    });
     setTicketId(id);
   };
 

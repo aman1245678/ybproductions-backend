@@ -20,6 +20,7 @@ import {
   SubscriptionPlan,
 } from "@/lib/plans-config";
 import UpiQrCard from "@/components/UpiQrCard";
+import { postMatrimonyApi } from "@/lib/api-client";
 
 export default function PlansPage() {
   const [payPlan, setPayPlan] = useState<SubscriptionPlan | null>(null);
@@ -50,6 +51,14 @@ export default function PlansPage() {
       existing.unshift(receipt);
       localStorage.setItem("aashirwaad_plan_payments", JSON.stringify(existing));
     } catch {}
+    void postMatrimonyApi("/payments", {
+      planId: payPlan.id,
+      planName: payPlan.name,
+      amount: receipt.amount,
+      payerName,
+      payerPhone,
+      utr,
+    });
 
     setPaymentReceipt(receipt);
     confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });

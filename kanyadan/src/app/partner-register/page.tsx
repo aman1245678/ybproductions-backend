@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Sparkles, CheckCircle2, ShieldCheck, Building2, BookOpen, HeartHandshake } from "lucide-react";
 import { WEDDING_MANAGEMENT_CATEGORIES } from "@/lib/plans-config";
+import { postMatrimonyApi } from "@/lib/api-client";
 
 type PartnerRole = "Wedding Vendor" | "Pandit / Astrologer" | "Marriage Counsellor";
 
@@ -53,6 +54,14 @@ export default function PartnerRegisterPage() {
       list.unshift(record);
       localStorage.setItem("aashirwaad_partner_registrations", JSON.stringify(list));
     } catch {}
+    void postMatrimonyApi("/inquiries", {
+      inquiryType: `Partner Registration - ${role}`,
+      fullName,
+      phone,
+      email,
+      city,
+      details: { orgName, experience, detail: record.detail, idType, bio },
+    });
     setSubmittedCode(code);
   };
 

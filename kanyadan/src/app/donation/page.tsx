@@ -4,6 +4,7 @@ import { useState } from "react";
 import { HeartHandshake, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import confetti from "canvas-confetti";
 import UpiQrCard from "@/components/UpiQrCard";
+import { postMatrimonyApi } from "@/lib/api-client";
 
 const TIERS = [501, 1100, 2100, 5100, 11000];
 
@@ -39,6 +40,14 @@ export default function DonationPage() {
       existing.unshift(rec);
       localStorage.setItem("aashirwaad_donations", JSON.stringify(existing));
     } catch {}
+    void postMatrimonyApi("/payments", {
+      planId: "community-donation",
+      planName: "Community Wedding Donation",
+      amount: effectiveAmount,
+      payerName: donorName,
+      payerPhone: donorPhone,
+      utr,
+    });
     setReceipt(rec);
     confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
   };

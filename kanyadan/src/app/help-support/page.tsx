@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Briefcase, HeartHandshake, CheckCircle2, Mail, Headphones } from "lucide-react";
+import { postMatrimonyApi } from "@/lib/api-client";
 
 function HelpSupportContent() {
   const searchParams = useSearchParams();
@@ -60,6 +61,14 @@ function HelpSupportContent() {
       list.unshift(record);
       localStorage.setItem("aashirwaad_business_queries", JSON.stringify(list));
     } catch {}
+    void postMatrimonyApi("/inquiries", {
+      inquiryType: `Business Query - ${bCategory}`,
+      fullName: bName,
+      phone: bPhone,
+      email: bEmail,
+      city: bCity,
+      details: { company: bCompany, budget: bBudget, message: bMessage },
+    });
     setBSubmittedId(ticketId);
   };
 
@@ -85,6 +94,15 @@ function HelpSupportContent() {
       list.unshift(record);
       localStorage.setItem("aashirwaad_matchmaking_queries", JSON.stringify(list));
     } catch {}
+    void postMatrimonyApi("/matchmaker-requests", {
+      fullName: mName,
+      phone: mPhone,
+      email: mEmail,
+      city: mCity,
+      forWhom: mForWhom,
+      preferredTime: mTime,
+      notes: `[${mService}] ${mMessage}`,
+    });
     setMSubmittedId(ticketId);
   };
 

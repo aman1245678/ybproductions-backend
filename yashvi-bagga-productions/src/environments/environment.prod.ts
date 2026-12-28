@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://ybp-api.onrender.com/api/v1',
+  apiUrl: 'https://api.ybproductions.co.in/api/v1',
   siteUrl: 'https://ybproductions.co.in',
 
   recaptcha: {

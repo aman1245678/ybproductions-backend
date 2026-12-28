@@ -23,6 +23,7 @@ import {
   Check
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import { postMatrimonyApi } from "@/lib/api-client";
 
 function RegisterContent() {
   const searchParams = useSearchParams();
@@ -290,6 +291,39 @@ function RegisterContent() {
       all.unshift(savedProfile);
       localStorage.setItem("aashirwaad_all_profiles", JSON.stringify(all));
     } catch {}
+    void postMatrimonyApi("/profiles", {
+      mobileNumber,
+      profileFor,
+      candidateConsent,
+      gender,
+      firstName: firstName || "Member",
+      lastName: lastName || "",
+      dob: `${dobYear}-${dobMonth}-${dobDay}`,
+      email,
+      religion,
+      motherTongue,
+      caste,
+      country,
+      stateCity,
+      maritalStatus,
+      height,
+      diet,
+      highestEducation,
+      collegeName,
+      workWith,
+      workAs,
+      companyName,
+      incomeType,
+      incomeMin,
+      incomeMax,
+      weddingBudgetMin,
+      weddingBudgetMax,
+      familyBackground,
+      partnerPreferences,
+      aboutMe,
+      dignityConsent,
+      zone: "regular",
+    });
     setDraftSavedAt("");
     confetti({
       particleCount: 80,
