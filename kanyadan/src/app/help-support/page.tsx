@@ -280,7 +280,7 @@ function HelpSupportContent() {
             ) : (
               <form onSubmit={handleMatchmakingSubmit} className="space-y-4">
                 <h3 className="font-cinzel text-xl font-bold text-[#8B1E3F] border-b border-[#F0E4D6] pb-3">
-                  Matchmaking, AstroConnect &amp; Counselling Enquiry Form
+                  Matchmaking Service Enquiry Form
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -296,7 +296,7 @@ function HelpSupportContent() {
                     <input type="email" required value={mEmail} onChange={(e) => setMEmail(e.target.value)} placeholder="you@email.com" className="w-full bg-[#FFFDF9] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]" />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold mb-1">Service / Topic *</label>
+                    <label className="block text-xs font-bold mb-1">Service Required *</label>
                     <select value={mService} onChange={(e) => setMService(e.target.value)} className="w-full bg-[#FFFDF9] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]">
                       <option>Personal Matchmaking Assistance</option>
                       <option>AstroConnect</option>
@@ -328,8 +328,8 @@ function HelpSupportContent() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold mb-1">Your Message / Preferences *</label>
-                  <textarea rows={3} required value={mMessage} onChange={(e) => setMMessage(e.target.value)} placeholder="Share how our matchmaking expert can help you..." className="w-full bg-[#FFFDF9] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]" />
+                  <label className="block text-xs font-bold mb-1">Please Describe Your Query / Requirement *</label>
+                  <textarea rows={3} required value={mMessage} onChange={(e) => setMMessage(e.target.value)} placeholder="Please describe your query or requirement..." className="w-full bg-[#FFFDF9] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]" />
                 </div>
                 <button type="submit" className="w-full sm:w-auto bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-8 py-3 rounded-xl text-sm shadow-sm cursor-pointer transition">
                   Submit Matchmaking Query
