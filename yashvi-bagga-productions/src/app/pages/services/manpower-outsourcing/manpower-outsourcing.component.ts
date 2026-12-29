@@ -163,21 +163,21 @@ export class ManpowerOutsourcingComponent implements OnInit {
   ];
 
   statistics = [
-    { value: 'Pan-India', label: 'Staffing & Deployment Reach' },
-    { value: 'Screened', label: 'Verified Talent Pool' },
-    { value: 'Compliant', label: 'Structured HR & Payroll' },
-    { value: 'Multi-Sector', label: 'Corporate, Gov & Events' },
+    { value: '10K+', label: 'Placements Done' },
+    { value: '500+', label: 'Corporate Clients' },
+    { value: '95%', label: 'Retention Rate' },
+    { value: '50+', label: 'Industries Served' },
   ];
 
   ngOnInit(): void {
     const currentPath = this.router.url.split('?')[0];
     const pageUrl = currentPath.startsWith('/services/')
-      ? 'https://ybproductions.co.in/services/manpower-outsourcing'
-      : 'https://ybproductions.co.in/workforce-solutions';
+      ? 'https://yashvibagga.com/services/manpower-outsourcing'
+      : 'https://yashvibagga.com/workforce-solutions';
 
     this.seoService.updateMetaTags({
-      title: 'Employment & Workforce Solutions | YASHVI BAGGA PRODUCTIONS',
-      description: 'Professional employment, staffing and workforce outsourcing solutions including technical, non-technical, contract, and project hiring support.',
+      title: 'Workforce & Outsourcing Solutions | YASHVI BAGGA PRODUCTIONS',
+      description: 'Professional staffing and workforce outsourcing solutions including technical, non-technical, contract, and permanent hiring support.',
       url: pageUrl,
     });
   }

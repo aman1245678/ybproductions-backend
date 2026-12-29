@@ -24,15 +24,10 @@ import { SeoService } from '../../../core/services/seo.service';
       </div>
 
       <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-32">
-        <a routerLink="/" class="inline-flex items-center gap-1.5 text-xs font-poppins text-brand-white/60 hover:text-cyan-300 mb-5 transition-colors">
-          ← Back to All Segments
-        </a>
-        <div class="block">
-          <span class="inline-block text-cyan-400 font-poppins text-sm tracking-[4px] uppercase mb-4 animate-fade-in">Website · Apps · Support</span>
-        </div>
+        <span class="inline-block text-cyan-400 font-poppins text-sm tracking-[4px] uppercase mb-4 animate-fade-in">Website · Apps · Support</span>
         <h1 class="heading-xl text-brand-white mb-6 animate-slide-up">
-          IT Services &amp;
-          <span class="gradient-text-cyan"> Digital Solutions</span>
+          IT Solutions &amp;
+          <span class="gradient-text-cyan"> Digital Services</span>
         </h1>
         <p class="body-lg text-brand-white/60 max-w-3xl mx-auto animate-slide-up" style="animation-delay: 0.3s;">
           Website design, development and maintenance, mobile apps, web applications, e-commerce and hosting — secure, scalable solutions for modern organisations.
@@ -100,8 +95,8 @@ import { SeoService } from '../../../core/services/seo.service';
                 </ul>
 
                 <!-- CTA -->
-                <a routerLink="/hire/it" class="relative z-10 inline-flex items-center gap-2 text-cyan-400 font-poppins text-sm font-medium group-hover:gap-3 group-hover:text-cyan-300 transition-all duration-300">
-                  Enquire Now
+                <a href="#" class="relative z-10 inline-flex items-center gap-2 text-cyan-400 font-poppins text-sm font-medium group-hover:gap-3 group-hover:text-cyan-300 transition-all duration-300">
+                  Explore
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
               </div>
@@ -391,21 +386,21 @@ export class ItSolutionsComponent implements OnInit {
   ];
 
   metrics = [
-    { value: 'End-to-End', label: 'Web, App & Cloud Delivery' },
-    { value: 'Secure', label: 'Modern Architecture & Best Practices' },
-    { value: 'Scalable', label: 'Built for Growing Organisations' },
-    { value: 'Dedicated', label: 'Ongoing Maintenance & Support' },
+    { value: '500+', label: 'Projects Delivered' },
+    { value: '98%', label: 'Client Satisfaction' },
+    { value: '200+', label: 'Tech Experts' },
+    { value: '50M+', label: 'End Users Impacted' },
   ];
 
   ngOnInit(): void {
     const currentPath = this.router.url.split('?')[0];
     const pageUrl = currentPath.startsWith('/services/')
-      ? 'https://ybproductions.co.in/services/it-solutions'
-      : 'https://ybproductions.co.in/it-solutions';
+      ? 'https://yashvibagga.com/services/it-solutions'
+      : 'https://yashvibagga.com/it-solutions';
 
     this.seoService.updateMetaTags({
-      title: 'IT Services & Digital Solutions | YASHVI BAGGA PRODUCTIONS',
-      description: 'Website design, development, mobile apps, custom web applications, e-commerce, hosting and ongoing technical support.',
+      title: 'Technology & Digital Solutions | YASHVI BAGGA PRODUCTIONS',
+      description: 'Enterprise-grade technology solutions including web development, mobile apps, cloud infrastructure, and digital transformation.',
       url: pageUrl,
     });
   }

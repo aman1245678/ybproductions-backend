@@ -88,8 +88,8 @@ import { SeoService } from '../../../core/services/seo.service';
                 </ul>
 
                 <!-- CTA -->
-                <a routerLink="/contact" class="inline-flex items-center gap-2 text-brand-gold font-poppins text-sm font-medium group-hover:gap-3 transition-all duration-300">
-                  Enquire Now
+                <a href="#" class="inline-flex items-center gap-2 text-brand-gold font-poppins text-sm font-medium group-hover:gap-3 transition-all duration-300">
+                  Learn More
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
               </div>
@@ -174,8 +174,8 @@ import { SeoService } from '../../../core/services/seo.service';
                 <!-- Overlay -->
                 <div class="absolute inset-0 bg-brand-black/0 group-hover:bg-brand-black/40 transition-all duration-500 flex items-center justify-center">
                   <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <a routerLink="/portfolio" class="inline-flex items-center gap-2 text-brand-gold font-poppins font-medium">
-                      View Portfolio
+                    <a href="#" class="inline-flex items-center gap-2 text-brand-gold font-poppins font-medium">
+                      View Project
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
                   </div>
@@ -401,7 +401,7 @@ export class CreativeMediaComponent implements OnInit {
     this.seoService.updateMetaTags({
       title: 'Creative Media & Branding | YASHVI BAGGA PRODUCTIONS',
       description: 'Social media management, digital marketing and creative branding — creating digital experiences and powerful brands with measurable results.',
-      url: 'https://ybproductions.co.in/services/creative-media',
+      url: 'https://yashvibagga.com/services/creative-media',
     });
   }
 
