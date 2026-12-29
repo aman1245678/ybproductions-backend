@@ -1,53 +1,16 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { ScrollAnimationDirective } from '../../../shared/directives/scroll-animation.directive';
-import { SectionHeaderComponent } from '../../../shared/components/section-header/section-header.component';
 import { SeoService } from '../../../core/services/seo.service';
 
 @Component({
   selector: 'app-manpower-outsourcing',
   standalone: true,
-  imports: [CommonModule, RouterLink, ScrollAnimationDirective, SectionHeaderComponent],
+  imports: [CommonModule, RouterLink],
   templateUrl: './manpower-outsourcing.component.html',
   styles: [`
     :host {
       display: block;
-    }
-
-    .gradient-text {
-      background: linear-gradient(135deg, #10b981, #0ea4a4);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    @keyframes fade-in {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    @keyframes slide-up {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-fade-in {
-      animation: fade-in 0.6s ease-out;
-    }
-
-    .animate-slide-up {
-      animation: slide-up 0.8s ease-out;
     }
   `],
 })
@@ -55,118 +18,116 @@ export class ManpowerOutsourcingComponent implements OnInit {
   private readonly seoService = inject(SeoService);
   private readonly router = inject(Router);
 
+  activeTab: 'employers' | 'candidates' = 'employers';
+
   staffingSolutions = [
     {
-      title: 'Contract Staffing',
-      icon: '📋',
-      description: 'Qualified professionals on contract for short-term, long-term and project-specific assignments.',
-      benefits: ['Flexible Duration', 'Right Talent On Demand', 'Reduced Hiring Burden'],
+      tag: 'Flexible Staffing',
+      title: 'Contract & Temporary Staffing',
+      description: 'Qualified professionals deployed on contract for short-term, long-term, and seasonal project assignments.',
+      benefits: ['Flexible Tenure & Scaling', 'Pre-Screened Candidates', 'Reduced Hiring Overhead'],
     },
     {
-      title: 'Project-Based Deployment',
-      icon: '🚀',
-      description: 'Skilled manpower for government projects, corporate assignments, events, campaigns and training programmes.',
-      benefits: ['Project-Fit Teams', 'Fast Mobilisation', 'Clear Accountability'],
+      tag: 'Direct Hiring',
+      title: 'Permanent Recruitment',
+      description: 'End-to-end sourcing, screening, and placement of full-time professionals across entry to management levels.',
+      benefits: ['Role-Specific Screening', 'Faster Shortlisting', 'Cultural & Skill Alignment'],
     },
     {
-      title: 'Admin & Office Support',
-      icon: '🏢',
-      description: 'Front desk, data entry, executive assistance, customer support and back-office operations.',
-      benefits: ['Reliable Operations', 'Documentation Ready', 'Smooth Onboarding'],
+      tag: 'Project Teams',
+      title: 'Project & Event Deployment',
+      description: 'Dedicated workforce for government programmes, corporate rollouts, exhibitions, and brand activations.',
+      benefits: ['Rapid Mobilisation', 'On-Ground Supervision', 'Clear Delivery Milestones'],
     },
     {
-      title: 'Technical & IT Staffing',
-      icon: '💻',
-      description: 'Developers, application support, IT executives, coordinators and system administrators.',
-      benefits: ['Vetted Professionals', 'Role Flexibility', 'Quick Turnaround'],
+      tag: 'HR & Compliance',
+      title: 'Payroll Outsourcing & Compliance',
+      description: 'Structured payroll administration, onboarding documentation, and statutory compliance management.',
+      benefits: ['Statutory Compliance Focus', 'Timely Payroll Processing', 'Dedicated Account Support'],
     },
     {
-      title: 'Marketing & Creative Workforce',
-      icon: '🎨',
-      description: 'Social media, content, design, photography, videography and campaign teams.',
-      benefits: ['Creative Talent Pool', 'Campaign Ready', 'Scalable Teams'],
+      tag: 'Specialised Talent',
+      title: 'IT, Admin & Creative Workforce',
+      description: 'Developers, IT support, office coordinators, designers, content creators, and marketing personnel.',
+      benefits: ['Multi-Domain Talent Pool', 'Technical & Soft-Skill Vetting', 'Quick Replacement Support'],
     },
     {
-      title: 'Education & Training Workforce',
-      icon: '🎓',
-      description: 'Trainers, facilitators, assessors, placement officers and skill-development professionals.',
-      benefits: ['Subject Experts', 'Institution Ready', 'Programme Support'],
+      tag: 'Upskilling',
+      title: 'Training & Apprenticeship Support',
+      description: 'Job-readiness training, skill development programmes, trainers, assessors, and placement coordination.',
+      benefits: ['Industry-Aligned Training', 'Facilitators & Assessors', 'Placement Readiness'],
+    },
+  ];
+
+  candidateTracks = [
+    {
+      tag: 'Technology',
+      title: 'IT & Technical Careers',
+      description: 'Explore contract and full-time roles across software development, technical support, and digital operations.',
+      roles: ['Web & App Developers', 'IT Support & System Admins', 'Data & Operations Analysts', 'QA & Project Coordinators'],
     },
     {
-      title: 'Event & Promotional Staffing',
-      icon: '📣',
-      description: 'Brand activation, exhibitions, product launches and public engagement programmes.',
-      benefits: ['Event Coverage', 'Promotional Teams', 'On-Ground Support'],
+      tag: 'Corporate & Admin',
+      title: 'Office, HR & Operations',
+      description: 'Structured placements with corporate offices, institutions, and service organisations across India.',
+      roles: ['Executive & Admin Assistants', 'Customer Support Executives', 'HR & Payroll Coordinators', 'Back-Office & Data Entry'],
     },
     {
-      title: 'Outsourced Workforce Management',
-      icon: '📊',
-      description: 'End-to-end workforce administration with compliance focus and dedicated client support.',
-      benefits: ['Compliance Focused', 'Cost Effective', 'Ongoing Support'],
+      tag: 'Creative & Events',
+      title: 'Media, Marketing & Events',
+      description: 'Opportunities across brand campaigns, social media, production crews, and on-ground promotional events.',
+      roles: ['Social Media & Content Teams', 'Graphic & Video Editors', 'Event & Activation Staff', 'Trainers & Facilitators'],
     },
   ];
 
   recruitmentProcess = [
     {
-      title: 'Requirement Assessment',
-      description: 'We understand your workforce needs, locations, roles and timelines in detail.',
+      title: 'Requirement Brief',
+      description: 'Understand role profiles, headcount, locations, timelines, and budget.',
     },
     {
-      title: 'Workforce Planning',
-      description: 'Resource plans tailored to permanent, contract, project or event-based models.',
+      title: 'Talent Sourcing',
+      description: 'Identify suitable candidates from our active database and targeted channels.',
     },
     {
-      title: 'Sourcing & Screening',
-      description: 'Candidates are sourced, screened and verified from our diverse talent pool.',
+      title: 'Screening & Checks',
+      description: 'Evaluate skills, experience, communication, and document verification.',
     },
     {
-      title: 'Deployment & Onboarding',
-      description: 'Smooth deployment with documentation and onboarding support.',
+      title: 'Onboarding',
+      description: 'Coordinate interviews, offers, documentation, and smooth joining.',
     },
     {
-      title: 'Monitoring & Support',
-      description: 'Performance monitoring and ongoing workforce support for lasting productivity.',
+      title: 'Ongoing Support',
+      description: 'Manage payroll, compliance, attendance, and regular performance check-ins.',
     },
   ];
 
   industries = [
     {
-      name: 'Information Technology',
-      icon: '💻',
-      expertiseAreas: ['Software Development', 'Cloud Infrastructure', 'Data Analytics', 'Cybersecurity'],
+      name: 'IT & Digital Services',
+      expertiseAreas: ['Software Development', 'IT Support', 'Cloud & Infra', 'Data Operations'],
     },
     {
-      name: 'Finance & Banking',
-      icon: '💰',
-      expertiseAreas: ['Risk Management', 'Compliance', 'Investment Banking', 'Financial Analysis'],
+      name: 'Corporate & BFSI',
+      expertiseAreas: ['Administration', 'Finance & Accounts', 'Customer Support', 'Compliance'],
     },
     {
-      name: 'Healthcare',
-      icon: '🏥',
-      expertiseAreas: ['Medical Professionals', 'Administration', 'Research', 'Patient Care'],
+      name: 'Media, Marketing & Events',
+      expertiseAreas: ['Campaign Teams', 'Content & Design', 'Brand Activations', 'Production Crew'],
     },
     {
-      name: 'Manufacturing',
-      icon: '🏭',
-      expertiseAreas: ['Operations', 'Quality Control', 'Supply Chain', 'Maintenance'],
+      name: 'Education & Skill Training',
+      expertiseAreas: ['Trainers', 'Assessors', 'Placement Officers', 'Programme Coordinators'],
     },
     {
-      name: 'Retail & E-commerce',
-      icon: '🛍️',
-      expertiseAreas: ['Sales', 'Customer Service', 'Logistics', 'Marketing'],
+      name: 'Retail, Sales & Logistics',
+      expertiseAreas: ['Field Sales', 'Store Operations', 'Supply Chain', 'Customer Care'],
     },
     {
-      name: 'Hospitality',
-      icon: '🏨',
-      expertiseAreas: ['Management', 'Hospitality Staff', 'Event Planning', 'Customer Relations'],
+      name: 'Healthcare & Hospitality',
+      expertiseAreas: ['Front Desk', 'Patient Coordination', 'Facility Operations', 'Guest Relations'],
     },
-  ];
-
-  statistics = [
-    { value: 'Pan-India', label: 'Staffing & Deployment Reach' },
-    { value: 'Screened', label: 'Verified Talent Pool' },
-    { value: 'Compliant', label: 'Structured HR & Payroll' },
-    { value: 'Multi-Sector', label: 'Corporate, Gov & Events' },
   ];
 
   ngOnInit(): void {
@@ -176,54 +137,10 @@ export class ManpowerOutsourcingComponent implements OnInit {
       : 'https://ybproductions.co.in/workforce-solutions';
 
     this.seoService.updateMetaTags({
-      title: 'Employment & Workforce Solutions | YASHVI BAGGA PRODUCTIONS',
-      description: 'Professional employment, staffing and workforce outsourcing solutions including technical, non-technical, contract, and project hiring support.',
+      title: 'Employment & Workforce Services | YASHVI BAGGA PRODUCTIONS',
+      description:
+        'Contract staffing, permanent recruitment, payroll outsourcing, compliance, and career placement services for employers and job seekers across India.',
       url: pageUrl,
     });
-  }
-
-  keyBenefits = [
-    {
-      icon: '⚡',
-      title: 'Quick Turnaround',
-      description: 'We fill positions rapidly without compromising on quality or cultural fit.',
-    },
-    {
-      icon: '💰',
-      title: 'Cost Effective',
-      description: 'Reduce hiring overhead and operational costs with our flexible staffing models.',
-    },
-    {
-      icon: '✓',
-      title: 'Quality Assurance',
-      description: 'All candidates are thoroughly vetted and screened for competency and reliability.',
-    },
-    {
-      icon: '🤝',
-      title: 'Partnership Approach',
-      description: 'We work as an extension of your team, invested in your long-term success.',
-    },
-    {
-      icon: '🔄',
-      title: 'Flexibility',
-      description: 'Scale your workforce up or down based on your changing business needs.',
-    },
-    {
-      icon: '📈',
-      title: 'Growth Support',
-      description: 'Strategic staffing solutions that align with your business growth objectives.',
-    },
-  ];
-
-  showTopThree(j: number): boolean {
-    return j < 3;
-  }
-
-  showTopFour(j: number): boolean {
-    return j < 4;
-  }
-
-  hasNextRecruitment(i: number): boolean {
-    return i < this.recruitmentProcess.length - 1;
   }
 }
