@@ -108,22 +108,10 @@ import { HomeCtaComponent } from './sections/home-cta.component';
               href="/aashirwaad-matrimony/"
               class="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-gradient-to-r from-amber-500/20 to-rose-500/20 px-5 py-3 font-poppins text-xs font-semibold text-amber-200 hover:border-amber-400 hover:from-amber-500/30 hover:to-rose-500/30 transition-all duration-300 shadow-[0_4px_16px_rgba(245,158,11,0.15)]"
             >
-              <img src="/aashirwaad-matrimony/logo.png?v=7" alt="Aashirwaad Matrimony" class="h-5 w-auto object-contain" />
               <span>Aashirwaad Matrimony</span>
               <svg class="h-3.5 w-3.5 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
-            </a>
-
-            <a
-              href="https://github.com/aman1245678/ybproductions-backend/releases/download/v1.02.3680000/YBP_VERSION_1.02.3680000.apk"
-              download="YBP_VERSION_1.02.3680000.apk"
-              class="inline-flex items-center gap-2 rounded-full border border-brand-pink/30 bg-brand-pink/10 px-5 py-3 font-poppins text-xs font-medium text-brand-white hover:border-brand-pink hover:bg-brand-pink/20 transition-all duration-300"
-            >
-              <svg class="h-4 w-4 text-brand-pink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
-              </svg>
-              <span>Download Mobile App (APK)</span>
             </a>
           </div>
 
@@ -202,20 +190,20 @@ import { HomeCtaComponent } from './sections/home-cta.component';
         <!-- BOTTOM HIGHLIGHT BAR (INLINE FEATURE PILLARS) -->
         <div class="mx-auto mt-10 sm:mt-14 max-w-5xl grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           <div class="rounded-2xl border border-brand-white/10 bg-brand-white/[0.03] p-4 text-center backdrop-blur-sm transition-all duration-300 hover:border-brand-gold/30 hover:bg-brand-gold/[0.03]">
-            <p class="font-playfair text-xl sm:text-2xl font-bold text-brand-gold">500+</p>
-            <p class="mt-1 font-poppins text-[11px] uppercase tracking-wider text-brand-white/60">Talents Casted</p>
+            <p class="font-playfair text-lg sm:text-xl font-bold text-brand-gold">Casting &amp; Talent</p>
+            <p class="mt-1 font-poppins text-[11px] uppercase tracking-wider text-brand-white/60">Models, Actors &amp; Creators</p>
           </div>
           <div class="rounded-2xl border border-brand-white/10 bg-brand-white/[0.03] p-4 text-center backdrop-blur-sm transition-all duration-300 hover:border-brand-gold/30 hover:bg-brand-gold/[0.03]">
-            <p class="font-playfair text-xl sm:text-2xl font-bold text-brand-white">120+</p>
-            <p class="mt-1 font-poppins text-[11px] uppercase tracking-wider text-brand-white/60">Campaigns Produced</p>
+            <p class="font-playfair text-lg sm:text-xl font-bold text-brand-white">Brand Films</p>
+            <p class="mt-1 font-poppins text-[11px] uppercase tracking-wider text-brand-white/60">Commercials &amp; OTT</p>
           </div>
           <div class="rounded-2xl border border-brand-white/10 bg-brand-white/[0.03] p-4 text-center backdrop-blur-sm transition-all duration-300 hover:border-brand-gold/30 hover:bg-brand-gold/[0.03]">
-            <p class="font-playfair text-xl sm:text-2xl font-bold text-brand-gold">50M+</p>
-            <p class="mt-1 font-poppins text-[11px] uppercase tracking-wider text-brand-white/60">Digital Reach</p>
+            <p class="font-playfair text-lg sm:text-xl font-bold text-brand-gold">Digital Strategy</p>
+            <p class="mt-1 font-poppins text-[11px] uppercase tracking-wider text-brand-white/60">Social &amp; Influencer Growth</p>
           </div>
           <div class="rounded-2xl border border-brand-white/10 bg-brand-white/[0.03] p-4 text-center backdrop-blur-sm transition-all duration-300 hover:border-brand-gold/30 hover:bg-brand-gold/[0.03]">
-            <p class="font-playfair text-xl sm:text-2xl font-bold text-brand-white">100%</p>
-            <p class="mt-1 font-poppins text-[11px] uppercase tracking-wider text-brand-white/60">Pan-India Support</p>
+            <p class="font-playfair text-lg sm:text-xl font-bold text-brand-white">Pan-India</p>
+            <p class="mt-1 font-poppins text-[11px] uppercase tracking-wider text-brand-white/60">End-to-End Production</p>
           </div>
         </div>
 
