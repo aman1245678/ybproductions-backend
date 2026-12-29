@@ -16,7 +16,7 @@ import { SeoService } from '../../../core/services/seo.service';
     }
 
     .gradient-text {
-      background: linear-gradient(135deg, #10b981, #0ea4a4);
+      background: linear-gradient(135deg, #D4AF37, #F7E7A9);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
