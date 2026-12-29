@@ -73,19 +73,19 @@ export default function Navbar() {
       </div>
 
       {/* 2. MAIN NAVIGATION ROW */}
-      <div className="bg-[#FFFDF9]/95 backdrop-blur-md py-2 px-3 sm:px-5 lg:px-6">
-        <div className="max-w-[1380px] mx-auto flex items-center justify-between gap-2.5">
+      <div className="bg-[#FFFDF9]/95 backdrop-blur-md py-2.5 px-3 sm:px-5 lg:px-6">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-3">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0 group">
             <img
               src="/aashirwaad-matrimony/logo-royal.svg?v=2"
               alt="AASHIRWAAD Matrimony"
-              className="h-11 sm:h-12 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
+              className="h-12 sm:h-14 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
             />
           </Link>
 
           {/* Desktop Navigation — Strictly Single-Line */}
-          <nav className="hidden xl:flex items-center gap-3 2xl:gap-4 text-[12.5px] font-semibold text-[#2B1B17] whitespace-nowrap">
+          <nav className="hidden xl:flex items-center gap-3.5 2xl:gap-5 text-[14px] font-semibold text-[#2B1B17] whitespace-nowrap">
             <Link href="/" className="hover:text-[#8B1E3F] transition whitespace-nowrap">
               Home
             </Link>
@@ -223,22 +223,22 @@ export default function Navbar() {
           </nav>
 
           {/* Right Action Buttons (Desktop) — Login / Register 2-Option Dropdown */}
-          <div className="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap">
+          <div className="hidden sm:flex items-center gap-2.5 shrink-0 whitespace-nowrap">
             {isLoggedIn && (
               <Link
                 href="/account"
-                className="inline-flex items-center gap-1.5 border border-[#8B1E3F]/30 hover:border-[#8B1E3F] bg-[#F9F2E8] text-[#8B1E3F] font-bold px-3 py-1.5 rounded-full text-xs transition whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 border border-[#8B1E3F]/30 hover:border-[#8B1E3F] bg-[#F9F2E8] text-[#8B1E3F] font-bold px-3.5 py-2 rounded-full text-[13px] transition whitespace-nowrap"
               >
-                <User className="w-3.5 h-3.5 shrink-0" />
+                <User className="w-4 h-4 shrink-0" />
                 <span>My Account</span>
               </Link>
             )}
             <div className="relative group">
               <button
                 type="button"
-                className="inline-flex items-center gap-1.5 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-3.5 py-1.5 rounded-full text-xs shadow-sm transition cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-4 py-2 rounded-full text-[13px] shadow-sm transition cursor-pointer whitespace-nowrap"
               >
-                <UserPlus className="w-3.5 h-3.5 shrink-0" />
+                <UserPlus className="w-4 h-4 shrink-0" />
                 <span>Login / Register</span>
                 <ChevronDown className="w-3.5 h-3.5 text-[#F5D68E] group-hover:rotate-180 transition-transform duration-200 shrink-0" />
               </button>

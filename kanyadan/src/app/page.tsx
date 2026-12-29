@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   Lock,
   Users,
-  PhoneCall,
   Calendar,
   Flag,
   HeartHandshake,
@@ -200,10 +199,10 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          1B. SEARCH BAR & CTA STRIP (Cleanly Anchored at Bottom Line)
+          1B. SEARCH BAR (Cleanly Anchored at Bottom Line)
       ====================================================================== */}
-      <section className="relative z-20 -mt-10 sm:-mt-12 px-4 sm:px-6 lg:px-8 pb-6 bg-gradient-to-b from-transparent via-[#F9F2E8]/60 to-[#F9F2E8]">
-        <div className="w-full max-w-5xl mx-auto text-center space-y-4">
+      <section className="relative z-20 -mt-10 sm:-mt-12 px-4 sm:px-6 lg:px-8 pb-3 bg-gradient-to-b from-transparent via-[#F9F2E8]/40 to-[#FFFDF9]">
+        <div className="w-full max-w-5xl mx-auto text-center">
           {/* Search Form Widget (Light Ivory Card) */}
           <form
             onSubmit={handleSearch}
@@ -302,37 +301,13 @@ export default function HomePage() {
               </div>
             </div>
           </form>
-
-          {/* 3 Prominent Hero CTA Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
-            <Link
-              href="/register"
-              className="bg-[#C59B27] hover:bg-[#B2891E] text-[#2B1B17] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition inline-flex items-center gap-1.5"
-            >
-              <span>Register Free</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/plans"
-              className="bg-white hover:bg-[#FFFDF9] border border-[#8B1E3F]/25 text-[#8B1E3F] font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition"
-            >
-              Choose a Plan
-            </Link>
-            <Link
-              href="/help-support"
-              className="bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition inline-flex items-center gap-1.5"
-            >
-              <PhoneCall className="w-3.5 h-3.5 text-[#F5D68E]" />
-              <span>Speak to an Expert</span>
-            </Link>
-          </div>
         </div>
       </section>
 
       {/* =====================================================================
           2. CHOOSE YOUR PREFERRED WEDDING CATEGORY (4 Exact Photos + Important Notice)
       ====================================================================== */}
-      <section id="classifications" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <section id="classifications" className="pt-8 pb-12 sm:pt-10 sm:pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="text-xs uppercase tracking-widest text-[#C59B27] font-extrabold">
             Wedding Categories
