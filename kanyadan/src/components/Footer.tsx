@@ -95,15 +95,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/donation"
-                  className="hover:text-[#6E1530] font-bold text-[#8B1E3F] inline-flex items-center gap-1.5 transition"
-                >
-                  <HeartHandshake className="w-3.5 h-3.5 text-[#C59B27]" />
-                  <span>Donate for Community Weddings</span>
-                </Link>
-              </li>
-              <li>
                 <Link href="/help-support?tab=matchmaking&service=AstroConnect" className="hover:text-[#8B1E3F] transition">
                   AstroConnect &amp; Counselling
                 </Link>
