@@ -103,8 +103,8 @@ import { SeoService } from '../../core/services/seo.service';
             class="h-full w-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-          <p class="absolute bottom-2.5 left-3 right-3 font-poppins text-[10px] text-white/85 leading-snug">
-            Curated Matches · Community Weddings · Venues
+          <p class="absolute bottom-2.5 left-3 right-3 font-poppins text-[10px] text-white/90 font-semibold leading-snug">
+            Matches Made with Dignity, Equality and Respect
           </p>
         </div>
       </a>
