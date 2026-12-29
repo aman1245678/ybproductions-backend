@@ -123,9 +123,6 @@ export default function Footer() {
 
           {/* Support, Donation CTA & Legal */}
           <div className="space-y-3">
-            <h4 className="text-[#8B1E3F] font-bold text-xs mb-4 uppercase tracking-wider">
-              Support &amp; Governance
-            </h4>
             <div className="space-y-2.5 text-xs text-[#5C433B]">
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#8B1E3F] shrink-0" />
