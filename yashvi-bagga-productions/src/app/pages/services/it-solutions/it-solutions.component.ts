@@ -1,291 +1,333 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { ScrollAnimationDirective } from '../../../shared/directives/scroll-animation.directive';
-import { SectionHeaderComponent } from '../../../shared/components/section-header/section-header.component';
 import { SeoService } from '../../../core/services/seo.service';
+
+interface SolutionPillar {
+  id: string;
+  code: string;
+  shortTitle: string;
+  title: string;
+  summary: string;
+  highlights: string[];
+  deliverables: { name: string; detail: string }[];
+}
 
 @Component({
   selector: 'app-it-solutions',
   standalone: true,
-  imports: [CommonModule, RouterLink, ScrollAnimationDirective, SectionHeaderComponent],
+  imports: [CommonModule, RouterLink],
   template: `
-    <!-- HERO SECTION -->
-    <section class="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-      <div class="absolute inset-0 bg-brand-black">
-        <div class="absolute inset-0 bg-gradient-to-b from-brand-black/70 via-transparent to-brand-black"></div>
+    <div class="bg-[#F8FAFC] text-[#0F172A] font-poppins">
+      <!-- 1. ENTERPRISE CORPORATE HERO (ITSIPL-INSPIRED CLEAN NAVY) -->
+      <section class="relative overflow-hidden bg-gradient-to-br from-[#08152B] via-[#0F2447] to-[#163360] text-white pt-28 pb-16 sm:pt-32 sm:pb-20">
+        <!-- Subtle Enterprise Grid -->
+        <div
+          class="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style="background-image: linear-gradient(to right, #93C5FD 1px, transparent 1px), linear-gradient(to bottom, #93C5FD 1px, transparent 1px); background-size: 48px 48px;"
+        ></div>
+        <div class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#2563EB]/25 blur-[110px]"></div>
 
-        <!-- Animated gradient glows -->
-        <div class="absolute top-20 right-16 w-64 h-64 rounded-full bg-cyan-500/15 opacity-50 pointer-events-none" style="filter: blur(100px);"></div>
-        <div class="absolute bottom-16 left-12 w-64 h-64 rounded-full bg-blue-400/10 opacity-45 pointer-events-none" style="filter: blur(90px);"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-8 text-xs text-blue-200/80">
+            <a routerLink="/" class="inline-flex items-center gap-1.5 hover:text-white transition-colors font-medium">
+              <span>← Back to All Segments</span>
+            </a>
+            <span class="uppercase tracking-[0.2em] text-[11px] font-semibold text-blue-300">
+              Yashvi Bagga Productions · IT Services Division
+            </span>
+          </div>
 
-        <!-- Tech grid pattern -->
-        <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(0deg, transparent 24%, rgba(0, 200, 255, 0.08) 25%, rgba(0, 200, 255, 0.08) 26%, transparent 27%, transparent 74%, rgba(0, 200, 255, 0.08) 75%, rgba(0, 200, 255, 0.08) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(0, 200, 255, 0.08) 25%, rgba(0, 200, 255, 0.08) 26%, transparent 27%, transparent 74%, rgba(0, 200, 255, 0.08) 75%, rgba(0, 200, 255, 0.08) 76%, transparent 77%, transparent); background-size: 50px 50px;"></div>
-      </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <span class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-blue-300/30 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-200">
+                <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+                Enterprise IT · Security · Cloud · Digital
+              </span>
 
-      <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-32">
-        <a routerLink="/" class="inline-flex items-center gap-1.5 text-xs font-poppins text-brand-white/60 hover:text-cyan-300 mb-5 transition-colors">
-          ← Back to All Segments
-        </a>
-        <div class="block">
-          <span class="inline-block text-cyan-400 font-poppins text-sm tracking-[4px] uppercase mb-4 animate-fade-in">Website · Apps · Support</span>
+              <h1 class="font-playfair text-3xl sm:text-5xl font-bold leading-tight text-white">
+                Reliable IT Solutions &amp;
+                <span class="text-sky-300"> Digital Infrastructure</span>
+                for Modern Organisations
+              </h1>
+
+              <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-2xl">
+                We help businesses design, secure, and manage their complete technology ecosystem — from custom websites, mobile apps, and CRM portals to cybersecurity, cloud hosting, backup &amp; disaster recovery, and ongoing managed IT support.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  routerLink="/hire/it"
+                  class="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-900/40 transition-all"
+                >
+                  <span>Request IT Consultation</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+                <a
+                  routerLink="/contact"
+                  class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/5 hover:bg-white/15 px-6 py-3 text-sm font-semibold text-white transition-all"
+                >
+                  <span>Contact Our IT Desk</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Corporate Focus Card -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-6 space-y-4 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Core IT Focus Areas</span>
+                  <span class="text-[11px] text-slate-300">New Delhi, India</span>
+                </div>
+                <div class="space-y-3">
+                  @for (pillar of pillars; track pillar.id) {
+                    <button
+                      type="button"
+                      (click)="selectPillar(pillar.id)"
+                      class="w-full text-left flex items-start gap-3 rounded-xl p-3 transition-all cursor-pointer"
+                      [class]="selectedPillarId === pillar.id ? 'bg-white/15 border border-sky-400/50' : 'bg-white/[0.03] border border-white/10 hover:bg-white/10'"
+                    >
+                      <span class="text-xs font-bold text-sky-300 bg-sky-400/15 px-2 py-1 rounded-md shrink-0">{{ pillar.code }}</span>
+                      <div>
+                        <p class="text-sm font-semibold text-white">{{ pillar.title }}</p>
+                        <p class="text-[11px] text-slate-300 line-clamp-1 mt-0.5">{{ pillar.summary }}</p>
+                      </div>
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Column Clean Assurance Strip -->
+          <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-4">
+            @for (item of assurances; track item.title) {
+              <div class="rounded-xl bg-white/[0.05] border border-white/10 px-4 py-3.5">
+                <p class="text-sm font-bold text-sky-300">{{ item.title }}</p>
+                <p class="text-xs text-slate-300 mt-0.5">{{ item.desc }}</p>
+              </div>
+            }
+          </div>
         </div>
-        <h1 class="heading-xl text-brand-white mb-6 animate-slide-up">
-          IT Services &amp;
-          <span class="gradient-text-cyan"> Digital Solutions</span>
-        </h1>
-        <p class="body-lg text-brand-white/60 max-w-3xl mx-auto animate-slide-up" style="animation-delay: 0.3s;">
-          Website design, development and maintenance, mobile apps, web applications, e-commerce and hosting — secure, scalable solutions for modern organisations.
-        </p>
+      </section>
 
-        <!-- Animated CTA button -->
-        <div class="mt-10 animate-slide-up" style="animation-delay: 0.6s;">
-          <a routerLink="/contact" class="inline-flex items-center gap-3 px-8 py-3 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-400/50 text-cyan-300 font-poppins font-medium rounded-lg hover:border-cyan-300 hover:from-cyan-500/30 hover:to-blue-500/30 transition-all duration-300 hover:scale-105">
-            Get Started
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
+      <!-- 2. FOUR CORE SOLUTION PILLARS (CRISP CORPORATE CARDS) -->
+      <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#2563EB]">
+            Our Solutions
+          </span>
+          <h2 class="font-playfair text-2xl sm:text-4xl font-bold text-[#0F172A] mt-2">
+            Comprehensive IT &amp; Security Portfolio
+          </h2>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Structured, vendor-neutral technology solutions designed to keep your organisation secure, connected, and ready for scale.
+          </p>
         </div>
-      </div>
-    </section>
 
-    <!-- CORE SERVICES GRID -->
-    <section class="section-padding bg-brand-black relative">
-      <div class="max-w-7xl mx-auto">
-        <app-section-header
-          subtitle="Core Offerings"
-          title="Our IT Service Portfolio"
-          [titleGradient]="true"
-          appScrollAnimation
-          animationType="fade-up"
-        />
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          @for (service of coreServices; track service.title; let i = $index) {
-            <div
-              class="group relative"
-              appScrollAnimation
-              animationType="fade-up"
-              [animationDelay]="i * 100"
-            >
-              <!-- Tech Card -->
-              <div class="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-xl opacity-0 group-hover:opacity-100 blur transition-opacity duration-500 group-hover:blur-lg"></div>
-              
-              <div class="relative bg-brand-dark/80 backdrop-blur-sm border border-cyan-500/20 rounded-xl p-6 h-full overflow-hidden group-hover:border-cyan-500/50 transition-all duration-500">
-                <!-- Animated background -->
-                <div class="absolute inset-0 opacity-0 group-hover:opacity-5 bg-gradient-to-br from-cyan-500 to-blue-500 transition-opacity duration-500"></div>
-
-                <!-- Icon with glow -->
-                <div class="relative z-10 w-12 h-12 rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-500 border border-cyan-500/30">
-                  <span class="text-xl">{{ service.icon }}</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          @for (pillar of pillars; track pillar.id) {
+            <div class="bg-white rounded-2xl border border-slate-200 hover:border-[#2563EB]/60 p-6 sm:p-7 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="inline-flex items-center justify-center rounded-lg bg-[#EFF6FF] text-[#1D4ED8] font-bold text-xs px-3 py-1">
+                    Pillar {{ pillar.code }}
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                    {{ pillar.shortTitle }}
+                  </span>
                 </div>
 
-                <!-- Content -->
-                <h3 class="relative z-10 text-lg font-playfair text-brand-white mb-3 group-hover:text-cyan-300 transition-colors duration-300">
-                  {{ service.title }}
+                <h3 class="font-playfair text-xl sm:text-2xl font-bold text-[#0F172A]">
+                  {{ pillar.title }}
                 </h3>
-                <p class="relative z-10 text-brand-white/50 font-poppins text-sm leading-relaxed mb-4">
-                  {{ service.description }}
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  {{ pillar.summary }}
                 </p>
 
-                <!-- Features list -->
-                <ul class="relative z-10 space-y-2 mb-6">
-                  @for (feature of service.features; track feature; let j = $index) {
-                    @if (showTopThree(j)) {
-                      <li class="flex items-center gap-2 text-cyan-300/70 font-poppins text-xs">
-                        <svg class="w-3 h-3 text-cyan-400" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-                        {{ feature }}
-                      </li>
-                    }
+                <ul class="mt-5 space-y-2 border-t border-slate-100 pt-4">
+                  @for (point of pillar.highlights; track point) {
+                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                      <svg class="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+                      </svg>
+                      <span>{{ point }}</span>
+                    </li>
                   }
                 </ul>
+              </div>
 
-                <!-- CTA -->
-                <a routerLink="/hire/it" class="relative z-10 inline-flex items-center gap-2 text-cyan-400 font-poppins text-sm font-medium group-hover:gap-3 group-hover:text-cyan-300 transition-all duration-300">
-                  Enquire Now
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <button
+                  type="button"
+                  (click)="selectPillar(pillar.id)"
+                  class="text-xs font-semibold text-slate-500 hover:text-[#2563EB] transition cursor-pointer"
+                >
+                  View Detailed Scope ↓
+                </button>
+                <a
+                  routerLink="/hire/it"
+                  class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2563EB] hover:text-[#1E40AF] transition"
+                >
+                  <span>Enquire Now</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
                 </a>
               </div>
             </div>
           }
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SERVICE WORKFLOW -->
-    <section class="section-padding bg-brand-dark relative overflow-hidden">
-      <div class="absolute inset-0 opacity-5 bg-gradient-to-b from-cyan-500/10 to-transparent"></div>
-
-      <div class="relative max-w-7xl mx-auto">
-        <app-section-header
-          subtitle="Our Process"
-          title="Service Delivery Workflow"
-          [titleGradient]="true"
-          appScrollAnimation
-          animationType="fade-up"
-        />
-
-        <!-- Timeline -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
-          @for (step of workflowSteps; track step.phase; let i = $index) {
-            <div 
-              class="relative"
-              appScrollAnimation
-              animationType="fade-up"
-              [animationDelay]="i * 150"
-            >
-              <!-- Connecting line -->
-              @if (hasNextWorkflow(i)) {
-                <div class="hidden lg:block absolute top-12 left-[calc(100%+1rem)] w-8 h-[2px] bg-gradient-to-r from-cyan-500 to-transparent"></div>
-              }
-
-              <!-- Step card -->
-              <div class="bg-brand-black/50 backdrop-blur-sm border border-cyan-500/20 rounded-xl p-6 h-full hover:border-cyan-500/50 transition-all duration-500 hover:bg-brand-black/70">
-                <!-- Step number -->
-                <div class="flex items-center gap-3 mb-4">
-                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center">
-                    <span class="text-brand-white font-bold text-sm">{{ i + 1 }}</span>
-                  </div>
-                  <span class="text-cyan-400 font-poppins text-xs uppercase tracking-widest font-semibold">{{ step.phase }}</span>
-                </div>
-
-                <!-- Content -->
-                <h3 class="text-lg font-playfair text-brand-white mb-2">{{ step.title }}</h3>
-                <p class="text-brand-white/60 font-poppins text-sm leading-relaxed">{{ step.description }}</p>
-              </div>
+      <!-- 3. INTERACTIVE SOLUTIONS DETAIL EXPLORER -->
+      <section class="py-14 sm:py-16 bg-white border-y border-slate-200 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#2563EB]">
+                Solution Breakdown
+              </span>
+              <h2 class="font-playfair text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">
+                Explore Service Deliverables
+              </h2>
             </div>
-          }
-        </div>
-      </div>
-    </section>
 
-    <!-- TECHNOLOGY STACK -->
-    <section class="section-padding bg-brand-black relative">
-      <div class="absolute inset-0">
-        <div class="absolute top-1/2 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px]"></div>
-      </div>
+            <!-- Clean Tabs -->
+            <div class="flex flex-wrap gap-2">
+              @for (pillar of pillars; track pillar.id) {
+                <button
+                  type="button"
+                  (click)="selectPillar(pillar.id)"
+                  class="px-4 py-2 rounded-lg text-xs font-semibold transition cursor-pointer"
+                  [class]="selectedPillarId === pillar.id ? 'bg-[#0F2447] text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+                >
+                  {{ pillar.shortTitle }}
+                </button>
+              }
+            </div>
+          </div>
 
-      <div class="relative max-w-7xl mx-auto">
-        <app-section-header
-          subtitle="Tech Stack"
-          title="Technologies We Master"
-          [titleGradient]="true"
-          appScrollAnimation
-          animationType="fade-up"
-        />
+          @if (activePillar) {
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 sm:p-8">
+              <div class="mb-6">
+                <h3 class="font-playfair text-xl sm:text-2xl font-bold text-[#0F2447]">
+                  {{ activePillar.title }}
+                </h3>
+                <p class="text-sm text-slate-600 mt-1">{{ activePillar.summary }}</p>
+              </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
-          @for (category of techCategories; track category.name) {
-            <div 
-              appScrollAnimation
-              animationType="fade-up"
-              class="space-y-6"
-            >
-              <h3 class="text-xl font-playfair text-cyan-300 mb-6 flex items-center gap-3">
-                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center text-white text-sm">{{ category.icon }}</span>
-                {{ category.name }}
-              </h3>
-
-              <div class="grid grid-cols-2 gap-4">
-                @for (tech of category.technologies; track tech; let i = $index) {
-                  <div 
-                    class="group relative overflow-hidden rounded-lg"
-                    [style.transition-delay]="(i * 50) + 'ms'"
-                  >
-                    <!-- Glow background -->
-                    <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg opacity-0 group-hover:opacity-20 blur transition-opacity duration-300"></div>
-
-                    <!-- Content -->
-                    <div class="relative bg-brand-dark/60 backdrop-blur-sm border border-cyan-500/20 px-4 py-3 rounded-lg text-center group-hover:border-cyan-500/50 transition-all duration-300">
-                      <p class="text-brand-white/80 font-poppins text-sm group-hover:text-cyan-300 transition-colors duration-300">{{ tech }}</p>
-                    </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                @for (del of activePillar.deliverables; track del.name) {
+                  <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+                    <h4 class="text-sm font-bold text-[#0F172A] mb-1.5">{{ del.name }}</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">{{ del.detail }}</p>
                   </div>
                 }
               </div>
             </div>
           }
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SUCCESS METRICS -->
-    <section class="section-padding bg-brand-dark relative overflow-hidden">
-      <div class="absolute inset-0 opacity-5 bg-gradient-to-r from-cyan-500/10 via-transparent to-blue-500/10"></div>
+      <!-- 4. STRUCTURED DELIVERY METHODOLOGY -->
+      <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#2563EB]">
+            How We Work
+          </span>
+          <h2 class="font-playfair text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">
+            Structured IT Implementation Process
+          </h2>
+        </div>
 
-      <div class="relative max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-          @for (metric of metrics; track metric.label; let i = $index) {
-            <div 
-              class="text-center p-6 rounded-xl border border-cyan-500/20 backdrop-blur-sm hover:border-cyan-500/50 transition-all duration-500"
-              appScrollAnimation
-              animationType="fade-up"
-              [animationDelay]="i * 100"
-            >
-              <div class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 mb-2">
-                {{ metric.value }}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          @for (step of workflowSteps; track step.phase; let i = $index) {
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-9 h-9 rounded-lg bg-[#0F2447] text-white font-bold text-xs flex items-center justify-center">
+                  0{{ i + 1 }}
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+                  {{ step.phase }}
+                </span>
               </div>
-              <p class="text-brand-white/60 font-poppins text-sm">{{ metric.label }}</p>
+              <h3 class="font-playfair text-lg font-bold text-[#0F172A] mb-2">{{ step.title }}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ step.description }}</p>
             </div>
           }
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CTA SECTION -->
-    <section class="section-padding bg-brand-black relative overflow-hidden">
-      <div class="absolute inset-0">
-        <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-transparent to-blue-500/10 opacity-50"></div>
-      </div>
+      <!-- 5. TECHNOLOGY & PLATFORM ECOSYSTEM -->
+      <section class="py-14 bg-white border-t border-slate-200 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#2563EB]">
+              Technology Ecosystem
+            </span>
+            <h2 class="font-playfair text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">
+              Platforms &amp; Technologies We Work With
+            </h2>
+          </div>
 
-      <div class="relative max-w-4xl mx-auto text-center">
-        <h2 class="heading-lg text-brand-white mb-6">Ready to Transform Your Business?</h2>
-        <p class="body-lg text-brand-white/60 mb-8 max-w-2xl mx-auto">
-          Let's discuss how our IT solutions can help you achieve your business goals and drive digital transformation.
-        </p>
-        <a routerLink="/contact" class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-poppins font-semibold rounded-lg hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 hover:scale-105">
-          Schedule Consultation
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
-      </div>
-    </section>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            @for (cat of techCategories; track cat.name) {
+              <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5">
+                <h3 class="text-sm font-bold text-[#0F2447] uppercase tracking-wider mb-3 pb-2 border-b border-slate-200">
+                  {{ cat.name }}
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                  @for (tech of cat.technologies; track tech) {
+                    <span class="rounded-md bg-white border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700">
+                      {{ tech }}
+                    </span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CLEAN ENTERPRISE CONSULTATION CTA -->
+      <section class="py-16 px-4 sm:px-6 lg:px-8 bg-[#0B1B36] text-white">
+        <div class="max-w-4xl mx-auto text-center space-y-5">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-sky-300">
+            Ready to Modernise Your IT?
+          </span>
+          <h2 class="font-playfair text-2xl sm:text-4xl font-bold">
+            Let&apos;s Discuss Your Organisation&apos;s Technology Requirements
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Whether you need a high-performance web platform, enterprise security, cloud infrastructure, or dedicated IT maintenance, our team delivers structured, dependable solutions.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              routerLink="/hire/it"
+              class="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition"
+            >
+              <span>Schedule IT Consultation</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a
+              routerLink="/contact"
+              class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/5 hover:bg-white/15 px-7 py-3.5 text-sm font-semibold text-white transition"
+            >
+              <span>Contact Us</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
   `,
   styles: [`
     :host {
       display: block;
-    }
-
-    .gradient-text {
-      background: linear-gradient(135deg, #00d4ff, #0088ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    @keyframes fade-in {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    @keyframes slide-up {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-fade-in {
-      animation: fade-in 0.6s ease-out;
-    }
-
-    .animate-slide-up {
-      animation: slide-up 0.8s ease-out;
     }
   `],
 })
@@ -293,109 +335,147 @@ export class ItSolutionsComponent implements OnInit {
   private readonly seoService = inject(SeoService);
   private readonly router = inject(Router);
 
-  coreServices = [
+  selectedPillarId = 'software';
+
+  assurances = [
+    { title: 'Security-First', desc: 'Data protection, access control & compliance' },
+    { title: 'End-to-End Delivery', desc: 'Consultancy, architecture, deployment & AMC' },
+    { title: 'Business Continuity', desc: 'Automated backup & disaster recovery planning' },
+    { title: 'Dedicated Support', desc: 'Responsive SLA-backed technical assistance' },
+  ];
+
+  pillars: SolutionPillar[] = [
     {
-      title: 'Website Design',
-      icon: '🎨',
-      description: 'Visually appealing, user-friendly and responsive websites that reflect your brand identity.',
-      features: ['Modern UI', 'Mobile Compatible', 'Intuitive Navigation', 'Brand Alignment'],
+      id: 'software',
+      code: '01',
+      shortTitle: 'Web & Apps',
+      title: 'Web, Mobile & Custom Application Engineering',
+      summary:
+        'Responsive corporate websites, custom Android/iOS apps, e-commerce platforms, and tailored CRM/LMS/ERP portals built for reliability and usability.',
+      highlights: [
+        'Corporate, Portfolio & E-Commerce Website Design & Development',
+        'Custom Android & iOS Mobile Applications',
+        'CRM, LMS, ERP, Booking & Lead Management Portals',
+        'UI/UX Optimisation & Performance Tuning',
+      ],
+      deliverables: [
+        { name: 'Corporate Websites', detail: 'Fast, SEO-ready, mobile-responsive web presence aligned to your brand.' },
+        { name: 'Mobile Apps', detail: 'Native and cross-platform Android & iOS apps with clean user journeys.' },
+        { name: 'Business Portals', detail: 'Custom CRM, ERP, LMS, and workflow automation systems.' },
+        { name: 'E-Commerce Stores', detail: 'Secure payment gateways, inventory sync, and order tracking.' },
+      ],
     },
     {
-      title: 'Website Development',
-      icon: '🌐',
-      description: 'High-performance corporate, portfolio, educational and custom web solutions.',
-      features: ['Secure & Scalable', 'Corporate Sites', 'Landing Pages', 'Best Practices'],
+      id: 'security',
+      code: '02',
+      shortTitle: 'Cybersecurity',
+      title: 'Cybersecurity & Data Protection Solutions',
+      summary:
+        'Multi-layered network, endpoint, email, and cloud security frameworks designed to protect business data and prevent unauthorised access.',
+      highlights: [
+        'Next-Generation Firewalls (NGFW), UTM & Zero-Trust Access',
+        'Endpoint Protection, Anti-Malware & Threat Monitoring',
+        'Email Security, Anti-Spam & Data Loss Prevention (DLP)',
+        'Security Audits, SSL & Role-Based Access Governance',
+      ],
+      deliverables: [
+        { name: 'Network Security', detail: 'Gateway firewall setup, VPN access, and intrusion prevention.' },
+        { name: 'Endpoint Defence', detail: 'Centralised protection across office desktops, laptops, and servers.' },
+        { name: 'Data Loss Prevention', detail: 'Policies and encryption to prevent accidental or unauthorised leaks.' },
+        { name: 'Email & Web Security', detail: 'Anti-phishing filters, secure email gateways, and MFA.' },
+      ],
     },
     {
-      title: 'Mobile App Development',
-      icon: '📱',
-      description: 'Custom Android and iOS applications with seamless experiences from concept to support.',
-      features: ['UI/UX Design', 'Android & iOS', 'Deployment', 'Ongoing Support'],
+      id: 'infrastructure',
+      code: '03',
+      shortTitle: 'Cloud & Infra',
+      title: 'Cloud, Hosting & IT Infrastructure',
+      summary:
+        'Scalable cloud environments, managed web hosting, business email setup, server architecture, and reliable office networking.',
+      highlights: [
+        'Cloud Deployment & Migration (AWS, Azure, Managed VPS)',
+        'Domain Management, SSL, Web Hosting & Business Email',
+        'Server Setup, Virtualization & High Availability',
+        'Office Networking, Routers, Switches & Wireless LAN',
+      ],
+      deliverables: [
+        { name: 'Cloud Hosting', detail: 'Managed cloud servers, load balancing, and CI/CD pipelines.' },
+        { name: 'Business Email', detail: 'Professional domain email setup with Microsoft 365 & Google Workspace.' },
+        { name: 'IT Infrastructure', detail: 'Structured server, storage, and virtualization setup for offices.' },
+        { name: 'Network Management', detail: 'Reliable LAN/WLAN setup with uptime and performance monitoring.' },
+      ],
     },
     {
-      title: 'Web Application Solutions',
-      icon: '⚙️',
-      description: 'CRM, LMS, ERP, booking portals and lead management systems tailored to your processes.',
-      features: ['CRM / LMS / ERP', 'Booking Portals', 'Lead Management', 'Custom Workflows'],
-    },
-    {
-      title: 'E-Commerce Solutions',
-      icon: '🛒',
-      description: 'Secure online sales platforms with payments, inventory, orders and customer management.',
-      features: ['Payment Gateway', 'Inventory', 'Order Tracking', 'Customer Management'],
-    },
-    {
-      title: 'Maintenance & Support',
-      icon: '🔧',
-      description: 'Content updates, security monitoring, performance optimization and technical support.',
-      features: ['Security Monitoring', 'Backups', 'Bug Fixes', 'Plugin Updates'],
-    },
-    {
-      title: 'Domain, Hosting & Email',
-      icon: '☁️',
-      description: 'Domain assistance, hosting management, business email and reliable cloud operations.',
-      features: ['Domain Setup', 'Web Hosting', 'Business Email', 'Server Care'],
-    },
-    {
-      title: 'UX Enhancement',
-      icon: '✨',
-      description: 'User experience improvements that increase engagement and conversion across digital properties.',
-      features: ['UX Audit', 'Conversion Focus', 'Accessibility', 'Iterative Design'],
+      id: 'managed',
+      code: '04',
+      shortTitle: 'Backup & Support',
+      title: 'Backup, Disaster Recovery & Managed IT Services',
+      summary:
+        'Proactive maintenance, automated backups, disaster recovery readiness, and ongoing technical consultancy so your operations never stall.',
+      highlights: [
+        'Automated Server, Database & Endpoint Cloud Backups',
+        'Business Continuity & Disaster Recovery (DR) Planning',
+        'Annual Maintenance (AMC), Patching & Uptime Monitoring',
+        'IT Strategy Consultancy & Staff Administrative Training',
+      ],
+      deliverables: [
+        { name: 'Automated Backups', detail: 'Scheduled encrypted backups for databases, servers, and workstations.' },
+        { name: 'Disaster Recovery', detail: 'Tested recovery workflows to minimise downtime during incidents.' },
+        { name: 'Managed AMC Support', detail: 'Regular updates, security patches, bug fixes, and helpdesk care.' },
+        { name: 'IT Consultancy', detail: 'Technology roadmaps, vendor evaluation, and team onboarding.' },
+      ],
     },
   ];
 
   workflowSteps = [
     {
       phase: 'Discovery',
-      title: 'Requirements Analysis',
-      description: 'We analyze your needs, goals, and technical requirements to create a comprehensive roadmap.',
+      title: 'IT Audit & Assessment',
+      description: 'We review your current systems, security posture, and operational goals to define a clear scope.',
     },
     {
-      phase: 'Planning',
-      title: 'Solution Architecture',
-      description: 'Our experts design scalable, secure, and efficient solutions tailored to your needs.',
-    },
-    {
-      phase: 'Development',
-      title: 'Implementation',
-      description: 'Our skilled developers build your solution using agile methodologies and best practices.',
+      phase: 'Architecture',
+      title: 'Solution Design',
+      description: 'We design a secure, scalable, cost-effective blueprint aligned with industry best practices.',
     },
     {
       phase: 'Deployment',
-      title: 'Launch & Support',
-      description: 'We ensure smooth deployment and provide comprehensive support for your new system.',
+      title: 'Implementation & Testing',
+      description: 'Structured development, migration, and security hardening with minimal business disruption.',
+    },
+    {
+      phase: 'Support',
+      title: 'Monitoring & AMC',
+      description: 'Proactive backups, performance monitoring, updates, and responsive post-deployment support.',
     },
   ];
 
   techCategories = [
     {
-      name: 'Frontend',
-      icon: '✨',
-      technologies: ['React', 'Angular', 'Vue.js', 'TypeScript', 'Tailwind CSS', 'Next.js'],
+      name: 'Web & Mobile',
+      technologies: ['Angular', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Android / iOS'],
     },
     {
-      name: 'Backend',
-      icon: '⚙️',
-      technologies: ['Node.js', 'Python', 'Java', 'C#', 'Go', 'Rust'],
+      name: 'Backend & Data',
+      technologies: ['Node.js', 'Python', '.NET / C#', 'PostgreSQL', 'MongoDB', 'Redis'],
     },
     {
-      name: 'Cloud & DevOps',
-      icon: '☁️',
-      technologies: ['AWS', 'Azure', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD'],
+      name: 'Cloud & Infra',
+      technologies: ['AWS', 'Microsoft Azure', 'Docker', 'Linux / Windows Server', 'Microsoft 365', 'Google Workspace'],
     },
     {
-      name: 'Databases',
-      icon: '🗄️',
-      technologies: ['PostgreSQL', 'MongoDB', 'Redis', 'Elasticsearch', 'DynamoDB', 'Cassandra'],
+      name: 'Security & Continuity',
+      technologies: ['NGFW / VPN', 'Endpoint Security', 'Zero-Trust Access', 'Automated Backups', 'SSL / TLS', 'SIEM Monitoring'],
     },
   ];
 
-  metrics = [
-    { value: 'End-to-End', label: 'Web, App & Cloud Delivery' },
-    { value: 'Secure', label: 'Modern Architecture & Best Practices' },
-    { value: 'Scalable', label: 'Built for Growing Organisations' },
-    { value: 'Dedicated', label: 'Ongoing Maintenance & Support' },
-  ];
+  get activePillar(): SolutionPillar | undefined {
+    return this.pillars.find((p) => p.id === this.selectedPillarId) ?? this.pillars[0];
+  }
+
+  selectPillar(id: string): void {
+    this.selectedPillarId = id;
+  }
 
   ngOnInit(): void {
     const currentPath = this.router.url.split('?')[0];
@@ -404,17 +484,10 @@ export class ItSolutionsComponent implements OnInit {
       : 'https://ybproductions.co.in/it-solutions';
 
     this.seoService.updateMetaTags({
-      title: 'IT Services & Digital Solutions | YASHVI BAGGA PRODUCTIONS',
-      description: 'Website design, development, mobile apps, custom web applications, e-commerce, hosting and ongoing technical support.',
+      title: 'IT Services & Digital Infrastructure | YASHVI BAGGA PRODUCTIONS',
+      description:
+        'Enterprise IT solutions including web & mobile development, cybersecurity, cloud infrastructure, backup & disaster recovery, and managed IT support.',
       url: pageUrl,
     });
-  }
-
-  showTopThree(j: number): boolean {
-    return j < 3;
-  }
-
-  hasNextWorkflow(i: number): boolean {
-    return i < this.workflowSteps.length - 1;
   }
 }
