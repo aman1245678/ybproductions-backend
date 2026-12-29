@@ -73,43 +73,43 @@ export default function Navbar() {
       </div>
 
       {/* 2. MAIN NAVIGATION ROW */}
-      <div className="bg-[#FFFDF9]/95 backdrop-blur-md py-2.5 px-3 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div className="bg-[#FFFDF9]/95 backdrop-blur-md py-2 px-3 sm:px-5 lg:px-6">
+        <div className="max-w-[1380px] mx-auto flex items-center justify-between gap-2.5">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0 group">
             <img
               src="/aashirwaad-matrimony/logo-royal.svg?v=2"
               alt="AASHIRWAAD Matrimony"
-              className="h-12 sm:h-14 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
+              className="h-11 sm:h-12 w-auto object-contain transition duration-200 group-hover:scale-[1.03]"
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-4 text-[13px] font-semibold text-[#2B1B17]">
-            <Link href="/" className="hover:text-[#8B1E3F] transition">
+          {/* Desktop Navigation — Strictly Single-Line */}
+          <nav className="hidden xl:flex items-center gap-3 2xl:gap-4 text-[12.5px] font-semibold text-[#2B1B17] whitespace-nowrap">
+            <Link href="/" className="hover:text-[#8B1E3F] transition whitespace-nowrap">
               Home
             </Link>
 
-            <Link href="/about" className="hover:text-[#8B1E3F] transition">
-              About Us
+            <Link href="/about" className="hover:text-[#8B1E3F] transition whitespace-nowrap">
+              About
             </Link>
 
-            <Link href="/how-it-works" className="hover:text-[#8B1E3F] transition">
+            <Link href="/how-it-works" className="hover:text-[#8B1E3F] transition whitespace-nowrap">
               How it Works
             </Link>
 
-            <Link href="/our-differentiator" className="hover:text-[#8B1E3F] transition">
-              Our Differentiator
+            <Link href="/our-differentiator" className="hover:text-[#8B1E3F] transition whitespace-nowrap">
+              Differentiator
             </Link>
 
-            {/* Our Services Dropdown (No "Core Services" label; links to pure description pages) */}
+            {/* Services Dropdown */}
             <div className="relative group">
               <button
                 type="button"
-                className="flex items-center gap-1 py-2 hover:text-[#8B1E3F] transition cursor-pointer"
+                className="flex items-center gap-1 py-2 hover:text-[#8B1E3F] transition cursor-pointer whitespace-nowrap"
               >
-                <span>Our Services</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#8B1E3F] group-hover:rotate-180 transition-transform duration-200" />
+                <span>Services</span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#8B1E3F] group-hover:rotate-180 transition-transform duration-200 shrink-0" />
               </button>
 
               <div className="absolute top-full left-0 w-[640px] bg-white rounded-2xl shadow-2xl border border-[#E8D7C3] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 p-5 grid grid-cols-12 gap-5">
@@ -171,10 +171,10 @@ export default function Navbar() {
             <div className="relative group">
               <button
                 type="button"
-                className="flex items-center gap-1 py-2 hover:text-[#8B1E3F] transition cursor-pointer"
+                className="flex items-center gap-1 py-2 hover:text-[#8B1E3F] transition cursor-pointer whitespace-nowrap"
               >
                 <span>Categories</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#8B1E3F] group-hover:rotate-180 transition-transform duration-200" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#8B1E3F] group-hover:rotate-180 transition-transform duration-200 shrink-0" />
               </button>
 
               <div className="absolute top-full left-0 w-64 bg-white rounded-2xl shadow-2xl border border-[#E8D7C3] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 p-3 space-y-1">
@@ -209,38 +209,38 @@ export default function Navbar() {
               </div>
             </div>
 
-            <Link href="/plans" className="hover:text-[#8B1E3F] transition">
-              Choose a Plan
+            <Link href="/plans" className="hover:text-[#8B1E3F] transition whitespace-nowrap">
+              Plans
             </Link>
 
-            <Link href="/newsroom" className="hover:text-[#8B1E3F] transition">
+            <Link href="/newsroom" className="hover:text-[#8B1E3F] transition whitespace-nowrap">
               Editor&apos;s Specials
             </Link>
 
-            <Link href="/compatibility-meter" className="hover:text-[#8B1E3F] transition">
+            <Link href="/compatibility-meter" className="hover:text-[#8B1E3F] transition whitespace-nowrap">
               Compatibility Meter
             </Link>
           </nav>
 
           {/* Right Action Buttons (Desktop) — Login / Register 2-Option Dropdown */}
-          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+          <div className="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap">
             {isLoggedIn && (
               <Link
                 href="/account"
-                className="inline-flex items-center gap-1.5 border border-[#8B1E3F]/30 hover:border-[#8B1E3F] bg-[#F9F2E8] text-[#8B1E3F] font-bold px-3.5 py-2 rounded-full text-xs transition"
+                className="inline-flex items-center gap-1.5 border border-[#8B1E3F]/30 hover:border-[#8B1E3F] bg-[#F9F2E8] text-[#8B1E3F] font-bold px-3 py-1.5 rounded-full text-xs transition whitespace-nowrap"
               >
-                <User className="w-3.5 h-3.5" />
+                <User className="w-3.5 h-3.5 shrink-0" />
                 <span>My Account</span>
               </Link>
             )}
             <div className="relative group">
               <button
                 type="button"
-                className="inline-flex items-center gap-1.5 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-4 py-2 rounded-full text-xs shadow-sm transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-3.5 py-1.5 rounded-full text-xs shadow-sm transition cursor-pointer whitespace-nowrap"
               >
-                <UserPlus className="w-3.5 h-3.5" />
+                <UserPlus className="w-3.5 h-3.5 shrink-0" />
                 <span>Login / Register</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#F5D68E] group-hover:rotate-180 transition-transform duration-200" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#F5D68E] group-hover:rotate-180 transition-transform duration-200 shrink-0" />
               </button>
               <div className="absolute right-0 top-full mt-1.5 w-60 bg-white rounded-2xl shadow-2xl border border-[#E8D7C3] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 p-2 space-y-1">
                 <Link
