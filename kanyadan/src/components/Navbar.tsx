@@ -213,8 +213,12 @@ export default function Navbar() {
               Choose a Plan
             </Link>
 
-            <Link href="/help-support" className="hover:text-[#8B1E3F] transition">
-              Speak to an Expert
+            <Link href="/newsroom" className="hover:text-[#8B1E3F] transition">
+              Newsroom
+            </Link>
+
+            <Link href="/compatibility-meter" className="hover:text-[#8B1E3F] transition">
+              Compatibility Meter
             </Link>
           </nav>
 
@@ -395,6 +399,12 @@ export default function Navbar() {
 
           <Link href="/plans" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#2B1B17] hover:bg-[#F9F2E8]">
             Choose a Plan
+          </Link>
+          <Link href="/newsroom" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#2B1B17] hover:bg-[#F9F2E8]">
+            Aashirwaad Newsroom / Magazine
+          </Link>
+          <Link href="/compatibility-meter" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#8B1E3F] hover:bg-[#F9F2E8]">
+            Compatibility Meter (50 Questions)
           </Link>
           <Link href="/help-support" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#2B1B17] hover:bg-[#F9F2E8]">
             Help &amp; Support / Speak to an Expert

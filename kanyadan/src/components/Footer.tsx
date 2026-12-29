@@ -55,6 +55,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/compatibility-meter" className="hover:text-[#8B1E3F] font-semibold text-[#8B1E3F] transition">
+                  Aashirwaad Compatibility Meter
+                </Link>
+              </li>
+              <li>
+                <Link href="/newsroom" className="hover:text-[#8B1E3F] font-medium transition">
+                  Aashirwaad Newsroom (Editor&apos;s Special)
+                </Link>
+              </li>
+              <li>
                 <Link href="/plans" className="hover:text-[#8B1E3F] font-medium transition">
                   Choose a Membership Plan
                 </Link>

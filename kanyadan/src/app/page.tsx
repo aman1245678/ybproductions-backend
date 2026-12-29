@@ -339,13 +339,10 @@ export default function HomePage() {
             { label: "About Us", href: "/about" },
             { label: "How it Works", href: "/how-it-works" },
             { label: "Our Differentiator", href: "/our-differentiator" },
-            { label: "Our Services", href: "/services" },
-            { label: "Categories", href: "/categories" },
+            { label: "Compatibility Meter", href: "/compatibility-meter" },
+            { label: "Newsroom / Magazine", href: "/newsroom" },
             { label: "Choose a Plan", href: "/plans" },
-            { label: "Featured Stories", href: "#featured" },
-            { label: "Upcoming Meetups", href: "#events" },
             { label: "Speak to an Expert", href: "/help-support" },
-            { label: "Login / Register", href: "/register" },
             { label: "Report an Incident", href: "/report" },
           ].map((btn) => (
             <Link
@@ -477,6 +474,100 @@ export default function HomePage() {
             <p className="font-cinzel text-sm sm:text-lg font-extrabold text-[#F5D68E] pt-1">
               AASHIRWAAD MATRIMONY – WHERE TRUST MEETS COMPATIBILITY, AND RELATIONSHIPS LEAD TO CELEBRATIONS!
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          3C. PROMINENT AASHIRWAAD NEWSROOM (EDITOR'S SPECIAL) & COMPATIBILITY METER
+      ====================================================================== */}
+      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left 7 cols: Prominent Aashirwaad Newsroom / Editor's Special */}
+          <div className="lg:col-span-7 bg-white border border-[#E8D7C3] rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="relative h-52 sm:h-60 w-full">
+                <img
+                  src="/aashirwaad-matrimony/real_indian_couple_hero.jpg"
+                  alt="Aashirwaad Newsroom — Editor's Special"
+                  className="w-full h-full object-cover object-[center_22%]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/90 via-[#5E142B]/40 to-transparent flex flex-col justify-end p-5 sm:p-6 text-white">
+                  <span className="inline-flex items-center gap-1.5 w-fit bg-[#C59B27] text-[#2B1B17] text-[10px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1.5">
+                    <BookOpen className="w-3 h-3" />
+                    Aashirwaad Newsroom • Editor&apos;s Special
+                  </span>
+                  <h2 className="font-cinzel text-xl sm:text-2xl font-extrabold">
+                    The Rishta Edit — Relationship &amp; Marriage Magazine
+                  </h2>
+                  <p className="text-xs text-[#F5D68E] font-semibold">
+                    Better Conversations. Smarter Choices. Meaningful Relationships.
+                  </p>
+                </div>
+              </div>
+              <div className="p-5 sm:p-6 space-y-3">
+                <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
+                  Explore editorial guides on <strong>First Date Diaries</strong>, <strong>Red Flags &amp; Green Flags</strong>, <strong>25 Questions Before You Say Yes</strong>, <strong>Myth vs Reality</strong>, interactive checklists, and anonymous expert Q&amp;A.
+                </p>
+                <div className="flex flex-wrap gap-1.5 text-[11px] font-bold text-[#8B1E3F]">
+                  {["First Date Diaries", "Red & Green Flags", "Before You Say Yes", "Ask the Expert", "Rishta Diaries"].map((tag) => (
+                    <span key={tag} className="bg-[#F9F2E8] border border-[#E8D7C3] px-2.5 py-1 rounded-full">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="px-5 sm:px-6 pb-5 sm:pb-6">
+              <Link
+                href="/newsroom"
+                className="w-full sm:w-auto bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition"
+              >
+                <span>Open Aashirwaad Newsroom</span>
+                <ChevronRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right 5 cols: Prominent Aashirwaad Compatibility Meter */}
+          <div className="lg:col-span-5 bg-gradient-to-br from-[#8B1E3F] to-[#5E142B] text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col justify-between space-y-5">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-1.5 bg-white/15 border border-[#F5D68E]/40 text-[#F5D68E] text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                <Sparkles className="w-3 h-3" />
+                Signature Feature
+              </span>
+              <h2 className="font-cinzel text-2xl sm:text-3xl font-extrabold">
+                Aashirwaad Compatibility Meter
+              </h2>
+              <p className="text-xs sm:text-sm text-[#F5D68E] font-semibold">
+                Because finding a match begins with understanding yourself.
+              </p>
+              <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
+                Take our structured <strong>50-Question, 10-Dimension</strong> self-assessment to discover your Relationship Readiness Score out of 100 across emotional maturity, communication, family values, financial outlook, and more.
+              </p>
+              <div className="grid grid-cols-3 gap-2 pt-2 text-center">
+                <div className="bg-white/10 rounded-xl p-2.5">
+                  <div className="font-cinzel text-lg font-black text-[#F5D68E]">50</div>
+                  <div className="text-[10px] text-white/80">Questions</div>
+                </div>
+                <div className="bg-white/10 rounded-xl p-2.5">
+                  <div className="font-cinzel text-lg font-black text-[#F5D68E]">10</div>
+                  <div className="text-[10px] text-white/80">Dimensions</div>
+                </div>
+                <div className="bg-white/10 rounded-xl p-2.5">
+                  <div className="font-cinzel text-lg font-black text-[#F5D68E]">100</div>
+                  <div className="text-[10px] text-white/80">Point Score</div>
+                </div>
+              </div>
+            </div>
+
+            <Link
+              href="/compatibility-meter"
+              className="w-full bg-[#C59B27] hover:bg-[#B2891E] text-[#2B1B17] font-extrabold py-3 px-5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-sm transition"
+            >
+              <span>Take the Compatibility Test</span>
+              <ChevronRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>

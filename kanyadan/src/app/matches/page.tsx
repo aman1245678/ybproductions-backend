@@ -355,7 +355,7 @@ function MatchesContent() {
               <select
                 value={lookingFor}
                 onChange={(e) => setLookingFor(e.target.value)}
-                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">Bride &amp; Groom (All)</option>
                 <option value="Bride">Bride</option>
@@ -371,7 +371,7 @@ function MatchesContent() {
               <select
                 value={religion}
                 onChange={(e) => setReligion(e.target.value)}
-                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">All Religions</option>
                 {BROWSE_FILTER_MENU.Religion.map((r) => (
@@ -390,7 +390,7 @@ function MatchesContent() {
               <select
                 value={caste}
                 onChange={(e) => setCaste(e.target.value)}
-                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">All Castes</option>
                 {BROWSE_FILTER_MENU.Caste.map((c) => (
@@ -409,7 +409,7 @@ function MatchesContent() {
               <select
                 value={motherTongue}
                 onChange={(e) => setMotherTongue(e.target.value)}
-                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">All Languages</option>
                 {BROWSE_FILTER_MENU["Mother Tongue"].map((m) => (
@@ -428,7 +428,7 @@ function MatchesContent() {
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">All Cities</option>
                 {BROWSE_FILTER_MENU.City.map((c) => (
@@ -447,7 +447,7 @@ function MatchesContent() {
               <select
                 value={occupation}
                 onChange={(e) => setOccupation(e.target.value)}
-                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">All Professions</option>
                 {BROWSE_FILTER_MENU.Occupation.map((o) => (
@@ -466,7 +466,7 @@ function MatchesContent() {
               <select
                 value={budgetFilter}
                 onChange={(e) => setBudgetFilter(e.target.value)}
-                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
               >
                 <option value="All">Any Wedding Budget</option>
                 <option value="under15">Up to ₹15 Lakhs</option>
@@ -704,7 +704,7 @@ function MatchesContent() {
                 onChange={(e) =>
                   setBudgetSort(e.target.value as "featured" | "low-high" | "high-low")
                 }
-                className="bg-white border border-[#DFCBB5] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#8B1E3F]"
+                className="bg-white border border-[#DFCBB5] rounded-lg px-2.5 py-1.5 text-xs text-[#2B1B17] focus:outline-none focus:ring-1 focus:ring-[#8B1E3F]"
               >
                 <option value="featured">Weekly Featured First</option>
                 <option value="low-high">Wedding Budget: Low to High</option>
