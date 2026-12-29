@@ -222,7 +222,7 @@ const CLAUSES = [
     title: "24. GRIEVANCE REDRESSAL",
     body: [
       "For complaints, privacy-related requests, verification issues or other service-related grievances, members may contact:",
-      "Grievance Officer: Grievance & Compliance Desk, Aashirwaad Matrimony (YB Productions) | Official Email: aashirwadmatrimonial76@gmail.com | Operations Hubs: New Delhi & Patna, India.",
+      "Grievance Officer: Grievance & Compliance Desk, Aashirwaad Matrimony (YB Productions) | Official Email: aashirwadmatrimonial76@gmail.com | Operations Hub: New Delhi, India.",
       "Grievances shall be handled in accordance with applicable legal requirements.",
     ],
   },

@@ -214,7 +214,7 @@ export default function Navbar() {
             </Link>
 
             <Link href="/newsroom" className="hover:text-[#8B1E3F] transition">
-              Newsroom
+              Editor&apos;s Specials
             </Link>
 
             <Link href="/compatibility-meter" className="hover:text-[#8B1E3F] transition">
@@ -401,7 +401,7 @@ export default function Navbar() {
             Choose a Plan
           </Link>
           <Link href="/newsroom" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#2B1B17] hover:bg-[#F9F2E8]">
-            Aashirwaad Newsroom / Magazine
+            Editor&apos;s Specials
           </Link>
           <Link href="/compatibility-meter" onClick={closeAllMobile} className="block py-2.5 px-3 rounded-xl font-semibold text-sm text-[#8B1E3F] hover:bg-[#F9F2E8]">
             Compatibility Meter (50 Questions)

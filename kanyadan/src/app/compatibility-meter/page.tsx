@@ -213,7 +213,7 @@ export default function CompatibilityMeterPage() {
                   View on My Account Dashboard
                 </Link>
                 <Link href="/newsroom" className="border border-[#8B1E3F]/35 text-[#8B1E3F] font-bold px-5 py-2.5 rounded-xl text-xs">
-                  Explore Aashirwaad Newsroom
+                  Explore Editor&apos;s Specials
                 </Link>
               </div>
             </div>

@@ -2,45 +2,44 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import {
   ChevronRight,
   ChevronDown,
   ShieldCheck,
   Lock,
   Users,
-  Award,
   PhoneCall,
-  Sparkles,
   Calendar,
   Flag,
   HeartHandshake,
-  Compass,
   BookOpen,
   Star,
+  UserPlus,
+  LogIn,
+  X,
 } from "lucide-react";
 
 export default function HomePage() {
-  const router = useRouter();
-
   const [lookingFor, setLookingFor] = useState("Bride");
   const [ageFrom, setAgeFrom] = useState("22");
   const [ageTo, setAgeTo] = useState("30");
   const [religion, setReligion] = useState("Hindu");
   const [motherTongue, setMotherTongue] = useState("Hindi");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const params = new URLSearchParams({
-      lookingFor,
-      ageFrom,
-      ageTo,
-      religion,
-      motherTongue,
-    });
-    router.push(`/matches?${params.toString()}`);
+    setShowAuthModal(true);
   };
+
+  const searchQueryString = new URLSearchParams({
+    lookingFor,
+    ageFrom,
+    ageTo,
+    religion,
+    motherTongue,
+  }).toString();
 
   const classifications = [
     {
@@ -331,33 +330,7 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          2. QUICK NAVIGATION BAR (All 10 PDF Home Page Buttons)
-      ====================================================================== */}
-      <section className="bg-[#F9F2E8] border-b border-[#E8D7C3] py-4 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
-          {[
-            { label: "About Us", href: "/about" },
-            { label: "How it Works", href: "/how-it-works" },
-            { label: "Our Differentiator", href: "/our-differentiator" },
-            { label: "Compatibility Meter", href: "/compatibility-meter" },
-            { label: "Newsroom / Magazine", href: "/newsroom" },
-            { label: "Choose a Plan", href: "/plans" },
-            { label: "Speak to an Expert", href: "/help-support" },
-            { label: "Report an Incident", href: "/report" },
-          ].map((btn) => (
-            <Link
-              key={btn.label}
-              href={btn.href}
-              className="px-3.5 py-1.5 rounded-full bg-white border border-[#E2CEB8] hover:border-[#8B1E3F] hover:text-[#8B1E3F] text-xs font-bold text-[#4A352E] transition shadow-2xs"
-            >
-              {btn.label}
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* =====================================================================
-          3. CHOOSE YOUR PREFERRED WEDDING CATEGORY (4 Exact Photos + Important Notice)
+          2. CHOOSE YOUR PREFERRED WEDDING CATEGORY (4 Exact Photos + Important Notice)
       ====================================================================== */}
       <section id="classifications" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="text-center max-w-3xl mx-auto mb-10">
@@ -401,13 +374,14 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-              <div className="px-5 sm:px-6 pb-5 sm:pb-6">
+              <div className="px-5 sm:px-6 pb-5 sm:pb-6 flex justify-end">
                 <Link
                   href={c.href}
-                  className="w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition"
+                  aria-label={c.cta}
+                  title={c.cta}
+                  className="w-11 h-11 rounded-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white inline-flex items-center justify-center shadow-md hover:scale-105 transition"
                 >
-                  <span>{c.cta}</span>
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-5 h-5" />
                 </Link>
               </div>
             </div>
@@ -479,95 +453,53 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          3C. PROMINENT AASHIRWAAD NEWSROOM (EDITOR'S SPECIAL) & COMPATIBILITY METER
+          3C. PROMINENT EDITOR'S SPECIALS (THE RISHTA EDIT MAGAZINE)
       ====================================================================== */}
-      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left 7 cols: Prominent Aashirwaad Newsroom / Editor's Special */}
-          <div className="lg:col-span-7 bg-white border border-[#E8D7C3] rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="relative h-52 sm:h-60 w-full">
-                <img
-                  src="/aashirwaad-matrimony/real_indian_couple_hero.jpg"
-                  alt="Aashirwaad Newsroom — Editor's Special"
-                  className="w-full h-full object-cover object-[center_22%]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/90 via-[#5E142B]/40 to-transparent flex flex-col justify-end p-5 sm:p-6 text-white">
-                  <span className="inline-flex items-center gap-1.5 w-fit bg-[#C59B27] text-[#2B1B17] text-[10px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full mb-1.5">
-                    <BookOpen className="w-3 h-3" />
-                    Aashirwaad Newsroom • Editor&apos;s Special
-                  </span>
-                  <h2 className="font-cinzel text-xl sm:text-2xl font-extrabold">
-                    The Rishta Edit — Relationship &amp; Marriage Magazine
-                  </h2>
-                  <p className="text-xs text-[#F5D68E] font-semibold">
-                    Better Conversations. Smarter Choices. Meaningful Relationships.
-                  </p>
-                </div>
-              </div>
-              <div className="p-5 sm:p-6 space-y-3">
-                <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
-                  Explore editorial guides on <strong>First Date Diaries</strong>, <strong>Red Flags &amp; Green Flags</strong>, <strong>25 Questions Before You Say Yes</strong>, <strong>Myth vs Reality</strong>, interactive checklists, and anonymous expert Q&amp;A.
-                </p>
-                <div className="flex flex-wrap gap-1.5 text-[11px] font-bold text-[#8B1E3F]">
-                  {["First Date Diaries", "Red & Green Flags", "Before You Say Yes", "Ask the Expert", "Rishta Diaries"].map((tag) => (
-                    <span key={tag} className="bg-[#F9F2E8] border border-[#E8D7C3] px-2.5 py-1 rounded-full">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="px-5 sm:px-6 pb-5 sm:pb-6">
-              <Link
-                href="/newsroom"
-                className="w-full sm:w-auto bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition"
-              >
-                <span>Open Aashirwaad Newsroom</span>
-                <ChevronRight className="w-4 h-4" />
-              </Link>
+      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <div className="bg-white border border-[#E8D7C3] rounded-3xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-5 relative min-h-[240px] sm:min-h-[290px]">
+            <img
+              src="/aashirwaad-matrimony/real_indian_couple_hero.jpg"
+              alt="Editor's Specials — The Rishta Edit"
+              className="w-full h-full object-cover object-[center_22%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/85 via-[#5E142B]/25 to-transparent flex flex-col justify-end p-5 sm:p-6 text-white">
+              <span className="inline-flex items-center gap-1.5 w-fit bg-[#C59B27] text-[#2B1B17] text-[10px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full">
+                <BookOpen className="w-3 h-3" />
+                Editor&apos;s Specials
+              </span>
             </div>
           </div>
 
-          {/* Right 5 cols: Prominent Aashirwaad Compatibility Meter */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-[#8B1E3F] to-[#5E142B] text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col justify-between space-y-5">
+          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
             <div className="space-y-3">
-              <span className="inline-flex items-center gap-1.5 bg-white/15 border border-[#F5D68E]/40 text-[#F5D68E] text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-                <Sparkles className="w-3 h-3" />
-                Signature Feature
-              </span>
-              <h2 className="font-cinzel text-2xl sm:text-3xl font-extrabold">
-                Aashirwaad Compatibility Meter
+              <p className="text-xs uppercase tracking-widest text-[#C59B27] font-extrabold">
+                The Rishta Edit • Relationship &amp; Marriage Magazine
+              </p>
+              <h2 className="font-cinzel text-2xl sm:text-3xl font-extrabold text-[#8B1E3F]">
+                Editor&apos;s Specials — Better Conversations, Meaningful Relationships
               </h2>
-              <p className="text-xs sm:text-sm text-[#F5D68E] font-semibold">
-                Because finding a match begins with understanding yourself.
+              <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
+                Explore editorial guides on <strong>First Date Diaries</strong>, <strong>Red Flags &amp; Green Flags</strong>, <strong>25 Questions Before You Say Yes</strong>, <strong>Myth vs Reality</strong>, interactive pre-engagement checklists, and anonymous expert Q&amp;A.
               </p>
-              <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-                Take our structured <strong>50-Question, 10-Dimension</strong> self-assessment to discover your Relationship Readiness Score out of 100 across emotional maturity, communication, family values, financial outlook, and more.
-              </p>
-              <div className="grid grid-cols-3 gap-2 pt-2 text-center">
-                <div className="bg-white/10 rounded-xl p-2.5">
-                  <div className="font-cinzel text-lg font-black text-[#F5D68E]">50</div>
-                  <div className="text-[10px] text-white/80">Questions</div>
-                </div>
-                <div className="bg-white/10 rounded-xl p-2.5">
-                  <div className="font-cinzel text-lg font-black text-[#F5D68E]">10</div>
-                  <div className="text-[10px] text-white/80">Dimensions</div>
-                </div>
-                <div className="bg-white/10 rounded-xl p-2.5">
-                  <div className="font-cinzel text-lg font-black text-[#F5D68E]">100</div>
-                  <div className="text-[10px] text-white/80">Point Score</div>
-                </div>
+              <div className="flex flex-wrap gap-1.5 text-[11px] font-bold text-[#8B1E3F] pt-1">
+                {["First Date Diaries", "Red & Green Flags", "Before You Say Yes", "Ask the Expert", "Rishta Diaries"].map((tag) => (
+                  <span key={tag} className="bg-[#F9F2E8] border border-[#E8D7C3] px-3 py-1 rounded-full">
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
 
-            <Link
-              href="/compatibility-meter"
-              className="w-full bg-[#C59B27] hover:bg-[#B2891E] text-[#2B1B17] font-extrabold py-3 px-5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-sm transition"
-            >
-              <span>Take the Compatibility Test</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
+            <div>
+              <Link
+                href="/newsroom"
+                className="w-full sm:w-auto bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-6 py-3 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-sm transition"
+              >
+                <span>Explore Editor&apos;s Specials</span>
+                <ChevronRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -698,7 +630,7 @@ export default function HomePage() {
                 className="bg-white/15 hover:bg-white/25 text-white font-bold px-4 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5 transition"
               >
                 <HeartHandshake className="w-3.5 h-3.5 text-[#F5D68E]" />
-                <span>Support Community Weddings</span>
+                <span>Donate for a Cause</span>
               </Link>
             </div>
           </div>
@@ -788,6 +720,76 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* =====================================================================
+          LOGIN / REGISTER GATE MODAL (Triggered on "Find My Match")
+      ====================================================================== */}
+      {showAuthModal && (
+        <div
+          className="fixed inset-0 z-50 bg-[#2B1B17]/65 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setShowAuthModal(false)}
+        >
+          <div
+            className="relative w-full max-w-md bg-[#FFFDF9] border border-[#C59B27]/60 rounded-3xl shadow-2xl p-6 sm:p-8 text-center space-y-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              aria-label="Close modal"
+              onClick={() => setShowAuthModal(false)}
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F9F2E8] hover:bg-[#8B1E3F] text-[#8B1E3F] hover:text-white flex items-center justify-center transition cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="w-14 h-14 mx-auto rounded-full bg-[#F9F2E8] border border-[#C59B27]/50 text-[#8B1E3F] flex items-center justify-center">
+              <Lock className="w-6 h-6" />
+            </div>
+
+            <div className="space-y-2">
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#C59B27]">
+                Privacy-First Matchmaking
+              </span>
+              <h3 className="font-cinzel text-xl sm:text-2xl font-extrabold text-[#8B1E3F]">
+                Login or Register to Find Your Match
+              </h3>
+              <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
+                To protect member privacy and ensure genuine, family-oriented introductions, please create your free profile or log in to explore curated matches tailored to your preferences.
+              </p>
+            </div>
+
+            <div className="bg-[#F9F2E8] border border-[#E8D7C3] rounded-2xl p-3 text-xs text-[#2B1B17] font-semibold">
+              Looking for: <span className="text-[#8B1E3F]">A {lookingFor}</span> • Age:{" "}
+              <span className="text-[#8B1E3F]">{ageFrom}–{ageTo} yrs</span> •{" "}
+              <span className="text-[#8B1E3F]">{religion}</span> •{" "}
+              <span className="text-[#8B1E3F]">{motherTongue}</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <Link
+                href={`/register?${searchQueryString}`}
+                onClick={() => setShowAuthModal(false)}
+                className="w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-md transition"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>Register Free</span>
+              </Link>
+              <Link
+                href="/register"
+                onClick={() => setShowAuthModal(false)}
+                className="w-full bg-white hover:bg-[#F9F2E8] border border-[#8B1E3F]/40 text-[#8B1E3F] font-bold py-3 px-4 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Login</span>
+              </Link>
+            </div>
+
+            <p className="text-[11px] text-[#7A5E54]">
+              Multi-Level Screening &amp; Privacy Guard • Consent-Based Introductions
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

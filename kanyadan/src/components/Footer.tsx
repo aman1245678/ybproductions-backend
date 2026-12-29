@@ -23,7 +23,7 @@ export default function Footer() {
             </p>
             <div className="inline-flex items-center gap-2 bg-white border border-[#E5D3BE] px-3 py-1.5 rounded-lg text-xs font-semibold text-[#2B1B17]">
               <ShieldCheck className="w-4 h-4 text-[#8B1E3F] shrink-0" />
-              Screened Profiles &amp; Privacy-First Platform
+              Multi-Level Screening &amp; Privacy Guard
             </div>
           </div>
 
@@ -55,13 +55,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/compatibility-meter" className="hover:text-[#8B1E3F] font-semibold text-[#8B1E3F] transition">
-                  Aashirwaad Compatibility Meter
-                </Link>
-              </li>
-              <li>
                 <Link href="/newsroom" className="hover:text-[#8B1E3F] font-medium transition">
-                  Aashirwaad Newsroom (Editor&apos;s Special)
+                  Editor&apos;s Specials
                 </Link>
               </li>
               <li>
@@ -140,7 +135,7 @@ export default function Footer() {
               </p>
               <p className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#8B1E3F] shrink-0 mt-0.5" />
-                <span>India Operations: New Delhi &amp; Patna Support Hubs</span>
+                <span>New Delhi, India</span>
               </p>
               <div className="pt-1 flex flex-col gap-1">
                 <Link href="/privacy-policy" className="text-[#8B1E3F] hover:underline font-semibold">
@@ -163,7 +158,7 @@ export default function Footer() {
                 className="inline-flex items-center gap-1.5 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition"
               >
                 <HeartHandshake className="w-3.5 h-3.5 text-[#F5D68E]" />
-                <span>Support Community Weddings</span>
+                <span>Donate for a Cause</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

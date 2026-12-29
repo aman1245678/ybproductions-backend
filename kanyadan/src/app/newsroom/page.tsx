@@ -1,14 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
   BookOpen,
   Sparkles,
   CheckSquare,
   MessageCircleQuestion,
   Share2,
-  ArrowRight,
   CheckCircle2,
   Heart,
   ShieldAlert,
@@ -110,7 +108,7 @@ const CHECKLIST_ITEMS = [
   "Have we talked openly about financial habits, savings, and joint planning?",
   "Have we discussed family responsibilities and living expectations honestly?",
   "Do we feel comfortable disagreeing respectfully without fear or silent treatment?",
-  "Have we completed profile screening and taken the 50-question Compatibility Meter?",
+  "Have we completed profile screening and discussed our core life expectations?",
 ];
 
 export default function NewsroomPage() {
@@ -144,7 +142,7 @@ export default function NewsroomPage() {
   const shareOnWhatsApp = (title: string) => {
     const url = typeof window !== "undefined" ? window.location.href : "https://ybproductions.co.in/aashirwaad-matrimony/newsroom/";
     window.open(
-      `https://wa.me/?text=${encodeURIComponent(`${title} — Read on Aashirwaad Newsroom: ${url}`)}`,
+      `https://wa.me/?text=${encodeURIComponent(`${title} — Read on Editor's Specials: ${url}`)}`,
       "_blank"
     );
   };
@@ -183,7 +181,7 @@ export default function NewsroomPage() {
         <div className="relative rounded-3xl overflow-hidden border border-[#E8D7C3] shadow-sm">
           <img
             src="/aashirwaad-matrimony/real_indian_couple_hero.jpg"
-            alt="Aashirwaad Newsroom — Editor's Special"
+            alt="Editor's Specials — The Rishta Edit"
             className="w-full h-56 sm:h-72 object-cover object-[center_22%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/92 via-[#5E142B]/55 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
@@ -192,7 +190,7 @@ export default function NewsroomPage() {
               The Rishta Edit • A Presentation by Aashirwaad Matrimony
             </span>
             <h1 className="font-cinzel text-2xl sm:text-5xl font-extrabold">
-              AASHIRWAAD NEWSROOM / EDITOR&apos;S SPECIAL
+              EDITOR&apos;S SPECIALS
             </h1>
             <p className="text-xs sm:text-base text-[#F5D68E] font-semibold mt-1">
               Better Conversations. Smarter Choices. Meaningful Relationships.
@@ -325,13 +323,6 @@ export default function NewsroomPage() {
                 );
               })}
             </div>
-            <Link
-              href="/compatibility-meter"
-              className="inline-flex items-center gap-1.5 bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-bold px-5 py-2.5 rounded-xl text-xs transition"
-            >
-              <span>Take the 50-Question Compatibility Meter</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
           </section>
         </div>
 
