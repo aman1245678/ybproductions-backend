@@ -24,19 +24,23 @@ import { SeoService } from '../../../core/services/seo.service';
       </div>
 
       <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-32">
-        <span class="inline-block text-brand-gold font-poppins text-sm tracking-[4px] uppercase mb-4 animate-fade-in">Website · Apps · Support</span>
+        <span class="inline-block text-brand-gold font-poppins text-sm tracking-[4px] uppercase mb-4 animate-fade-in">Web · Mobile Apps · IT Resources</span>
         <h1 class="heading-xl text-brand-white mb-6 animate-slide-up">
           IT Solutions &amp;
-          <span class="bg-gradient-to-r from-brand-gold via-[#F7E7A9] to-brand-gold bg-clip-text text-transparent italic"> Digital Services</span>
+          <span class="bg-gradient-to-r from-brand-gold via-[#F7E7A9] to-brand-gold bg-clip-text text-transparent italic"> Digital Resources</span>
         </h1>
         <p class="body-lg text-brand-white/60 max-w-3xl mx-auto animate-slide-up" style="animation-delay: 0.3s;">
-          Website design, development and maintenance, mobile apps, web applications, e-commerce and hosting — secure, scalable solutions for modern organisations.
+          Website &amp; mobile app development, custom web applications, cloud &amp; hosting, plus dedicated IT manpower &amp; tech resource outsourcing for modern organisations.
         </p>
 
-        <!-- Animated CTA button -->
-        <div class="mt-10 animate-slide-up" style="animation-delay: 0.6s;">
-          <a routerLink="/contact" class="inline-flex items-center gap-3 px-8 py-3 bg-gradient-to-r from-brand-gold to-[#E5C158] border border-brand-gold text-brand-black font-poppins font-semibold rounded-full hover:from-brand-white hover:to-brand-white shadow-[0_6px_24px_rgba(212,175,55,0.35)] transition-all duration-300 hover:scale-105">
-            Get Started
+        <!-- Animated CTA buttons -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4 animate-slide-up" style="animation-delay: 0.6s;">
+          <a routerLink="/hire/it" class="inline-flex items-center gap-3 px-8 py-3 bg-gradient-to-r from-brand-gold to-[#E5C158] border border-brand-gold text-brand-black font-poppins font-semibold rounded-full hover:from-brand-white hover:to-brand-white shadow-[0_6px_24px_rgba(212,175,55,0.35)] transition-all duration-300 hover:scale-105">
+            Hire IT / Start Project
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a routerLink="/join/it" class="inline-flex items-center gap-3 px-8 py-3 border border-brand-gold/50 bg-brand-white/5 text-brand-white font-poppins font-medium rounded-full hover:border-brand-gold hover:bg-brand-gold/15 hover:text-brand-gold transition-all duration-300 hover:scale-105">
+            Apply as IT Resource / Submit CV
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
           </a>
         </div>
@@ -95,13 +99,58 @@ import { SeoService } from '../../../core/services/seo.service';
                 </ul>
 
                 <!-- CTA -->
-                <a href="#" class="relative z-10 inline-flex items-center gap-2 text-brand-gold font-poppins text-sm font-medium group-hover:gap-3 group-hover:text-brand-gold transition-all duration-300">
-                  Explore
+                <a routerLink="/hire/it" class="relative z-10 inline-flex items-center gap-2 text-brand-gold font-poppins text-sm font-medium group-hover:gap-3 group-hover:text-brand-gold transition-all duration-300">
+                  Enquire Now
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
               </div>
             </div>
           }
+        </div>
+      </div>
+    </section>
+
+    <!-- IT MANPOWER & RESOURCE OUTSOURCING -->
+    <section class="section-padding bg-brand-dark relative overflow-hidden border-y border-brand-gold/15">
+      <div class="relative max-w-7xl mx-auto">
+        <app-section-header
+          subtitle="IT Manpower & Resources"
+          title="Dedicated IT Resource Outsourcing"
+          [titleGradient]="true"
+          appScrollAnimation
+          animationType="fade-up"
+        />
+
+        <p class="text-center text-brand-white/65 font-poppins text-sm sm:text-base max-w-3xl mx-auto mb-10">
+          Scale your engineering and technical teams effortlessly with pre-vetted IT resources — available on dedicated contract, project-based, or full-time deployment across India.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          @for (res of itResourceRoles; track res.title) {
+            <div class="bg-brand-black/60 border border-brand-gold/25 hover:border-brand-gold/60 rounded-xl p-6 transition-all duration-300">
+              <div class="text-2xl mb-3">{{ res.icon }}</div>
+              <h3 class="text-lg font-playfair text-brand-white mb-2">{{ res.title }}</h3>
+              <p class="text-xs font-poppins text-brand-white/60 leading-relaxed mb-4">{{ res.description }}</p>
+              <ul class="space-y-1.5">
+                @for (role of res.roles; track role) {
+                  <li class="flex items-center gap-2 text-xs font-poppins text-brand-gold/85">
+                    <svg class="w-3 h-3 text-brand-gold shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                    {{ role }}
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a routerLink="/hire/it" class="inline-flex items-center gap-2 px-7 py-3 bg-brand-gold text-brand-black font-poppins font-semibold text-sm rounded-full hover:bg-brand-white transition-all">
+            Request IT Resources
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a routerLink="/join/it" class="inline-flex items-center gap-2 px-7 py-3 border border-brand-gold/50 text-brand-gold font-poppins font-semibold text-sm rounded-full hover:bg-brand-gold hover:text-brand-black transition-all">
+            Submit CV for IT Roles
+          </a>
         </div>
       </div>
     </section>
@@ -232,14 +281,19 @@ import { SeoService } from '../../../core/services/seo.service';
       </div>
 
       <div class="relative max-w-4xl mx-auto text-center">
-        <h2 class="heading-lg text-brand-white mb-6">Ready to Transform Your Business?</h2>
+        <h2 class="heading-lg text-brand-white mb-6">Ready to Build or Scale Your IT Team?</h2>
         <p class="body-lg text-brand-white/60 mb-8 max-w-2xl mx-auto">
-          Let's discuss how our IT solutions can help you achieve your business goals and drive digital transformation.
+          Partner with us for web &amp; mobile app development or hire skilled IT resources tailored to your business roadmap.
         </p>
-        <a routerLink="/contact" class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-brand-gold to-[#E5C158] text-brand-black font-poppins font-semibold rounded-full hover:from-brand-white hover:to-brand-white shadow-[0_6px_24px_rgba(212,175,55,0.35)] transition-all duration-300 hover:scale-105">
-          Schedule Consultation
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a routerLink="/hire/it" class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-brand-gold to-[#E5C158] text-brand-black font-poppins font-semibold rounded-full hover:from-brand-white hover:to-brand-white shadow-[0_6px_24px_rgba(212,175,55,0.35)] transition-all duration-300 hover:scale-105">
+            Schedule Consultation
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a routerLink="/join/it" class="inline-flex items-center gap-3 px-8 py-4 border border-brand-gold/50 text-brand-white font-poppins font-semibold rounded-full hover:border-brand-gold hover:text-brand-gold transition-all duration-300">
+            Get Hired / Submit IT CV
+          </a>
+        </div>
       </div>
     </section>
   `,
@@ -332,10 +386,37 @@ export class ItSolutionsComponent implements OnInit {
       features: ['Domain Setup', 'Web Hosting', 'Business Email', 'Server Care'],
     },
     {
-      title: 'UX Enhancement',
-      icon: '✨',
-      description: 'User experience improvements that increase engagement and conversion across digital properties.',
-      features: ['UX Audit', 'Conversion Focus', 'Accessibility', 'Iterative Design'],
+      title: 'IT Resource Outsourcing',
+      icon: '👩‍💻',
+      description: 'Dedicated software developers, QA engineers, cloud specialists, and IT support executives on contract or project basis.',
+      features: ['Dedicated Developers', 'Contract IT Staffing', 'On-Site & Remote', 'Quick Mobilisation'],
+    },
+  ];
+
+  itResourceRoles = [
+    {
+      icon: '💻',
+      title: 'Software & Web Developers',
+      description: 'Frontend, backend, and full-stack engineers ready to integrate with your delivery team.',
+      roles: ['React / Angular / Next.js', 'Node.js / Python / .NET', 'Full-Stack Engineers'],
+    },
+    {
+      icon: '📱',
+      title: 'Mobile App Specialists',
+      description: 'Experienced Android, iOS, and cross-platform developers for consumer and enterprise apps.',
+      roles: ['Android & iOS Developers', 'Flutter / React Native', 'UI/UX Designers'],
+    },
+    {
+      icon: '☁️',
+      title: 'Cloud, DevOps & QA',
+      description: 'Infrastructure engineers and QA specialists ensuring uptime, security, and release quality.',
+      roles: ['AWS / Azure Engineers', 'QA & Automation Testers', 'Database Administrators'],
+    },
+    {
+      icon: '🛠️',
+      title: 'IT Support & Coordinators',
+      description: 'Reliable on-site and remote technical support staff for day-to-day enterprise operations.',
+      roles: ['System Administrators', 'Helpdesk & L1/L2 Support', 'IT Project Coordinators'],
     },
   ];
 

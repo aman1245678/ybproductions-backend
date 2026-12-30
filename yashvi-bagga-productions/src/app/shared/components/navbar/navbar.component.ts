@@ -323,13 +323,7 @@ export class NavbarComponent {
   }
 
   get moreNavLinks() {
-    if (this.isItContext || this.isEmploymentContext) {
-      return [{ path: '/contact', label: 'Business Queries' }];
-    }
-    return [
-      { path: '/contact', label: 'Business Queries' },
-      { path: '/talent-network', label: 'Film/TV Crew' },
-    ];
+    return [{ path: '/contact', label: 'Business Queries' }];
   }
 
   get navLinks() {
