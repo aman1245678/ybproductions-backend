@@ -1,6 +1,7 @@
 import { Component, inject, signal, HostListener, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter } from 'rxjs';
 import { ScrollService } from '../../../core/services/scroll.service';
 import { AuthModalComponent } from '../auth-modal/auth-modal.component';
 import { AuthService } from '../../services/auth.service';
@@ -259,28 +260,77 @@ import { ABOUT_SECTIONS } from '../../models/about-sections.model';
 export class NavbarComponent {
   readonly scrollService = inject(ScrollService);
   readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
   private readonly platformId = inject(PLATFORM_ID);
 
   mobileMenuOpen = signal(false);
   mobileAboutOpen = signal(false);
   isNavHidden = signal(false);
   openMenu = signal<'about' | null>(null);
+  currentPath = signal(this.router.url.split('?')[0]);
   readonly aboutSections = ABOUT_SECTIONS;
   private lastScrollY = 0;
 
-  readonly primaryNavLinks = [
-    { path: '/home', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/services', label: 'Services' },
-    { path: '/portfolio', label: 'Portfolio' },
-    { path: '/testimonials', label: 'Testimonials' },
-    { path: '/join-network', label: 'Careers' },
-  ];
+  constructor() {
+    this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe((e) => {
+        this.currentPath.set(e.urlAfterRedirects.split('?')[0]);
+      });
+  }
 
-  readonly moreNavLinks = [
-    { path: '/contact', label: 'Business Queries' },
-    { path: '/talent-network', label: 'Film/TV Crew' },
-  ];
+  private get isItContext(): boolean {
+    const p = this.currentPath();
+    return p.startsWith('/it-solutions') || p.startsWith('/services/it-solutions') || p.startsWith('/hire/it') || p.startsWith('/join/it');
+  }
+
+  private get isEmploymentContext(): boolean {
+    const p = this.currentPath();
+    return (
+      p.startsWith('/workforce-solutions') ||
+      p.startsWith('/services/manpower-outsourcing') ||
+      p.startsWith('/manpower-requirement') ||
+      p.startsWith('/join/jobs')
+    );
+  }
+
+  get primaryNavLinks() {
+    if (this.isItContext) {
+      return [
+        { path: '/', label: 'All Segments' },
+        { path: '/it-solutions', label: 'IT Services' },
+        { path: '/about', label: 'About' },
+        { path: '/join/it', label: 'Careers' },
+      ];
+    }
+    if (this.isEmploymentContext) {
+      return [
+        { path: '/', label: 'All Segments' },
+        { path: '/workforce-solutions', label: 'Employment Services' },
+        { path: '/manpower-requirement', label: 'Hire Talent' },
+        { path: '/join/jobs', label: 'Careers' },
+        { path: '/about', label: 'About' },
+      ];
+    }
+    return [
+      { path: '/home', label: 'Home' },
+      { path: '/about', label: 'About' },
+      { path: '/services', label: 'Services' },
+      { path: '/portfolio', label: 'Portfolio' },
+      { path: '/testimonials', label: 'Testimonials' },
+      { path: '/join-network', label: 'Careers' },
+    ];
+  }
+
+  get moreNavLinks() {
+    if (this.isItContext || this.isEmploymentContext) {
+      return [{ path: '/contact', label: 'Business Queries' }];
+    }
+    return [
+      { path: '/contact', label: 'Business Queries' },
+      { path: '/talent-network', label: 'Film/TV Crew' },
+    ];
+  }
 
   get navLinks() {
     return [...this.primaryNavLinks, ...this.moreNavLinks];

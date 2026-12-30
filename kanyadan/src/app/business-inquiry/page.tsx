@@ -15,6 +15,7 @@ import {
   Clock,
   Users,
   Building2,
+  Lock,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import UpiQrCard from "@/components/UpiQrCard";
@@ -27,8 +28,13 @@ interface ScheduledEvent {
   venue: string;
   city: string;
   fee: number;
-  spotsLeft: number;
+  soldOut: boolean;
   audience: string;
+}
+
+interface GuestDetail {
+  name: string;
+  aadhaar: string;
 }
 
 const SCHEDULED_MEETUP_EVENTS: ScheduledEvent[] = [
@@ -39,9 +45,9 @@ const SCHEDULED_MEETUP_EVENTS: ScheduledEvent[] = [
     time: "11:00 AM – 4:00 PM",
     venue: "Luxury 5-Star Banquet Hall, Aerocity / South Delhi",
     city: "Delhi NCR",
-    fee: 10000,
-    spotsLeft: 14,
-    audience: "Verified Brides, Grooms & Parents (All Zones)",
+    fee: 3000,
+    soldOut: true,
+    audience: "Screened Brides, Grooms & Parents (All Categories)",
   },
   {
     id: "evt-gurgaon-feb",
@@ -50,8 +56,8 @@ const SCHEDULED_MEETUP_EVENTS: ScheduledEvent[] = [
     time: "3:00 PM – 7:00 PM",
     venue: "Premier Golf & Club Business Lounge, DLF Gurgaon",
     city: "Gurgaon",
-    fee: 10000,
-    spotsLeft: 9,
+    fee: 4500,
+    soldOut: true,
     audience: "Professionals, Business Families & NRI Parents",
   },
   {
@@ -61,8 +67,8 @@ const SCHEDULED_MEETUP_EVENTS: ScheduledEvent[] = [
     time: "11:30 AM – 4:30 PM",
     venue: "Grand Heritage Hotel Hall, Sector 17, Chandigarh",
     city: "Chandigarh",
-    fee: 10000,
-    spotsLeft: 18,
+    fee: 5000,
+    soldOut: true,
     audience: "Families from Punjab, Haryana, Himachal & Delhi NCR",
   },
 ];
@@ -79,6 +85,7 @@ function BusinessInquiryContent() {
     SCHEDULED_MEETUP_EVENTS[0]
   );
   const [attendeeCount, setAttendeeCount] = useState<number>(1);
+  const [guests, setGuests] = useState<GuestDetail[]>([{ name: "", aadhaar: "" }]);
   const [utr, setUtr] = useState("");
 
   const [formData, setFormData] = useState({
@@ -98,8 +105,33 @@ function BusinessInquiryContent() {
 
   const totalEventFee = selectedEvent.fee * attendeeCount;
 
+  const handleGuestCountChange = (count: number) => {
+    setAttendeeCount(count);
+    setGuests((prev) => {
+      const next = [...prev];
+      while (next.length < count) {
+        next.push({ name: "", aadhaar: "" });
+      }
+      return next.slice(0, count);
+    });
+  };
+
+  const updateGuest = (idx: number, field: keyof GuestDetail, value: string) => {
+    setGuests((prev) =>
+      prev.map((g, i) =>
+        i === idx
+          ? {
+              ...g,
+              [field]: field === "aadhaar" ? value.replace(/\D/g, "").slice(0, 12) : value,
+            }
+          : g
+      )
+    );
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (mode === "EVENT_MEETUP" && selectedEvent.soldOut) return;
     setIsSubmitting(true);
 
     setTimeout(() => {
@@ -110,8 +142,10 @@ function BusinessInquiryContent() {
             : `AW-BIZ-${Math.floor(100000 + Math.random() * 900000)}`,
         mode,
         eventTitle: mode === "EVENT_MEETUP" ? selectedEvent.title : undefined,
+        eventVenue: mode === "EVENT_MEETUP" ? selectedEvent.venue : undefined,
         eventDate: mode === "EVENT_MEETUP" ? selectedEvent.date : undefined,
         attendeeCount: mode === "EVENT_MEETUP" ? attendeeCount : undefined,
+        guests: mode === "EVENT_MEETUP" ? guests : undefined,
         amountPaid: mode === "EVENT_MEETUP" ? totalEventFee : undefined,
         utr: mode === "EVENT_MEETUP" ? utr : undefined,
         ...formData,
@@ -136,7 +170,7 @@ function BusinessInquiryContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] text-white py-10 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#FFFDF9] text-[#2B1B17] py-10 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-6xl mx-auto">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-xs font-medium text-[#7A5E54] mb-6">
@@ -159,7 +193,7 @@ function BusinessInquiryContent() {
             Scheduled Events &amp; Business Inquiry
           </h1>
           <p className="hero-rise-block text-[#5C433B] text-sm sm:text-base mt-2 max-w-2xl mx-auto">
-            Register to attend our scheduled face-to-face family matchmaking meetups (₹10,000 / person / event) or submit a business &amp; vendor partnership inquiry.
+            Explore our hosted face-to-face family matchmaking meetups (ticket pricing varies by city and venue arrangements per guest) or submit a business &amp; vendor partnership inquiry.
           </p>
         </div>
 
@@ -217,21 +251,27 @@ function BusinessInquiryContent() {
               </div>
               {submittedReceipt.eventTitle && (
                 <>
-                  <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
+                  <div className="flex justify-between border-b border-[#E8D7C3] pb-2 gap-3">
                     <span className="text-[#7A5E54]">Selected Event:</span>
-                    <span className="font-semibold text-white text-right">
+                    <span className="font-semibold text-[#2B1B17] text-right">
                       {submittedReceipt.eventTitle}
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-b border-[#E8D7C3] pb-2 gap-3">
+                    <span className="text-[#7A5E54]">Event Venue:</span>
+                    <span className="font-semibold text-[#2B1B17] text-right">
+                      {submittedReceipt.eventVenue}
                     </span>
                   </div>
                   <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
                     <span className="text-[#7A5E54]">Event Date:</span>
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold text-[#2B1B17]">
                       {submittedReceipt.eventDate}
                     </span>
                   </div>
                   <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
                     <span className="text-[#7A5E54]">
-                      Amount Paid ({submittedReceipt.attendeeCount} Person):
+                      Total Payable ({submittedReceipt.attendeeCount} Guest{submittedReceipt.attendeeCount > 1 ? "s" : ""}):
                     </span>
                     <span className="font-bold text-[#8B1E3F]">
                       ₹{submittedReceipt.amountPaid.toLocaleString("en-IN")}
@@ -239,7 +279,7 @@ function BusinessInquiryContent() {
                   </div>
                   <div className="flex justify-between border-b border-[#E8D7C3] pb-2">
                     <span className="text-[#7A5E54]">UPI UTR / Ref:</span>
-                    <span className="font-mono text-white">
+                    <span className="font-mono text-[#2B1B17]">
                       {submittedReceipt.utr}
                     </span>
                   </div>
@@ -268,9 +308,14 @@ function BusinessInquiryContent() {
                 <>
                   {/* Scheduled Events Selector Cards */}
                   <div className="space-y-3">
-                    <h2 className="text-sm font-bold uppercase tracking-wider text-[#8B1E3F]">
-                      1. Select a Scheduled Matchmaking Event (Click to Register &amp; Pay)
-                    </h2>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h2 className="text-sm font-bold uppercase tracking-wider text-[#8B1E3F]">
+                        1. Scheduled Matchmaking Events
+                      </h2>
+                      <span className="text-[11px] font-semibold text-[#7A5E54]">
+                        Ticket fee depends on city &amp; venue hosting cost
+                      </span>
+                    </div>
                     <div className="grid grid-cols-1 gap-3.5">
                       {SCHEDULED_MEETUP_EVENTS.map((evt) => {
                         const isSelected = selectedEvent.id === evt.id;
@@ -281,8 +326,8 @@ function BusinessInquiryContent() {
                             onClick={() => setSelectedEvent(evt)}
                             className={`text-left rounded-2xl p-5 border transition cursor-pointer ${
                               isSelected
-                                ? "bg-[#F9F2E8] border-[#8B1E3F] ring-2 ring-[#FF8917]/40 shadow-lg"
-                                : "bg-white border-[#E8D7C3] hover:border-[#8B1E3F]/70"
+                                ? "bg-[#F9F2E8] border-[#8B1E3F] ring-2 ring-[#C59B27]/40 shadow-md"
+                                : "bg-white border-[#E8D7C3] hover:border-[#8B1E3F]/60"
                             }`}
                           >
                             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
@@ -291,9 +336,11 @@ function BusinessInquiryContent() {
                                   <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#8B1E3F]/10 text-[#8B1E3F] border border-[#E2CEB8]">
                                     {evt.city}
                                   </span>
-                                  <span className="text-[11px] text-[#7A5E54]">
-                                    {evt.spotsLeft} spots left
-                                  </span>
+                                  {evt.soldOut && (
+                                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300">
+                                      SOLD OUT
+                                    </span>
+                                  )}
                                 </div>
                                 <h3 className="text-base font-bold text-[#2B1B17] mt-2">
                                   {evt.title}
@@ -303,8 +350,8 @@ function BusinessInquiryContent() {
                                 <div className="font-cinzel text-xl font-black text-[#8B1E3F]">
                                   ₹{evt.fee.toLocaleString("en-IN")}
                                 </div>
-                                <div className="text-[10px] text-[#7A5E54]">
-                                  per person / event
+                                <div className="text-[10px] text-[#7A5E54] font-semibold">
+                                  per guest
                                 </div>
                               </div>
                             </div>
@@ -338,30 +385,71 @@ function BusinessInquiryContent() {
                     onSubmit={handleSubmit}
                     className="bg-white border border-[#DFCBB5] rounded-3xl p-6 sm:p-7 shadow-lg space-y-5"
                   >
-                    <div className="flex items-center justify-between border-b border-[#E8D7C3] pb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8D7C3] pb-3">
                       <h3 className="text-sm font-bold uppercase tracking-wider text-[#8B1E3F]">
                         2. Attendee Details &amp; Event Fee Payment
                       </h3>
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="text-[#5C433B]">Attendees:</span>
+                        <span className="text-[#5C433B] font-semibold">Total Number of Guests:</span>
                         <select
                           value={attendeeCount}
-                          onChange={(e) => setAttendeeCount(Number(e.target.value))}
-                          className="bg-[#F9F2E8] border border-[#E2CEB8] rounded-lg px-2.5 py-1 text-white font-bold"
+                          onChange={(e) => handleGuestCountChange(Number(e.target.value))}
+                          className="bg-[#F9F2E8] border border-[#E2CEB8] rounded-lg px-2.5 py-1 text-[#2B1B17] font-bold"
                         >
-                          {[1, 2, 3, 4].map((n) => (
+                          {[1, 2, 3, 4, 5, 6].map((n) => (
                             <option key={n} value={n}>
-                              {n} {n === 1 ? "Person" : "Persons"}
+                              {n} {n === 1 ? "Guest" : "Guests"}
                             </option>
                           ))}
                         </select>
                       </div>
                     </div>
 
+                    {selectedEvent.soldOut && (
+                      <div className="bg-red-50 border border-red-200 rounded-2xl p-4 flex items-start gap-3 text-xs text-red-900">
+                        <Lock className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-extrabold uppercase tracking-wider text-red-800">
+                            Sold Out — Registrations Closed for This Event
+                          </p>
+                          <p className="mt-0.5 text-red-800/90">
+                            All seats for <strong>{selectedEvent.title}</strong> are currently full. Booking is disabled until new event dates are announced.
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Event Venue & Event Date (for venue-wise payment segregation) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#F9F2E8] border border-[#E8D7C3] rounded-2xl p-4">
+                      <div>
+                        <span className="block text-[11px] font-bold uppercase tracking-wider text-[#8B1E3F] mb-1">
+                          Event Venue
+                        </span>
+                        <input
+                          type="text"
+                          readOnly
+                          value={selectedEvent.venue}
+                          className="w-full bg-white border border-[#DFCBB5] rounded-xl px-3.5 py-2 text-xs font-semibold text-[#2B1B17]"
+                        />
+                      </div>
+                      <div>
+                        <span className="block text-[11px] font-bold uppercase tracking-wider text-[#8B1E3F] mb-1">
+                          Event Date
+                        </span>
+                        <input
+                          type="text"
+                          readOnly
+                          value={`${selectedEvent.date} (${selectedEvent.time})`}
+                          className="w-full bg-white border border-[#DFCBB5] rounded-xl px-3.5 py-2 text-xs font-semibold text-[#2B1B17]"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Primary Contact Details */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <span className="block text-[11px] font-semibold text-[#5C433B] mb-1">
-                          Full Name *
+                          Primary Contact Full Name *
                         </span>
                         <input
                           type="text"
@@ -371,7 +459,7 @@ function BusinessInquiryContent() {
                           onChange={(e) =>
                             setFormData({ ...formData, fullName: e.target.value })
                           }
-                          className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                          className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                         />
                       </div>
                       <div>
@@ -390,7 +478,7 @@ function BusinessInquiryContent() {
                               phone: e.target.value.replace(/\D/g, ""),
                             })
                           }
-                          className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                          className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                         />
                       </div>
                       <div>
@@ -404,7 +492,7 @@ function BusinessInquiryContent() {
                           onChange={(e) =>
                             setFormData({ ...formData, email: e.target.value })
                           }
-                          className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                          className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                         />
                       </div>
                       <div>
@@ -418,35 +506,98 @@ function BusinessInquiryContent() {
                           onChange={(e) =>
                             setFormData({ ...formData, city: e.target.value })
                           }
-                          className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                          className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                         />
+                      </div>
+                    </div>
+
+                    {/* Dynamic Guest Names & Aadhaar Numbers */}
+                    <div className="space-y-3 pt-2 border-t border-[#E8D7C3]">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#8B1E3F]">
+                          Guest Details (Name &amp; Aadhaar Required for Entry)
+                        </span>
+                        <span className="text-xs font-bold text-[#2B1B17] bg-[#F9F2E8] border border-[#E2CEB8] px-3 py-1 rounded-full">
+                          ₹{selectedEvent.fee.toLocaleString("en-IN")} × {attendeeCount}{" "}
+                          {attendeeCount === 1 ? "Guest" : "Guests"} ={" "}
+                          <span className="text-[#8B1E3F]">
+                            ₹{totalEventFee.toLocaleString("en-IN")}
+                          </span>
+                        </span>
+                      </div>
+
+                      <div className="space-y-2.5">
+                        {guests.map((guest, idx) => (
+                          <div
+                            key={idx}
+                            className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#FFFDF9] border border-[#E8D7C3] rounded-2xl p-3.5"
+                          >
+                            <div>
+                              <span className="block text-[11px] font-semibold text-[#5C433B] mb-1">
+                                Guest {idx + 1} Full Name *
+                              </span>
+                              <input
+                                type="text"
+                                required
+                                placeholder={`Enter Guest ${idx + 1} full name`}
+                                value={guest.name}
+                                onChange={(e) => updateGuest(idx, "name", e.target.value)}
+                                className="w-full bg-white border border-[#DFCBB5] rounded-xl px-3 py-2 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                              />
+                            </div>
+                            <div>
+                              <span className="block text-[11px] font-semibold text-[#5C433B] mb-1">
+                                Guest {idx + 1} Aadhaar Number (12 Digits) *
+                              </span>
+                              <input
+                                type="text"
+                                required
+                                inputMode="numeric"
+                                maxLength={12}
+                                placeholder="12-digit Aadhaar number"
+                                value={guest.aadhaar}
+                                onChange={(e) => updateGuest(idx, "aadhaar", e.target.value)}
+                                className="w-full bg-white border border-[#DFCBB5] rounded-xl px-3 py-2 text-sm text-[#2B1B17] font-mono focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                              />
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     </div>
 
                     {/* Yashvi Bagga Productions Bank UPI QR */}
                     <UpiQrCard
                       amount={totalEventFee}
-                      purpose={`${selectedEvent.title} (${attendeeCount} Person)`}
+                      purpose={`${selectedEvent.title} | ${selectedEvent.venue} | ${selectedEvent.date} (${attendeeCount} ${attendeeCount === 1 ? "Guest" : "Guests"})`}
                       utr={utr}
                       onUtrChange={setUtr}
                     />
 
                     <button
                       type="submit"
-                      disabled={isSubmitting}
-                      className="smooth-btn w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer transition disabled:opacity-50"
+                      disabled={isSubmitting || selectedEvent.soldOut}
+                      className="smooth-btn w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      <Send className="w-4 h-4" />
-                      <span>
-                        {isSubmitting
-                          ? "Confirming Event Pass..."
-                          : `Confirm Event Registration (₹${totalEventFee.toLocaleString("en-IN")})`}
-                      </span>
+                      {selectedEvent.soldOut ? (
+                        <>
+                          <Lock className="w-4 h-4" />
+                          <span>Sold Out — Registrations Currently Closed</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4" />
+                          <span>
+                            {isSubmitting
+                              ? "Confirming Event Pass..."
+                              : `Confirm Event Registration (₹${totalEventFee.toLocaleString("en-IN")})`}
+                          </span>
+                        </>
+                      )}
                     </button>
                   </form>
                 </>
               ) : (
-                /* Business / Vendor Partnership Inquiry Form (No Venue Dropdown!) */
+                /* Business / Vendor Partnership Inquiry Form */
                 <form
                   onSubmit={handleSubmit}
                   className="bg-white border border-[#DFCBB5] rounded-3xl p-6 sm:p-8 shadow-lg space-y-5"
@@ -458,7 +609,7 @@ function BusinessInquiryContent() {
                         <div className="text-[#8B1E3F] font-bold uppercase text-[10px]">
                           Inquiry Routed to Our Desk
                         </div>
-                        <div className="text-sm font-bold text-white mt-0.5">
+                        <div className="text-sm font-bold text-[#2B1B17] mt-0.5">
                           {venueParam}
                           {locationParam ? ` — ${locationParam}` : ""}
                         </div>
@@ -481,7 +632,7 @@ function BusinessInquiryContent() {
                         })
                       }
                       placeholder="e.g. Vendor Partnership / Corporate Alliance / Event Inquiry"
-                      className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                      className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                     />
                   </div>
 
@@ -498,7 +649,7 @@ function BusinessInquiryContent() {
                         onChange={(e) =>
                           setFormData({ ...formData, fullName: e.target.value })
                         }
-                        className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                        className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                       />
                     </div>
                     <div>
@@ -515,7 +666,7 @@ function BusinessInquiryContent() {
                             familyOrBusinessName: e.target.value,
                           })
                         }
-                        className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                        className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                       />
                     </div>
                     <div>
@@ -534,7 +685,7 @@ function BusinessInquiryContent() {
                             phone: e.target.value.replace(/\D/g, ""),
                           })
                         }
-                        className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                        className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                       />
                     </div>
                     <div>
@@ -548,7 +699,7 @@ function BusinessInquiryContent() {
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                        className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl px-3.5 py-2.5 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                       />
                     </div>
                   </div>
@@ -564,7 +715,7 @@ function BusinessInquiryContent() {
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl p-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
+                      className="w-full bg-[#F9F2E8] border border-[#DFCBB5] rounded-xl p-3 text-sm text-[#2B1B17] focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]"
                     />
                   </div>
 
@@ -584,7 +735,7 @@ function BusinessInquiryContent() {
               )}
             </div>
 
-            {/* Right 1 Col: ONLY Prefer Direct Discussion (clean & focused) */}
+            {/* Right 1 Col: Prefer Direct Discussion */}
             <div className="space-y-6">
               <div className="bg-white border border-[#E8D7C3] rounded-3xl p-6 shadow-sm">
                 <div className="w-10 h-10 rounded-xl bg-[#F9F2E8] text-[#8B1E3F] flex items-center justify-center mb-4">
@@ -613,7 +764,7 @@ function BusinessInquiryContent() {
                   </a>
                   <div className="flex items-center gap-2 text-[#7A5E54] text-[11px]">
                     <MapPin className="w-3.5 h-3.5 text-[#8B1E3F]" />
-                    Delhi NCR | Patna | Lucknow
+                    Delhi NCR
                   </div>
                 </div>
               </div>

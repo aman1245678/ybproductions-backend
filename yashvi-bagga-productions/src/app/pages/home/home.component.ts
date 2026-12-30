@@ -85,46 +85,15 @@ import { HomeCtaComponent } from './sections/home-cta.component';
           >
             <app-magnetic-button>
               <a
-                routerLink="/services"
+                routerLink="/get-featured"
                 class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold px-8 py-3.5 font-poppins text-sm font-semibold text-brand-black shadow-[0_6px_24px_rgba(212,175,55,0.35)] transition-all duration-300 hover:bg-brand-white hover:shadow-[0_8px_30px_rgba(255,255,255,0.4)]"
               >
-                <span>Explore Services</span>
+                <span>Get Featured</span>
                 <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </a>
             </app-magnetic-button>
-
-            <app-magnetic-button>
-              <a
-                routerLink="/get-featured"
-                class="inline-flex items-center justify-center gap-2 rounded-full border border-brand-white/30 bg-brand-white/5 px-8 py-3.5 font-poppins text-sm font-medium text-brand-white backdrop-blur-sm transition-all duration-300 hover:border-brand-gold hover:bg-brand-gold/10 hover:text-brand-gold"
-              >
-                <span>Get Featured</span>
-              </a>
-            </app-magnetic-button>
-
-            <a
-              href="/aashirwaad-matrimony/"
-              class="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-gradient-to-r from-amber-500/20 to-rose-500/20 px-5 py-3 font-poppins text-xs font-semibold text-amber-200 hover:border-amber-400 hover:from-amber-500/30 hover:to-rose-500/30 transition-all duration-300 shadow-[0_4px_16px_rgba(245,158,11,0.15)]"
-            >
-              <img src="/aashirwaad-matrimony/logo.png?v=7" alt="Aashirwaad Matrimony" class="h-5 w-auto object-contain" />
-              <span>Aashirwaad Matrimony</span>
-              <svg class="h-3.5 w-3.5 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </a>
-
-            <a
-              href="https://github.com/aman1245678/ybproductions-backend/releases/download/v1.02.3680000/YBP_VERSION_1.02.3680000.apk"
-              download="YBP_VERSION_1.02.3680000.apk"
-              class="inline-flex items-center gap-2 rounded-full border border-brand-pink/30 bg-brand-pink/10 px-5 py-3 font-poppins text-xs font-medium text-brand-white hover:border-brand-pink hover:bg-brand-pink/20 transition-all duration-300"
-            >
-              <svg class="h-4 w-4 text-brand-pink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
-              </svg>
-              <span>Download Mobile App (APK)</span>
-            </a>
           </div>
 
           <!-- CATEGORY TAGS -->
