@@ -43,16 +43,6 @@ const INTERESTED_IN_OPTIONS = [
   "Free Basic Registration Enquiry Only (Decide Later)",
 ];
 
-const WHY_REGISTER_POINTS = [
-  { num: "01", title: "Get Discovered", desc: "Showcase your business to families exploring matrimonial & wedding services." },
-  { num: "02", title: "Digital Identity", desc: "Dedicated business profile with services, location, photos, portfolio & packages." },
-  { num: "03", title: "New Opportunities", desc: "Receive customer enquiries from families looking in your area & category." },
-  { num: "04", title: "Showcase Special Offers", desc: "Highlight exclusive discounts, packages, or value-added services." },
-  { num: "05", title: "Collaborate & Grow", desc: "Partner with complementary wedding businesses on combined wedding packages." },
-  { num: "06", title: "Digital Promotions", desc: "Feature via vendor spotlights, promotional banners, reels & seasonal campaigns." },
-  { num: "07", title: "Early Partner Advantage", desc: "Establish your business presence early as our platform grows across India." },
-];
-
 const EXPLORE_TOGETHER_PLANS = [
   { title: "Digital Listings", price: "Starting at ₹500 / pm", desc: "Showcase your business, services, portfolio and packages." },
   { title: "Featured Promotions", price: "Starting at ₹1,500 / pm", desc: "Enhanced visibility and selected promotional placements." },
@@ -69,28 +59,18 @@ const WHO_CAN_REGISTER_CARDS = [
   },
   {
     title: "Planning & Decor",
-    desc: "Wedding planners, event managers, decorators and lighting specialists.",
+    desc: "Wedding planners, event managers, decorators & lighting.",
     image: "/aashirwaad-matrimony/cat-regular.jpg",
   },
   {
     title: "Food & Entertainment",
-    desc: "Caterers, bakeries, sweet shops, bhaji suppliers, DJs and live bands.",
+    desc: "Caterers, bakeries, sweet shops, bhaji, DJs & live bands.",
     image: "/aashirwaad-matrimony/cat-community.jpg",
   },
   {
-    title: "Bridal & Groom Services",
-    desc: "Makeup artists, hair & salons, bridal/groom wear and jewellers.",
+    title: "Bridal, Photography & More",
+    desc: "Makeup artists, bridal wear, jewellers, photographers, pandits & travel.",
     image: "/aashirwaad-matrimony/cat-premium.jpg",
-  },
-  {
-    title: "Photography & Creative",
-    desc: "Photographers, videographers, cinematographers and wedding-card printers.",
-    image: "/aashirwaad-matrimony/real_indian_couple_hero.jpg",
-  },
-  {
-    title: "Travel, Gifting & Traditional",
-    desc: "Honeymoon & travel planners, trousseau packing, florists, pandits, astrologers & marriage counsellors.",
-    image: "/aashirwaad-matrimony/cat-simple.jpg",
   },
 ];
 
@@ -245,116 +225,23 @@ export default function PartnerRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] text-[#2B1B17] py-10 sm:py-14 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-5xl mx-auto space-y-8">
-        {/* 1. WELCOME TO AASHIRWAD WEDDINGS BANNER */}
-        <div className="relative rounded-3xl overflow-hidden border border-[#E8D7C3] shadow-sm">
-          <img
-            src="/aashirwaad-matrimony/cat-premium.jpg"
-            alt="Welcome to Aashirwad Weddings — Vendor Registration"
-            className="w-full h-56 sm:h-68 object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F22]/92 via-[#5E142B]/60 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
-            <span className="inline-flex items-center gap-1.5 w-fit bg-white/95 text-[#8B1E3F] text-[10px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
-              <Sparkles className="w-3 h-3 text-[#C59B27]" />
-              Connecting Families • Celebrating Traditions • Empowering Wedding Businesses
-            </span>
-            <h1 className="font-cinzel text-2xl sm:text-4xl font-extrabold">
-              WELCOME TO AASHIRWAD WEDDINGS
-            </h1>
-            <p className="text-sm sm:text-base font-semibold text-[#F5D68E] mt-1">
-              Your Business Deserves to Be Part of Every Beautiful Celebration!
-            </p>
-            <p className="text-xs sm:text-sm text-white/90 mt-1.5 max-w-3xl">
-              We invite wedding businesses, venues, service providers, and independent artists to submit a <strong>Free Registration Enquiry</strong> — no upfront payment required.
-            </p>
-          </div>
+    <div className="min-h-screen bg-[#FFFDF9] text-[#2B1B17] py-8 sm:py-12 px-4 sm:px-6 lg:px-8 font-sans">
+      <div className="max-w-4xl mx-auto space-y-10">
+        {/* 1. COMPACT CLEAN HEADER */}
+        <div className="text-center space-y-2">
+          <span className="inline-flex items-center gap-1.5 bg-[#F9F2E8] border border-[#C59B27]/50 text-[#8B1E3F] text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+            <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
+            Welcome to Aashirwad Weddings • Free Registration (₹0 Upfront)
+          </span>
+          <h1 className="font-cinzel text-2xl sm:text-4xl font-extrabold text-[#8B1E3F]">
+            Vendor &amp; Artist Registration Form
+          </h1>
+          <p className="text-xs sm:text-sm text-[#5C433B] max-w-2xl mx-auto">
+            Register your wedding business or independent service below. No upfront payment required — optional listing &amp; promotional plans are discussed separately.
+          </p>
         </div>
 
-        {/* 1B. WHO CAN REGISTER? VISUAL PHOTO SHOWCASE */}
-        <section className="space-y-4">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#C59B27]">
-              Who Can Register?
-            </span>
-            <h2 className="font-cinzel text-2xl sm:text-3xl font-extrabold text-[#8B1E3F] mt-1">
-              Wedding Professionals, Businesses &amp; Independent Artists
-            </h2>
-            <p className="text-xs sm:text-sm text-[#5C433B] mt-1">
-              We welcome established businesses, independent professionals, small enterprises and individual artists across the wedding industry.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {WHO_CAN_REGISTER_CARDS.map((card) => (
-              <div
-                key={card.title}
-                className="bg-white border border-[#E8D7C3] hover:border-[#8B1E3F] rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition group"
-              >
-                <div className="h-44 w-full overflow-hidden bg-[#F9F2E8]">
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-4 space-y-1">
-                  <h3 className="font-cinzel text-base font-extrabold text-[#8B1E3F]">
-                    {card.title}
-                  </h3>
-                  <p className="text-xs text-[#5C433B] leading-relaxed">
-                    {card.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 2. WHY REGISTER + WHAT CAN WE EXPLORE TOGETHER */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 bg-white border border-[#E8D7C3] rounded-3xl p-6 space-y-4 shadow-2xs">
-            <h2 className="font-cinzel text-lg sm:text-xl font-extrabold text-[#8B1E3F]">
-              Why Register with Aashirwad Weddings?
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {WHY_REGISTER_POINTS.map((pt) => (
-                <div key={pt.num} className="bg-[#FFFDF9] border border-[#E8D7C3] rounded-xl p-3 space-y-0.5">
-                  <div className="text-[11px] font-extrabold text-[#8B1E3F]">
-                    {pt.num}. {pt.title}
-                  </div>
-                  <p className="text-[11px] text-[#5C433B] leading-relaxed">{pt.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 bg-[#F9F2E8] border border-[#E8D7C3] rounded-3xl p-6 space-y-3 shadow-2xs flex flex-col justify-between">
-            <div className="space-y-3">
-              <h2 className="font-cinzel text-lg sm:text-xl font-extrabold text-[#8B1E3F]">
-                What Can We Explore Together?
-              </h2>
-              <div className="space-y-2">
-                {EXPLORE_TOGETHER_PLANS.map((plan) => (
-                  <div key={plan.title} className="bg-white border border-[#E8D7C3] rounded-xl p-3 flex items-start justify-between gap-2">
-                    <div>
-                      <div className="text-xs font-extrabold text-[#2B1B17]">{plan.title}</div>
-                      <div className="text-[11px] text-[#5C433B]">{plan.desc}</div>
-                    </div>
-                    <span className="shrink-0 text-[10px] font-extrabold bg-[#8B1E3F]/10 text-[#8B1E3F] px-2.5 py-1 rounded-full">
-                      {plan.price}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p className="text-[10px] italic text-[#5C433B] leading-relaxed pt-2 border-t border-[#E2CEB8]">
-              Partnership plans, listing features, pricing and promotional opportunities will be communicated separately and agreed upon before onboarding. Registration or participation does not guarantee customer enquiries, bookings or sales.
-            </p>
-          </div>
-        </div>
-
-        {/* 3. FREE VENDOR REGISTRATION FORM */}
+        {/* 2. FREE VENDOR REGISTRATION FORM (TOP PRIORITY) */}
         <div className="bg-white border border-[#E8D7C3] rounded-3xl p-6 sm:p-8 shadow-sm">
           {/* Free Registration Highlight */}
           <div className="mb-6 bg-[#F9F2E8] border-l-4 border-[#8B1E3F] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -916,6 +803,67 @@ export default function PartnerRegisterPage() {
             </form>
           )}
         </div>
+
+        {/* 3. CLEAN COMPACT SHOWCASE BELOW FORM (4 PHOTOS + PARTNERSHIP OPTIONS) */}
+        <section className="space-y-6 pt-2">
+          <div className="text-center space-y-1">
+            <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#C59B27]">
+              Who Can Register?
+            </span>
+            <h2 className="font-cinzel text-xl sm:text-2xl font-extrabold text-[#8B1E3F]">
+              Your Business Deserves to Be Part of Every Celebration
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {WHO_CAN_REGISTER_CARDS.map((card) => (
+              <div
+                key={card.title}
+                className="bg-white border border-[#E8D7C3] rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition group"
+              >
+                <div className="h-32 w-full overflow-hidden bg-[#F9F2E8]">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-3.5 space-y-0.5">
+                  <h3 className="font-cinzel text-sm font-extrabold text-[#8B1E3F]">
+                    {card.title}
+                  </h3>
+                  <p className="text-[11px] text-[#5C433B] leading-relaxed">
+                    {card.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Compact Partnership Options & Disclaimer */}
+          <div className="bg-[#F9F2E8] border border-[#E8D7C3] rounded-2xl p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-cinzel text-base font-extrabold text-[#8B1E3F]">
+                What Can We Explore Together?
+              </h3>
+              <span className="text-[11px] font-semibold text-[#5C433B]">
+                Optional plans discussed separately after free registration
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              {EXPLORE_TOGETHER_PLANS.map((plan) => (
+                <div key={plan.title} className="bg-white border border-[#E8D7C3] rounded-xl p-3 space-y-1">
+                  <div className="text-xs font-extrabold text-[#2B1B17]">{plan.title}</div>
+                  <div className="text-[10px] font-extrabold text-[#8B1E3F]">{plan.price}</div>
+                  <p className="text-[10px] text-[#5C433B] leading-snug">{plan.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-[10px] italic text-[#5C433B] leading-relaxed pt-2 border-t border-[#E2CEB8]">
+              Partnership plans, listing features, pricing and promotional opportunities will be communicated separately and agreed upon before onboarding. Registration or participation does not guarantee customer enquiries, bookings or sales.
+            </p>
+          </div>
+        </section>
       </div>
     </div>
   );
