@@ -61,6 +61,39 @@ const EXPLORE_TOGETHER_PLANS = [
   { title: "Digital Campaigns", price: "Customised", desc: "Seasonal promotions, social posts, reels and vendor spotlights." },
 ];
 
+const WHO_CAN_REGISTER_CARDS = [
+  {
+    title: "Venues & Hospitality",
+    desc: "Hotels, resorts, banquet halls, lawns and farms.",
+    image: "/aashirwaad-matrimony/Opulent%20Indian%20Wedding%20Mandap%20Glow.png",
+  },
+  {
+    title: "Planning & Decor",
+    desc: "Wedding planners, event managers, decorators and lighting specialists.",
+    image: "/aashirwaad-matrimony/cat-regular.jpg",
+  },
+  {
+    title: "Food & Entertainment",
+    desc: "Caterers, bakeries, sweet shops, bhaji suppliers, DJs and live bands.",
+    image: "/aashirwaad-matrimony/cat-community.jpg",
+  },
+  {
+    title: "Bridal & Groom Services",
+    desc: "Makeup artists, hair & salons, bridal/groom wear and jewellers.",
+    image: "/aashirwaad-matrimony/cat-premium.jpg",
+  },
+  {
+    title: "Photography & Creative",
+    desc: "Photographers, videographers, cinematographers and wedding-card printers.",
+    image: "/aashirwaad-matrimony/real_indian_couple_hero.jpg",
+  },
+  {
+    title: "Travel, Gifting & Traditional",
+    desc: "Honeymoon & travel planners, trousseau packing, florists, pandits, astrologers & marriage counsellors.",
+    image: "/aashirwaad-matrimony/cat-simple.jpg",
+  },
+];
+
 export default function PartnerRegisterPage() {
   // Registration Type: Company vs Individual Artist / Freelancer
   const [registrationType, setRegistrationType] = useState<"Business / Company" | "Individual Artist / Freelancer">(
@@ -237,6 +270,46 @@ export default function PartnerRegisterPage() {
             </p>
           </div>
         </div>
+
+        {/* 1B. WHO CAN REGISTER? VISUAL PHOTO SHOWCASE */}
+        <section className="space-y-4">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#C59B27]">
+              Who Can Register?
+            </span>
+            <h2 className="font-cinzel text-2xl sm:text-3xl font-extrabold text-[#8B1E3F] mt-1">
+              Wedding Professionals, Businesses &amp; Independent Artists
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5C433B] mt-1">
+              We welcome established businesses, independent professionals, small enterprises and individual artists across the wedding industry.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {WHO_CAN_REGISTER_CARDS.map((card) => (
+              <div
+                key={card.title}
+                className="bg-white border border-[#E8D7C3] hover:border-[#8B1E3F] rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition group"
+              >
+                <div className="h-44 w-full overflow-hidden bg-[#F9F2E8]">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-4 space-y-1">
+                  <h3 className="font-cinzel text-base font-extrabold text-[#8B1E3F]">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs text-[#5C433B] leading-relaxed">
+                    {card.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* 2. WHY REGISTER + WHAT CAN WE EXPLORE TOGETHER */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

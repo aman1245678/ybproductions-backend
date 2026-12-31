@@ -2,6 +2,7 @@ export interface SubscriptionPlan {
   id: string;
   name: string;
   price: number;
+  pricePrefix?: string;
   priceUnit?: string;
   badge?: string;
   duration: string;
@@ -84,6 +85,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     id: "plan-meetup-ticket",
     name: "TICKET TO MEETUP",
     price: 3000,
+    pricePrefix: "Starting at",
     priceUnit: "/- per person",
     badge: "Subscribed Members Only",
     duration: "Per Meetup",

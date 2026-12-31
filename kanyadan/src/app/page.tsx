@@ -145,7 +145,7 @@ export default function HomePage() {
     },
     {
       title: "Background Verification",
-      desc: "Multi-step screening including mobile & email confirmation, ID review, and video conference live photo authentication.",
+      desc: "Optional separate paid third-party background scrutiny of a prospective bride or groom available on request.",
       href: "/services?type=verification",
     },
     {
@@ -573,7 +573,7 @@ export default function HomePage() {
                 Curated Family Matchmaking Meetups
               </h3>
               <p className="text-sm text-white/85 mt-2 leading-relaxed">
-                Meet genuine prospective families in a warm, hosted setting. Subscribed members can book a <strong>Ticket to Meetup (₹3,000/- per person)</strong>, while Gold &amp; Diamond plans include complimentary online events.
+                Meet genuine prospective families in a warm, hosted setting. Subscribed members can book a <strong>Ticket to Meetup (starting at ₹3,000/- per person)</strong>, while Gold &amp; Diamond plans include complimentary online events.
               </p>
               <div className="mt-5 space-y-2 text-xs">
                 <div className="bg-white/10 border border-white/15 rounded-xl p-3 flex items-center justify-between gap-2">
@@ -581,7 +581,7 @@ export default function HomePage() {
                     <p className="font-bold text-[#F5D68E]">Delhi NCR Family Parichay Meetup</p>
                     <p className="text-white/80">Hosted in-person introductions • Subscribed Members</p>
                   </div>
-                  <span className="font-extrabold text-white shrink-0">₹3,000/-</span>
+                  <span className="font-extrabold text-white shrink-0">Starting ₹3,000/-</span>
                 </div>
                 <div className="bg-white/10 border border-white/15 rounded-xl p-3 flex items-center justify-between gap-2">
                   <div>

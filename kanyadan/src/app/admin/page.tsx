@@ -69,10 +69,38 @@ export default function AdminDashboardPage() {
       setReports(JSON.parse(localStorage.getItem("aashirwaad_incident_reports") || "[]"));
     } catch {}
 
-    // Also pull live PostgreSQL inquiries so vendors submitted on other devices show up here
-    const remote = await getMatrimonyApi<{ inquiries?: any[] }>("/inquiries", {
-      "x-admin-key": ADMIN_PASS,
-    });
+    // Also pull live PostgreSQL profiles & inquiries so both Candidates & Vendors submitted anywhere show up here
+    const [remoteInquiries, remoteProfiles] = await Promise.all([
+      getMatrimonyApi<{ inquiries?: any[] }>("/inquiries", {
+        "x-admin-key": ADMIN_PASS,
+      }),
+      getMatrimonyApi<{ profiles?: any[] }>("/profiles"),
+    ]);
+
+    if (remoteProfiles?.profiles && Array.isArray(remoteProfiles.profiles)) {
+      setBackendSynced(true);
+      setProfiles((prev) => {
+        const mergedP = [...prev];
+        for (const rp of remoteProfiles.profiles!) {
+          const code = rp.profile_code || rp.profileCode;
+          if (!mergedP.some((lp) => lp.profileId === code)) {
+            mergedP.push({
+              profileId: code,
+              firstName: rp.first_name || "",
+              lastName: rp.last_name || "",
+              gender: rp.gender || "",
+              religion: rp.religion || "",
+              stateCity: rp.city || "",
+              mobileNumber: rp.mobile || "—",
+              screeningStatus: rp.verification_status || "Under Screening",
+            });
+          }
+        }
+        return mergedP;
+      });
+    }
+
+    const remote = remoteInquiries;
     if (remote?.inquiries && Array.isArray(remote.inquiries)) {
       setBackendSynced(true);
       const remoteVendors = remote.inquiries
@@ -216,13 +244,13 @@ export default function AdminDashboardPage() {
               <Lock className="w-6 h-6" />
             </div>
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#C59B27]">
-              Restricted Access
+              Reserved — Authorised Administrators Only
             </span>
             <h1 className="font-cinzel text-2xl font-extrabold text-[#8B1E3F]">
-              Aashirwaad Admin Portal
+              Admin Control Room
             </h1>
             <p className="text-xs text-[#5C433B]">
-              Sign in with your administrator credentials to manage vendors, profiles, queries, and payments.
+              This area is reserved exclusively for Aashirwaad Matrimony administrators. General public access is restricted.
             </p>
           </div>
 
@@ -276,7 +304,7 @@ export default function AdminDashboardPage() {
           <div>
             <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider bg-white/15 text-[#F5D68E] px-3 py-0.5 rounded-full">
               <Shield className="w-3.5 h-3.5" />
-              Aashirwaad Admin Control Centre {backendSynced ? "• Live DB Synced" : ""}
+              Admin Control Room {backendSynced ? "• Live DB Synced" : ""}
             </span>
             <h1 className="font-cinzel text-2xl sm:text-3xl font-extrabold mt-1">
               Operations, Vendors &amp; Screening Dashboard
@@ -656,6 +684,13 @@ export default function AdminDashboardPage() {
                       <div className="font-bold text-[#8B1E3F]">{p.paymentId} • {p.planName} (₹{p.amount})</div>
                       <div>{p.payerName} • {p.payerPhone} • UTR: <span className="font-mono">{p.utr}</span></div>
                       <div className="text-[#7A5E54]">Status: <strong>{p.status || "Pending"}</strong></div>
+                      {p.paymentScreenshot && p.paymentScreenshot.startsWith("data:image") && (
+                        <img
+                          src={p.paymentScreenshot}
+                          alt="Payment Proof"
+                          className="mt-2 w-24 h-20 object-cover rounded-lg border border-[#E8D7C3]"
+                        />
+                      )}
                     </div>
                     <div className="flex gap-1.5 items-start shrink-0">
                       <button type="button" onClick={() => updatePaymentStatus(p.paymentId, "Confirmed")} className="bg-emerald-700 text-white font-bold px-2.5 py-1 rounded-lg cursor-pointer">

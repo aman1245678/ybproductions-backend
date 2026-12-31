@@ -42,19 +42,19 @@ const SERVICE_DESCRIPTIONS: Record<
     ],
   },
   verification: {
-    badge: "Background Verification",
-    title: "Background Verification",
-    subtitle: "Multi-Level Verification Built for Authenticity & Trust",
+    badge: "Background Verification (Optional Paid Service)",
+    title: "Third-Party Background Verification",
+    subtitle: "Optional Independent External Scrutiny Available as a Separate Paid Service",
     image: "/aashirwaad-matrimony/cat-regular.jpg",
     paragraphs: [
-      "Every candidate registering on Aashirwaad Matrimony passes through our structured verification framework designed to discourage fake profiles, misleading photographs, and identity misrepresentation.",
-      "Our verification checkpoints include OTP-based mobile and email confirmation, confidential identity document review (such as Aadhaar — never shown publicly), a scheduled video conference with live photograph capture by our authorised representative, and nominal ₹100 UPI/bank-account linkage authentication.",
+      "In addition to our standard platform profile screening, Aashirwaad Matrimony facilitates optional third-party Background Verification for families who wish to conduct an independent external scrutiny of a prospective bride or groom before finalising a matrimonial alliance.",
+      "This is a separate, optional paid service available on request at an additional charge. Families can register for third-party verification to independently cross-check key personal, residential, educational, or employment particulars through external verification specialists, giving both families added peace of mind.",
     ],
     highlights: [
-      "OTP confirmation of mobile number and email address.",
-      "Mandatory identity document review kept strictly confidential.",
-      "Video conference screening with live photograph authentication.",
-      "Verified Stamp awarded only after verification team approval.",
+      "Separate optional paid service — distinct from our standard platform onboarding checks.",
+      "Facilitates independent third-party scrutiny of education, employment & address credentials.",
+      "Completely confidential — reports are shared exclusively with the requesting family.",
+      "Available for both prospective brides and grooms on request via our support desk.",
     ],
   },
   astroconnect: {

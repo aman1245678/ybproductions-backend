@@ -16,7 +16,6 @@ import confetti from "canvas-confetti";
 import {
   AUTHENTICATION_FEE_NOTICE,
   SUBSCRIPTION_PLANS,
-  PARTNER_CATEGORIES,
   SubscriptionPlan,
 } from "@/lib/plans-config";
 import UpiQrCard from "@/components/UpiQrCard";
@@ -27,11 +26,23 @@ export default function PlansPage() {
   const [payerName, setPayerName] = useState("");
   const [payerPhone, setPayerPhone] = useState("");
   const [utr, setUtr] = useState("");
+  const [paymentScreenshot, setPaymentScreenshot] = useState("");
+  const [paymentScreenshotName, setPaymentScreenshotName] = useState("");
+  const [policyAgreed, setPolicyAgreed] = useState(false);
   const [paymentReceipt, setPaymentReceipt] = useState<any>(null);
+
+  const handleScreenshotUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setPaymentScreenshotName(file.name);
+    const reader = new FileReader();
+    reader.onload = () => setPaymentScreenshot(String(reader.result || ""));
+    reader.readAsDataURL(file);
+  };
 
   const handleConfirmPayment = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!payPlan) return;
+    if (!payPlan || !policyAgreed) return;
 
     const receipt = {
       paymentId: `AW-PAY-${Math.floor(100000 + Math.random() * 900000)}`,
@@ -40,6 +51,8 @@ export default function PlansPage() {
       payerName,
       payerPhone,
       utr,
+      paymentScreenshot,
+      paymentScreenshotName,
       status: "Pending Verification",
       paidAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
     };
@@ -68,6 +81,9 @@ export default function PlansPage() {
     setPayPlan(null);
     setPaymentReceipt(null);
     setUtr("");
+    setPaymentScreenshot("");
+    setPaymentScreenshotName("");
+    setPolicyAgreed(false);
   };
 
   return (
@@ -187,6 +203,11 @@ export default function PlansPage() {
                 </div>
 
                 <div className={`my-3 pb-3 border-b ${isDarkCard ? "border-white/20" : "border-black/10"}`}>
+                  {plan.pricePrefix && (
+                    <span className={`block text-[10px] font-extrabold uppercase tracking-wider mb-0.5 ${subAccent}`}>
+                      {plan.pricePrefix}
+                    </span>
+                  )}
                   <div className="flex items-baseline gap-1 flex-wrap">
                     <span className={`font-cinzel text-2xl sm:text-3xl font-black ${isDarkCard ? "text-white" : "text-[#1E1B18]"}`}>
                       {plan.price === 0 ? "FREE" : `₹${plan.price.toLocaleString("en-IN")}`}
@@ -277,44 +298,6 @@ export default function PlansPage() {
             <span>Enquire for Individual Package</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-        </div>
-
-        {/* 14 WEDDING MANAGEMENT PARTNER CATEGORIES */}
-        <div id="partners" className="pt-10 border-t border-[#E8D7C3]">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#8B1E3F] bg-[#F9F2E8] px-3.5 py-1 rounded-full border border-[#C59B27]/40">
-              Wedding Management Ecosystem
-            </span>
-            <h2 className="font-cinzel text-2xl sm:text-4xl font-bold text-[#2B1B17] mt-2">
-              14 Wedding Management Categories
-            </h2>
-            <p className="text-xs sm:text-sm text-[#5C433B] mt-1">
-              Filter by vendor type and estimated cost in our wedding management directory.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {PARTNER_CATEGORIES.map((partner) => (
-              <Link
-                key={partner.id}
-                href={`/venues?vendorType=${encodeURIComponent(partner.name)}`}
-                className="bg-white p-4 rounded-2xl border border-[#E8D7C3] hover:border-[#8B1E3F] hover:shadow-md transition flex items-center gap-3.5 group"
-              >
-                <div className="w-11 h-11 rounded-xl bg-[#F9F2E8] text-xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  {partner.icon}
-                </div>
-                <div className="min-w-0">
-                  <h4 className="font-bold text-[#2B1B17] text-xs sm:text-sm group-hover:text-[#8B1E3F] transition truncate">
-                    {partner.name}
-                  </h4>
-                  <span className="text-[11px] text-[#7A5E54] group-hover:text-[#8B1E3F] flex items-center gap-1 mt-0.5">
-                    <span>Explore listings</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -410,17 +393,56 @@ export default function PlansPage() {
                   onUtrChange={setUtr}
                 />
 
-                <p className="text-[11px] text-[#5C433B] leading-relaxed bg-[#F9F2E8] border border-[#E8D7C3] rounded-xl p-2.5">
-                  By confirming payment, you agree to our{" "}
-                  <Link href="/refund-policy" className="text-[#8B1E3F] underline font-semibold">
-                    Refund &amp; Cancellation Policy
-                  </Link>
-                  .
-                </p>
+                {/* Upload Screenshot of Payment */}
+                <div className="bg-[#FFFDF9] border border-[#DFCBB5] rounded-xl p-3 space-y-2">
+                  <label className="block text-[11px] font-bold text-[#2B1B17]">
+                    Upload Screenshot of Payment *
+                  </label>
+                  <input
+                    type="file"
+                    required
+                    accept="image/*,.pdf"
+                    onChange={handleScreenshotUpload}
+                    className="block w-full text-xs text-[#5C433B] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#8B1E3F] file:text-white hover:file:bg-[#6E1530] cursor-pointer"
+                  />
+                  {paymentScreenshotName && (
+                    <div className="flex items-center gap-2 pt-1">
+                      {paymentScreenshot.startsWith("data:image") && (
+                        <img
+                          src={paymentScreenshot}
+                          alt="Payment Screenshot Preview"
+                          className="w-12 h-12 object-cover rounded-lg border border-[#E8D7C3]"
+                        />
+                      )}
+                      <span className="text-[11px] font-semibold text-emerald-800 truncate">
+                        Uploaded: {paymentScreenshotName}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Mandatory Policy Agreement Checkbox */}
+                <label className="flex items-start gap-2.5 text-[11px] text-[#5C433B] leading-relaxed bg-[#F9F2E8] border border-[#E8D7C3] rounded-xl p-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={policyAgreed}
+                    onChange={(e) => setPolicyAgreed(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 accent-[#8B1E3F] rounded shrink-0 cursor-pointer"
+                  />
+                  <span>
+                    By confirming payment, I agree to the{" "}
+                    <Link href="/refund-policy" className="text-[#8B1E3F] underline font-semibold">
+                      Refund &amp; Cancellation Policy
+                    </Link>{" "}
+                    (no refund once any platform service is utilised).
+                  </span>
+                </label>
 
                 <button
                   type="submit"
-                  className="w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold py-3 rounded-xl text-sm shadow-sm cursor-pointer transition"
+                  disabled={!policyAgreed}
+                  className="w-full bg-[#8B1E3F] hover:bg-[#6E1530] text-white font-extrabold py-3 rounded-xl text-sm shadow-sm cursor-pointer transition disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   Confirm Payment (₹{payPlan.price.toLocaleString("en-IN")})
                 </button>

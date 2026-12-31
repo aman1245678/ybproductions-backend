@@ -136,7 +136,7 @@ export default function Footer() {
                   Terms &amp; Conditions →
                 </Link>
                 <Link href="/admin" className="text-[#5C433B] hover:text-[#8B1E3F] hover:underline font-medium">
-                  Admin Management Portal →
+                  Admin Control Room (Restricted) →
                 </Link>
               </div>
             </div>

@@ -91,7 +91,7 @@ export default function RefundPolicyPage() {
               3. Membership Cancellation &amp; Refund Eligibility
             </h2>
             <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
-              Members may request cancellation and a refund within <strong>7 days of payment</strong> provided that no profile connection has been unlocked, no AstroConnect / counselling session has been availed, and no personal matchmaking consultation has been conducted. Once membership services are utilised, fees are non-refundable except in cases of duplicate payment or verified technical billing error.
+              Members may request cancellation and a refund within <strong>7 days of payment</strong> <strong>strictly only if they have not used even a single platform service</strong> — including profile connections/matchmaking, <strong>AstroConnect</strong>, <strong>Marriage Counselling</strong>, or attending any <strong>Online / Offline Matchmaking Event</strong>. Once any single service has been availed or utilised in any form, subscription fees are strictly non-refundable except in cases of duplicate payment or verified technical billing error.
             </p>
           </section>
 
@@ -100,7 +100,7 @@ export default function RefundPolicyPage() {
               4. Ticket to Meetup Policy (Subscribed Members Only)
             </h2>
             <p className="text-xs sm:text-sm text-[#5C433B] leading-relaxed">
-              Curated offline Meetup Tickets (₹3,000/- per person, exclusively for subscribed members) may be rescheduled to the next available meetup if requested at least <strong>72 hours prior</strong> to the scheduled event date.
+              Curated offline Meetup Tickets (<strong>starting at ₹3,000/- per person</strong>, exclusively for subscribed members) may be rescheduled to the next available meetup if requested at least <strong>72 hours prior</strong> to the scheduled event date.
             </p>
           </section>
 
